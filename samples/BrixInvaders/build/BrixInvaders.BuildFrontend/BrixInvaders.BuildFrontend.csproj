@@ -19,7 +19,7 @@
       published versions before the sample is released.
     -->
     <WebPlatformPackageVersion>1.0.333.404</WebPlatformPackageVersion>
-    <GameEnginePackageVersion>1.0.333.497</GameEnginePackageVersion>
+    <GameEnginePackageVersion>1.0.333.628</GameEnginePackageVersion>
   </PropertyGroup>
 
   <ItemGroup>

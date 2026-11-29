@@ -25,7 +25,7 @@
   <PropertyGroup>
     <CodeBrixWebPlatformVersion>1.0.333.404</CodeBrixWebPlatformVersion>
     <CodeBrixWebPlatformWebGpuVersion>1.0.333.430</CodeBrixWebPlatformWebGpuVersion>
-    <CodeBrixWebPlatformAudioVersion>1.0.333.413</CodeBrixWebPlatformAudioVersion>
+    <CodeBrixWebPlatformAudioVersion>1.0.333.609</CodeBrixWebPlatformAudioVersion>
   </PropertyGroup>
 
 </Project>

@@ -24,7 +24,7 @@
       versions before the sample is released.
     -->
     <WebPlatformPackageVersion>1.0.333.404</WebPlatformPackageVersion>
-    <CardsAndDicePackageVersion>1.0.333.497</CardsAndDicePackageVersion>
+    <CardsAndDicePackageVersion>1.0.333.628</CardsAndDicePackageVersion>
   </PropertyGroup>
 
   <ItemGroup>

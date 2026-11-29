@@ -66,7 +66,7 @@ ruzstd = "=0.9.1"
 codebrix-webplatform-types = "=1.1.0"
 codebrix-webgpu = "=1.9.0"
 codebrix-webgpu-graphics = "=1.10.2"
-codebrix-audio = "=0.1.6"
+codebrix-audio = "=0.1.7"
 dioxus = { version = "=0.7.10", default-features = false, features = ["macro", "html", "signals", "hooks", "mounted"] }
 web-sys = { version = "=0.3.107", features = [
     "console",
