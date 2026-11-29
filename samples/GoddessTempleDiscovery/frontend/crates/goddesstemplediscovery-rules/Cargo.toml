@@ -1,0 +1,15 @@
+# goddesstemplediscovery-rules: the rules of Goddess Temple Discovery and every card's content, as
+# plain Rust with no dependency at all (the standard library only). It mirrors the desktop game's
+# GoddessTempleDiscovery.Rules library module by module - the same concepts and names, the same
+# numbers, the same behaviour and the same data tables - so that both versions can be developed
+# together. It knows nothing of a browser, a canvas, storage, PDF or rendering: it builds for the
+# host (its tests) and for wasm32-unknown-unknown (the frontend) alike.
+[package]
+name = "goddesstemplediscovery-rules"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "The rules of Goddess Temple Discovery: seasons, turns, dice, digs, reports, Favors of the Goddess, the computer teams, the Field Journal record and the final scores, with every card's content."
+license = "Apache-2.0"
+
+[dependencies]

@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The repository's maintainer tool: the licence and vendoring gate over what the repository
+    holds (the crates the GameEngine and CardsAndDice packages carry, their agreement with their
+    masters and the platform's crates, the first-party crates, the dependency rules, the no-ASP.NET
+    rule, the licence allowlist, the generated notices, the no-Node rule and the documents) and the
+    re-vendoring command. It is NOT published and is no part of any package.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>LibraryChecker</AssemblyName>
+    <RootNamespace>CodeBrix.WebPlatform.GameEngine.LibraryChecker</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <Import Project="..\..\src\CodeBrix.WebPlatform.GameEngine\FamilyVersions.props" />
+
+  <ItemGroup>
+    <PackageReference Include="CodeBrix.RustTools.MitLicenseForever" Version="1.0.323.391" />
+    <!--
+      For the comparison with the platform (the "platform" and "first-party" checks): the
+      FrontendBuilder package copies the platform's crates into this project's output as
+      frontend-crates/platform-crates.zip, and its assembly embeds the platform's Cargo.lock and the
+      source of the platform's shared crate. Its version must be the platform version the packages
+      of this repository pin Core to.
+    -->
+    <PackageReference Include="CodeBrix.WebPlatform.FrontendBuilder.ApacheLicenseForever" Version="$(CodeBrixWebPlatformVersion)" />
+    <!--
+      THE MASTERS (THE MASTER-COPY RULE): the packages the two packages of this repository depend
+      on. Their buildTransitive targets copy each one's crate archive beside this tool
+      (webgpu-crates/, webgpu-graphics-crates/, audio-crates/, webgpu-animation-crates/), where
+      `revendor` and the vendor check read them; their assemblies say which Core each was built
+      against (the platform group's one-Core check). The versions are the ones the libraries pin.
+    -->
+    <PackageReference Include="CodeBrix.WebPlatform.WebGpu.ApacheLicenseForever" Version="$(CodeBrixWebPlatformWebGpuVersion)" />
+    <PackageReference Include="CodeBrix.WebPlatform.WebGpu.Graphics.ApacheLicenseForever" Version="$(CodeBrixWebPlatformWebGpuVersion)" />
+    <PackageReference Include="CodeBrix.WebPlatform.WebGpu.Animation.ApacheLicenseForever" Version="$(CodeBrixWebPlatformWebGpuVersion)" />
+    <PackageReference Include="CodeBrix.WebPlatform.Audio.ApacheLicenseForever" Version="$(CodeBrixWebPlatformAudioVersion)" />
+  </ItemGroup>
+
+</Project>

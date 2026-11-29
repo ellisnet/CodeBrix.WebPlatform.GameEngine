@@ -1,0 +1,202 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>CodeBrix.WebPlatform.GameEngine.CardsAndDice</AssemblyName>
+    <RootNamespace>CodeBrix.WebPlatform.GameEngine.CardsAndDice</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <!--
+    Package / assembly version: date-stamped and auto-incrementing.
+
+    Format:  1.<x>.<y>.<z>   (every field is derived from UTC "now")
+
+      1  (major)     Always 1 for this library.
+      x  (minor)     Whole years since $(_VersionBaseYear).
+                     With base 2026: 2026=0, 2027=1, 2028=2, ...
+      y  (build)     Day of year, 1-based inclusive, UTC.
+                     Jan 1 = 1, Feb 1 = 32, Dec 31 = 365 (366 in a leap year).
+      z  (revision)  Minute of day, UTC, range 0 to 1439.
+                     00:00 = 0, 23:59 = 1439.
+
+    The version is always strictly increasing over time:
+      * within a day, z grows;
+      * at a day boundary, y increments and outranks z resetting to 0;
+      * at a (UTC) year boundary, x increments and outranks y and z resetting.
+
+    Notes / caveats:
+      * All fields read from System.DateTime.UtcNow, so a local dev build and a
+        UTC CI build agree on the value. Math.Floor on the minutes keeps z in
+        0..1439 (plain rounding could land on 1440 late in the day).
+      * Because the value depends on the clock, every build produces a NEW
+        version. With GeneratePackageOnBuild=true that means a fresh .nupkg on
+        each build, and two builds in the SAME UTC minute produce the SAME
+        version (so do not publish two packages from within one minute).
+      * This is date-stamp versioning, not SemVer: minor encodes the year and
+        major is pinned to 1, so major/minor do not signal API compatibility.
+      * To re-baseline the minor number, change _VersionBaseYear below.
+  -->
+  <PropertyGroup>
+    <_VersionBaseYear>2026</_VersionBaseYear>
+    <_VersionYears>$([MSBuild]::Subtract($([System.DateTime]::UtcNow.Year), $(_VersionBaseYear)))</_VersionYears>
+    <_VersionDayOfYear>$([System.DateTime]::UtcNow.DayOfYear)</_VersionDayOfYear>
+    <_VersionMinuteOfDay>$([System.Convert]::ToInt32($([System.Math]::Floor($([System.DateTime]::UtcNow.TimeOfDay.TotalMinutes)))))</_VersionMinuteOfDay>
+    <BuildVersion>1.$(_VersionYears).$(_VersionDayOfYear).$(_VersionMinuteOfDay)</BuildVersion>
+    <Version>$(BuildVersion)</Version>
+    <AssemblyVersion>$(BuildVersion)</AssemblyVersion>
+    <FileVersion>$(BuildVersion)</FileVersion>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>CodeBrix.WebPlatform.GameEngine.CardsAndDice.ApacheLicenseForever</PackageId>
+    <Product>CodeBrix.WebPlatform.GameEngine.CardsAndDice</Product>
+    <Title>CodeBrix.WebPlatform.GameEngine.CardsAndDice</Title>
+    <Authors>Jeremy Ellis</Authors>
+    <Description>Cards, decks, piles, dice and an animated tabletop for the Rust-to-WebAssembly browser frontend of a CodeBrix.WebPlatform application, on the CodeBrix.WebPlatform.GameEngine package: the Rust crate codebrix-gameengine-cardsanddice in one archive with its notices, the one call the build program makes to register it (after the crates it builds on) as a crate bundle, and the assembly that carries the card and dice artwork for the application's backend.</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageIcon>icon-codebrix-128.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Copyright>Copyright (c) 2026 Jeremy Ellis and contributors</Copyright>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
+    <IsPackable>true</IsPackable>
+    <PackageTags>web;rust;webassembly;wasm;game;cards;dice;tabletop;CodeBrix</PackageTags>
+  </PropertyGroup>
+
+  <!--
+    The package's documents: the repository's icon, README.md and THIRD-PARTY-NOTICES.txt,
+    THIS package's own consumer guide, AGENT-README.txt of this folder (the root AGENT-README.txt
+    is the GameEngine package's), and LICENSE-CardsAndDiceOriginalArtwork.txt from the Assets
+    project: the MIT licence text of the project's own artwork (the catalog's "MIT" entries).
+  -->
+  <ItemGroup>
+    <None Include="..\..\icon-codebrix-128.png" Pack="true" PackagePath="" />
+    <None Include="..\..\README.md" Pack="true" PackagePath="" />
+    <None Include="AGENT-README.txt" Pack="true" PackagePath="" />
+    <None Include="..\..\THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="" />
+    <None Include="..\CodeBrix.WebPlatform.GameEngine.CardsAndDice.Assets\LICENSE-CardsAndDiceOriginalArtwork.txt" Pack="true" PackagePath="" />
+  </ItemGroup>
+
+  <!--
+    THE DEPENDENCIES: Core with an EXACT pin; the GameEngine package of this
+    repository, a project reference that packs as an EXACT dependency on the GameEngine package of
+    the same build's version (made so by
+    ../CodeBrix.WebPlatform.GameEngine/ExactProjectReferencePins.targets, imported below), so the
+    two packages ship from one build and the second pins the first exactly; and the Animation
+    package (its SVG reader draws the card artwork), pinned EXACTLY. NO ASP.NET of any kind
+    (LibraryChecker, group "no-aspnet"). The versions live in
+    ../CodeBrix.WebPlatform.GameEngine/FamilyVersions.props, the one place they are written.
+
+    THE ASSETS ASSEMBLY (../CodeBrix.WebPlatform.GameEngine.CardsAndDice.Assets) is packed INTO this
+    package - one CardsAndDice package, no separate package for the artwork:
+    the project reference is PrivateAssets="all" (no package dependency), and the target
+    _PackCardsAndDiceAssetsAssembly puts its assembly and XML documentation beside this
+    assembly in lib/net10.0. The backend references this package to reach the artwork; the build
+    program references it for the crate archive.
+  -->
+  <Import Project="..\CodeBrix.WebPlatform.GameEngine\FamilyVersions.props" />
+
+  <ItemGroup>
+    <PackageReference Include="CodeBrix.WebPlatform.Core.ApacheLicenseForever" Version="[$(CodeBrixWebPlatformVersion)]" />
+    <PackageReference Include="CodeBrix.WebPlatform.WebGpu.Animation.ApacheLicenseForever" Version="[$(CodeBrixWebPlatformWebGpuVersion)]" />
+    <ProjectReference Include="..\CodeBrix.WebPlatform.GameEngine\CodeBrix.WebPlatform.GameEngine.csproj" />
+    <ProjectReference Include="..\CodeBrix.WebPlatform.GameEngine.CardsAndDice.Assets\CodeBrix.WebPlatform.GameEngine.CardsAndDice.Assets.csproj" PrivateAssets="all" />
+  </ItemGroup>
+
+  <Import Project="..\CodeBrix.WebPlatform.GameEngine\ExactProjectReferencePins.targets" />
+
+  <PropertyGroup>
+    <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);_PackCardsAndDiceAssetsAssembly</TargetsForTfmSpecificBuildOutput>
+  </PropertyGroup>
+
+  <Target Name="_PackCardsAndDiceAssetsAssembly" DependsOnTargets="ResolveReferences">
+    <ItemGroup>
+      <_CardsAndDiceAssetsAssembly Include="@(ReferenceCopyLocalPaths)"
+                                   Condition="'%(ReferenceCopyLocalPaths.ReferenceSourceTarget)' == 'ProjectReference' And '%(ReferenceCopyLocalPaths.Filename)%(ReferenceCopyLocalPaths.Extension)' == 'CodeBrix.WebPlatform.GameEngine.CardsAndDice.Assets.dll'" />
+      <_CardsAndDiceAssetsDocumentation Include="@(_CardsAndDiceAssetsAssembly->'%(RootDir)%(Directory)%(Filename).xml')" />
+      <BuildOutputInPackage Include="@(_CardsAndDiceAssetsAssembly)" />
+      <BuildOutputInPackage Include="@(_CardsAndDiceAssetsDocumentation)" Condition="Exists('%(FullPath)')" />
+    </ItemGroup>
+  </Target>
+
+  <!--
+    The Rust material (Rust/): the first-party crate codebrix-gameengine-cardsanddice
+    (Rust/codebrix-gameengine-cardsanddice), the crate set of the third-party crates ONLY this
+    package carries (Rust/cardsanddice-crates: Cargo.toml and Cargo.lock; none today), their vendor
+    folder (Rust/vendor, absent while the set is empty), the upgrade notes (Rust/vendoring) and the
+    notices (Rust/notices). None of it is compiled or packed as it is.
+  -->
+  <PropertyGroup>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Rust\vendor\**;Rust\cardsanddice-crates\target\**;Rust\codebrix-gameengine-cardsanddice\target\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Rust\**" />
+  </ItemGroup>
+
+  <!--
+    THE CARDSANDDICE CRATES. Rust/vendor holds the third-party crates that ONLY this package needs
+    (none today: every crate the CardsAndDice crate builds on comes from a package it depends on,
+    whose bundle brings it - THE MASTER-COPY RULE); Rust/codebrix-gameengine-cardsanddice is the
+    FIRST-PARTY crate of this package. They travel as ONE archive, written by the SAME task as the
+    GameEngine package's archive (../CodeBrix.WebPlatform.GameEngine/GameEngineCratesArchive.targets,
+    the one place that task lives):
+      * _CreateCardsAndDiceCratesArchive writes
+        obj/gameengine-cardsanddice-crates/gameengine-cardsanddice-crates.zip: every vendored crate
+        byte for byte, and the first-party crate in vendored form (folder <name>-<version>, its
+        files, a GENERATED .cargo-checksum.json; never its target/ or Cargo.lock),
+        deterministically. It runs only when one of those files, the crate set's lock file, this
+        project file or the task's file is newer than the archive;
+      * the archive and the notices (Rust/notices/THIRD-PARTY-NOTICES-GameEngineCardsAndDiceCrates.txt,
+        taken only when it exists: the licence gate writes it) are packed under
+        tools/gameengine-cardsanddice-crates/, and
+        buildTransitive/CodeBrix.WebPlatform.GameEngine.CardsAndDice.ApacheLicenseForever.targets
+        copies them into the consuming project's output folder as gameengine-cardsanddice-crates/;
+      * for a project reference (the tests), the None items below do the same copy directly.
+    THE FOLDER NAME gameengine-cardsanddice-crates/ IS A CONTRACT: CardsAndDiceCrates
+    (CardsAndDiceCrates.cs) looks for
+    <application base folder>/gameengine-cardsanddice-crates/gameengine-cardsanddice-crates.zip.
+  -->
+  <Import Project="..\CodeBrix.WebPlatform.GameEngine\GameEngineCratesArchive.targets" />
+
+  <PropertyGroup>
+    <!-- Path.Combine, so that an absolute intermediate folder (dotnet build with an artifacts path) is used as it is. -->
+    <_CardsAndDiceCratesArchive>$([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(BaseIntermediateOutputPath)', 'gameengine-cardsanddice-crates', 'gameengine-cardsanddice-crates.zip'))</_CardsAndDiceCratesArchive>
+    <_CardsAndDiceCratesVendorFolder>$([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', 'Rust', 'vendor'))</_CardsAndDiceCratesVendorFolder>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The first-party crate the archive carries in vendored form. -->
+    <_CardsAndDiceFirstPartyCrate Include="Rust\codebrix-gameengine-cardsanddice" />
+    <_CardsAndDiceCrateFile Include="Rust\vendor\**\*" />
+    <_CardsAndDiceCrateFile Include="Rust\codebrix-gameengine-cardsanddice\**\*" Exclude="Rust\codebrix-gameengine-cardsanddice\target\**;Rust\codebrix-gameengine-cardsanddice\Cargo.lock" />
+    <_CardsAndDiceCrateFile Include="Rust\cardsanddice-crates\Cargo.lock" Condition="Exists('Rust\cardsanddice-crates\Cargo.lock')" />
+    <_CardsAndDiceCrateFile Include="$(MSBuildProjectFullPath)" />
+    <_CardsAndDiceCrateFile Include="$(MSBuildProjectDirectory)\..\CodeBrix.WebPlatform.GameEngine\GameEngineCratesArchive.targets" />
+    <None Include="$(_CardsAndDiceCratesArchive)"
+          Pack="true" PackagePath="tools\gameengine-cardsanddice-crates"
+          Link="gameengine-cardsanddice-crates\gameengine-cardsanddice-crates.zip"
+          CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="Rust\notices\THIRD-PARTY-NOTICES-GameEngineCardsAndDiceCrates.txt"
+          Condition="Exists('Rust\notices\THIRD-PARTY-NOTICES-GameEngineCardsAndDiceCrates.txt')"
+          Pack="true" PackagePath="tools\gameengine-cardsanddice-crates"
+          Link="gameengine-cardsanddice-crates\THIRD-PARTY-NOTICES-GameEngineCardsAndDiceCrates.txt"
+          CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="buildTransitive\CodeBrix.WebPlatform.GameEngine.CardsAndDice.ApacheLicenseForever.targets"
+          Pack="true" PackagePath="buildTransitive" />
+  </ItemGroup>
+
+  <Target Name="_CreateCardsAndDiceCratesArchive"
+          BeforeTargets="AssignTargetPaths;BeforeBuild"
+          Inputs="@(_CardsAndDiceCrateFile)"
+          Outputs="$(_CardsAndDiceCratesArchive)">
+    <WriteGameEngineCratesArchive VendorFolder="$(_CardsAndDiceCratesVendorFolder)"
+                                  FirstPartyCrateFolders="@(_CardsAndDiceFirstPartyCrate)"
+                                  DestinationFile="$(_CardsAndDiceCratesArchive)" />
+  </Target>
+
+</Project>

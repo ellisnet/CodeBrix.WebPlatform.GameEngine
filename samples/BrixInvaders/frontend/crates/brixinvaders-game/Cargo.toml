@@ -1,0 +1,28 @@
+# brixinvaders-game: the BrixInvaders sample game on the engine, browser-free. It holds everything
+# of the game that is not the browser: the session (the screen flow, the running game, the attract
+# demo, the high-score tables, the settings), the screen painters that turn it into DRAW LISTS, the
+# HUD, the star field, the particle bursts, the input actions with both gamepad profiles and the
+# on-screen touch controls, the sound table, the music moments over the engine's music director,
+# rumble, persistence as plain key / value text, the asset manifest, and the engine `Game` that
+# ties them together. It mirrors the desktop game's Game project, with its numbers and its tests.
+#
+# It builds and tests on the host (`cargo test`) and for wasm32-unknown-unknown. The browser
+# (canvas, renderer, real audio, gamepad polling, local storage, fetching the assets) is the
+# frontend application's, through the seams this crate documents.
+#
+# DEPENDENCIES: the rules crate beside it, and the engine by name at its exact version (the
+# frontend's build program brings it from the CodeBrix.WebPlatform.GameEngine package's crate
+# bundle).
+[package]
+name = "brixinvaders-game"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "The BrixInvaders sample game on the CodeBrix.WebPlatform game engine: session, screens as draw lists, HUD, particles, input with keyboard, two gamepad profiles and on-screen touch controls, sound table, music moments, rumble, persistence as plain text and the asset manifest, browser-free."
+license = "Apache-2.0"
+
+[dependencies]
+# The rules of the game (in this sample, beside this crate).
+brixinvaders-rules = { path = "../brixinvaders-rules" }
+# The game engine, from the CodeBrix.WebPlatform.GameEngine package's crate bundle (the build program registers it).
+codebrix-gameengine = "=0.1.0"

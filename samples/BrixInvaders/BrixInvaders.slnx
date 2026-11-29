@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+    <File Path="MAINTAINER-README.txt" />
+    <File Path="THIRD-PARTY-NOTICES.txt" />
+  </Folder>
+  <Folder Name="/Build/">
+    <Project Path="build/BrixInvaders.BuildFrontend/BrixInvaders.BuildFrontend.csproj" />
+  </Folder>
+  <Project Path="backend/BrixInvaders.Api/BrixInvaders.Api.csproj" />
+  <Project Path="backend/BrixInvaders.Assets/BrixInvaders.Assets.csproj" />
+  <Folder Name="/Tests/">
+    <Project Path="tests/BrixInvaders.Api.Tests/BrixInvaders.Api.Tests.csproj" />
+    <Project Path="tests/BrixInvaders.Assets.Tests/BrixInvaders.Assets.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,10 @@
+# Only for resolving and auditing the CardsAndDice crate set inside the
+# CodeBrix.WebPlatform.GameEngine repository: the crates come from the vendored folder beside this
+# one, never from the network.
+#     cargo metadata --offline --locked --format-version 1
+# (with CARGO_TARGET_DIR outside the repository).
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "../vendor"

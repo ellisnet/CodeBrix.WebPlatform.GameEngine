@@ -1,0 +1,6 @@
+# The fonts and their licence files are copied byte for byte: Merriweather from the
+# CodeBrix.Platform.Fonts.Merriweather repository (whose licence file is committed with CRLF line
+# endings), Noto Sans Cuneiform from the desktop GoddessTempleDiscovery sample. These files are kept
+# exactly as they are there: no line-ending normalisation (the repository's own rule, LF
+# everywhere, covers everything else in this sample).
+backend/GoddessTempleDiscovery.Assets/Fonts/** -text

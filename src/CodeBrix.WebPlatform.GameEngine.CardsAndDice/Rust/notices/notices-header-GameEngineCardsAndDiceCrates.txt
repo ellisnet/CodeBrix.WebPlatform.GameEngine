@@ -1,0 +1,52 @@
+================================================================================
+THIRD-PARTY NOTICES: the crates that the
+CodeBrix.WebPlatform.GameEngine.CardsAndDice package brings to an
+application's WebAssembly file
+================================================================================
+
+This file covers the CardsAndDice package's crate bundle: the third-party Rust
+crates ONLY this package carries, which the platform's frontend build is to
+write into the application's frontend. Today there are none: every crate the
+CardsAndDice crate builds on is brought by the bundles of the packages it
+depends on (the GameEngine package and the Animation package, and the
+packages they build on), whose notices cover them. Parts 1 and 2 below list
+what this package itself carries.
+
+Each third-party component stays under its own license; none is relicensed.
+
+The crate bundle holds codebrix-gameengine-cardsanddice, the first-party crate
+of the CodeBrix.WebPlatform.GameEngine repository (cards, decks, piles, dice
+and the tabletop). It is covered by that repository's own LICENSE (Apache-2.0)
+and is not third-party, so it is not listed below.
+
+An application that serves its site should serve this text with it, beside
+the platform's notices, the notices of the packages the CardsAndDice crate
+builds on, and its own.
+
+THE ARTWORK is not in the crate bundle and not in the WebAssembly file: it is
+embedded in the package's assets assembly
+(CodeBrix.WebPlatform.GameEngine.CardsAndDice.Assets), which the backend
+serves (CardsAndDiceFileSource). The sets in it that came from outside the
+project are CC0 or public domain, and none of their permissions requires
+attribution; they are credited anyway:
+  - Kenney (https://kenney.nl/), CC0-1.0: Board Game Icons and Board Game
+    Info (symbols/kenney/, symbols/info/) and five Casino Audio sounds
+    (sounds/), unmodified; the packs' own licence files are embedded beside
+    them (Provenance/).
+  - Adrian Kennard (RevK, https://www.me.uk/cards/), CC0-1.0: the traditional
+    playing cards (playing/traditional/).
+  - Pamela Colman Smith and Arthur Edward Waite, public domain: the
+    Rider-Waite-Smith tarot of 1909/1910 (tarot/), traced from Wikimedia
+    Commons scans; the per-card record is tarot-provenance.json.
+  - Raphael 75, public domain (PD-self): the Star of Ishtar
+    (symbols/historical/ishtar-star.svg, unchanged; also inside the three card
+    backs).
+The full record is section 2 of THIRD-PARTY-NOTICES.txt (at the root of the
+package), and the per-file manifest - source, licence and hashes of every
+file - is catalog.json, embedded and served beside the artwork. The rest of
+the artwork - the catalog entries labelled "MIT" - is the project's own,
+offered under the MIT licence as first released in the .NET
+CodeBrix.Platform.GameEngine repository; its text is
+LICENSE-CardsAndDiceOriginalArtwork.txt (at the package root, and embedded and
+served beside the catalog). The package itself is Apache-2.0. The three card
+backs incorporate the public-domain Star of Ishtar (credited above).

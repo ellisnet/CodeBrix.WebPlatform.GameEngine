@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>BrixInvaders.BuildFrontend</AssemblyName>
+    <RootNamespace>BrixInvaders.BuildFrontend</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!--
+      ONE version for every CodeBrix.WebPlatform package (the same as in the backend's and the assets project's files),
+      and the version of this repository's GameEngine package. The sample takes the GameEngine package as a PACKAGE,
+      never as a project reference into src/: it consumes it exactly as any application does. FOR NOW both are
+      UNPUBLISHED versions from a local folder of packages (see MAINTAINER-README.txt, THE PACKAGES); they move to
+      published versions before the sample is released.
+    -->
+    <WebPlatformPackageVersion>1.0.333.404</WebPlatformPackageVersion>
+    <GameEnginePackageVersion>1.0.333.497</GameEnginePackageVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      CodeBrix.WebPlatform.FrontendBuilder brings Core, BackendMapper, WasmShrink (wasm-opt), CodeBrix.LibGit2 and
+      CodeBrix.RustTools with it, and copies the platform's crates beside this program (frontend-crates/).
+    -->
+    <PackageReference Include="CodeBrix.WebPlatform.FrontendBuilder.ApacheLicenseForever" Version="$(WebPlatformPackageVersion)" />
+    <!--
+      The engine's crates (codebrix-gameengine and the third-party crates of its set) as a crate bundle, and through
+      its dependencies the bundles it builds on: CodeBrix.WebPlatform.WebGpu, .WebGpu.Graphics and .Audio, each at the
+      version the engine package pins. Each package copies its crate folder (the archive and its notices) beside this
+      program, and Program registers them all with one call before materializing.
+    -->
+    <PackageReference Include="CodeBrix.WebPlatform.GameEngine.ApacheLicenseForever" Version="$(GameEnginePackageVersion)" />
+  </ItemGroup>
+
+  <!--
+    dx and wasm-bindgen: the host-tools package of the machine this program is built and run on. All five are named,
+    each only on its own platform; the package copies its programs beside this program (frontend-tools/<rid>/).
+  -->
+  <ItemGroup Condition="$([MSBuild]::IsOSPlatform('Linux')) And '$([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture)' == 'X64'">
+    <PackageReference Include="CodeBrix.WebPlatform.FrontendBuilder.LinuxX64.ApacheLicenseForever" Version="$(WebPlatformPackageVersion)" />
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::IsOSPlatform('Linux')) And '$([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture)' == 'Arm64'">
+    <PackageReference Include="CodeBrix.WebPlatform.FrontendBuilder.LinuxArm64.ApacheLicenseForever" Version="$(WebPlatformPackageVersion)" />
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::IsOSPlatform('Windows')) And '$([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture)' == 'X64'">
+    <PackageReference Include="CodeBrix.WebPlatform.FrontendBuilder.WindowsX64.ApacheLicenseForever" Version="$(WebPlatformPackageVersion)" />
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::IsOSPlatform('OSX')) And '$([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture)' == 'Arm64'">
+    <PackageReference Include="CodeBrix.WebPlatform.FrontendBuilder.MacOSArm64.ApacheLicenseForever" Version="$(WebPlatformPackageVersion)" />
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::IsOSPlatform('OSX')) And '$([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture)' == 'X64'">
+    <PackageReference Include="CodeBrix.WebPlatform.FrontendBuilder.MacOSX64.ApacheLicenseForever" Version="$(WebPlatformPackageVersion)" />
+  </ItemGroup>
+
+</Project>

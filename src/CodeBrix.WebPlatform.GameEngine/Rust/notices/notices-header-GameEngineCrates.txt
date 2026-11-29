@@ -1,0 +1,78 @@
+================================================================================
+THIRD-PARTY NOTICES: the crates that the CodeBrix.WebPlatform.GameEngine
+package brings to an application's WebAssembly file
+================================================================================
+
+This file covers the GameEngine package's crate bundle: the third-party Rust
+crates the package carries and that the platform's frontend build is to write
+into the application's frontend beside the platform's own crates: the XML
+reader `roxmltree` (with `memchr`), through which the engine reads XML texture
+atlases and Tiled maps, the decompressors `flate2` (zlib and gzip) and `ruzstd`
+(Zstandard, with `twox-hash`), through which it reads compressed Tiled layer
+data, and the browser binding crates through which the
+engine's browser layer reaches the browser - `wasm-bindgen`, `js-sys`,
+`web-sys` and `wasm-bindgen-futures` - with the crates they bring. Part 1 lists those
+compiled into an application's WebAssembly file when its frontend uses the
+engine crate; Part 2 those that are carried but not compiled in.
+
+Every crate of the bundle that a package upstream of this one also provides is
+a byte-for-byte copy of its MASTER - the copy of the CodeBrix.WebPlatform
+platform, or of the package of the family it comes from - at the same version
+and with the same content (a frontend holds one copy of each). They are listed
+here too, so that this file is complete for what the package carries; the
+platform's notices and those of the packages the engine builds on cover their
+own crates, not this package's. TWO crates are this package's own, because no
+upstream package provides them: ruzstd and twox-hash, taken from crates.io
+exactly as published.
+
+Each third-party component stays under its own license; none is relicensed.
+Where a crate offers a choice of licenses ("MIT OR Apache-2.0"), the entry
+says which one is used.
+
+The crate bundle also holds codebrix-gameengine, the first-party crate of the
+CodeBrix.WebPlatform.GameEngine repository (the game engine). It is covered by
+that repository's own LICENSE (Apache-2.0) and is not third-party, so it is
+not listed below. The crates it builds on that the WebGpu, Graphics and Audio
+packages bring are listed in those packages' notices.
+
+ONE crate is MODIFIED: web-sys. The package carries the platform's copy, which
+is the crates.io release named in its entry below, changed in one way only:
+in the files of its binding declarations (src/features/gen_*.rs), lines that
+read `#[cfg(web_sys_unstable_apis)]` were REMOVED where the declaration they
+hide only adds to the crate, so those declarations are available without that
+build setting. Each file so changed carries, as its first lines, a notice of
+the change (plain `//` comments) that says what was changed, from which
+crates.io release, by the CodeBrix.WebPlatform project, and where every
+change is recorded; the package passes those files on byte for byte, notices
+included. No other line and no other file was changed: every other file is
+byte for byte as crates.io published it. web-sys is used under the Apache
+License 2.0 (elected from its "MIT OR Apache-2.0"); its license text travels
+inside the crate in this package's archive (LICENSE-APACHE) and is reproduced
+below, every notice of the crate is kept, and the crates.io release has no
+NOTICE file. The list of the removed lines and the reason each kept one stays
+is in the CodeBrix.WebPlatform repository
+(src/CodeBrix.WebPlatform.FrontendBuilder/Rust/vendoring/web-sys).
+Every other crate is exactly as crates.io published it.
+
+THE XML READER: roxmltree ("MIT OR Apache-2.0", Apache-2.0 is used) reads XML
+documents into a tree (it reads XML, it does not write it); memchr ("Unlicense
+OR MIT", MIT is used) is its byte search. Both are the platform's versions.
+
+THE DECOMPRESSORS (compressed Tiled layer data, every target): flate2 ("MIT OR
+Apache-2.0", Apache-2.0 is used) reads zlib and gzip streams through its
+pure-Rust backend - miniz_oxide, with adler2 (zlib's Adler-32), crc32fast
+(gzip's CRC-32) and simd-adler32 - exactly as the platform's set has it; they
+are the platform's versions (zlib-rs is in the lock but not compiled). ruzstd
+(MIT, Copyright (c) 2019 Moritz Borcherding) reads Zstandard frames, with its
+default features `hash` and `std`; twox-hash (MIT, Copyright (c) 2015 Jake
+Goulding; default features off, `xxhash64` only, as ruzstd asks) is the hash
+with which a frame's content checksum is verified.
+
+THE BROWSER: wasm-bindgen, js-sys, web-sys and wasm-bindgen-futures (the
+wasm-bindgen project; "MIT OR Apache-2.0", Apache-2.0 is used) bind the
+browser's interfaces to Rust; no JavaScript file of the package's own is
+involved. They are the platform's versions.
+
+An application that serves its site should serve this text with it, beside
+the platform's notices, the notices of the packages the engine builds on, and
+its own.

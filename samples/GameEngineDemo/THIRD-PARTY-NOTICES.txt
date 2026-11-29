@@ -1,0 +1,62 @@
+THIRD-PARTY NOTICES
+===================
+
+This file documents third-party content that is bundled with the GameEngineDemo
+sample application of this repository (samples/GameEngineDemo), together with
+the licences under which that content is provided.
+
+Third-party CODE is consumed as NuGet packages and as the Rust crates those
+packages bring. Each package carries its own licence and third-party notices
+(the CodeBrix.* packages ship their own THIRD-PARTY-NOTICES.txt; the built
+site serves the crates' notices as THIRD-PARTY-NOTICES.txt beside its page),
+so those are not reproduced here.
+
+NOT third-party content (the repository's own, under its licence):
+  - the music in backend/GameEngineDemo.Assets/Files/Music (original music of
+    this repository's owner, as in the BrixInvaders sample);
+  - the Tiled map, its tile set and its picture in
+    backend/GameEngineDemo.Assets/Files/Maps (made for this sample; MAPS.txt
+    there says how);
+  - the tile sheets the frontend draws in code (frontend/src/games/art.rs).
+
+------------------------------------------------------------------------
+Kenney asset pack  (bundled: backend/GameEngineDemo.Assets/Files/Kenney/)
+------------------------------------------------------------------------
+The space pictures (one sprite sheet and its texture atlas document)
+and three sound effects come from one asset pack by Kenney
+(https://kenney.nl), taken from the copies the BrixInvaders sample of this
+repository carries:
+
+  - Space Shooter (Remastered, plus fonts and sounds) by Kenney Vleugels
+    (www.kenney.nl)              folder Kenney/space-shooter-remastered
+
+The pack's licence file is kept beside the files
+(Kenney/space-shooter-remastered/license.txt). In substance:
+
+  License: Creative Commons Zero (CC0)
+  http://creativecommons.org/publicdomain/zero/1.0/
+
+  You may use these graphics in personal and commercial projects.
+  Credit (Kenney or www.kenney.nl) would be nice but is not mandatory.
+
+The files taken: Spritesheet/sheet.png, Spritesheet/sheet.xml,
+Bonus/sfx_zap.ogg, Bonus/sfx_shieldUp.ogg, Bonus/sfx_shieldDown.ogg.
+Every file, the licence file among them, is kept byte for byte as Kenney
+published it (unmodified).
+
+------------------------------------------------------------------------
+Roboto  (bundled: backend/GameEngineDemo.Assets/Files/Fonts/Roboto/)
+------------------------------------------------------------------------
+Roboto-Regular.ttf, the demo's font for every text the games draw, taken
+from the CodeBrix.Platform.Fonts.Roboto repository, with that repository's
+licence file beside it (Fonts/Roboto/OFL.txt):
+
+  Copyright 2011 The Roboto Project Authors
+  (https://github.com/googlefonts/roboto-classic)
+
+  This Font Software is licensed under the SIL Open Font License,
+  Version 1.1 (https://openfontlicense.org). The full licence text is in
+  Fonts/Roboto/OFL.txt.
+
+The font is used by the sample only; it is not part of any package of this
+repository.

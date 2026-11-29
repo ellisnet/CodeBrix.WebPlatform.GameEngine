@@ -1,0 +1,6 @@
+# Settings for `dx` (the Dioxus build tool). Only the page title is set here (it fills `{app_title}` in index.html).
+[application]
+name = "brixinvaders"
+
+[web.app]
+title = "BrixInvaders"

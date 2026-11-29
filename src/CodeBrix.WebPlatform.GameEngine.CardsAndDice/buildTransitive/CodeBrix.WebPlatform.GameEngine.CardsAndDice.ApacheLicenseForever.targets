@@ -1,0 +1,25 @@
+<Project>
+
+  <!--
+    Copies the crates that ship in this package (tools/gameengine-cardsanddice-crates/: the archive
+    gameengine-cardsanddice-crates.zip - the first-party crate codebrix-gameengine-cardsanddice in
+    vendored form and the third-party crates only it needs - and
+    THIRD-PARTY-NOTICES-GameEngineCardsAndDiceCrates.txt, the notices for them) into the output
+    folder of the project that references it - directly or through another package - as
+    gameengine-cardsanddice-crates/. CardsAndDiceCrates.Register() registers the crates it builds
+    on first (the GameEngine package's and the Animation package's) and then hands the archive
+    there to the platform's frontend build, which writes the crates into the application's frontend
+    when it is materialized. Those packages' own buildTransitive targets copy their folders the
+    same way.
+    IfDifferent, not PreserveNewest: a program moved to an OLDER version of the package (back
+    from an unpublished build to a published one) must get that version's archive, whose files
+    are older than the ones already copied.
+  -->
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)..\tools\gameengine-cardsanddice-crates\**\*"
+          Link="gameengine-cardsanddice-crates\%(RecursiveDir)%(Filename)%(Extension)"
+          CopyToOutputDirectory="IfDifferent"
+          Visible="false" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The library under test (and, through it, the art and the fonts). -->
+    <ProjectReference Include="..\..\backend\GoddessTempleDiscovery.Journal\GoddessTempleDiscovery.Journal.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      Two real records, written by the rules crate (GameEngine::journal_record) for seeded games of three computer
+      teams on the real content and turned into the wire form of the contract: a whole game (seed 1913, with the
+      final scores) and its first three seasons (seed 2718, no scores yet).
+    -->
+    <None Include="Fixtures\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- The test packages at the versions of the repository's own test projects. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="xunit.v3" Version="4.0.3" />
+    <PackageReference Include="SilverAssertions.ApacheLicenseForever" Version="1.0.320.258" />
+  </ItemGroup>
+
+</Project>

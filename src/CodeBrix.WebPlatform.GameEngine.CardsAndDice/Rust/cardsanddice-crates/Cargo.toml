@@ -1,0 +1,28 @@
+# THE CardsAndDice CRATE SET. This manifest is never built into anything: it names the third-party
+# crates the first-party crate codebrix-gameengine-cardsanddice uses that NO package it depends on
+# provides, so that the vendor folder ../vendor holds exactly those. Its Cargo.lock beside it fixes
+# their versions.
+#
+# THE MASTER-COPY RULE: every crate a package this one depends on provides - the
+# platform, the WebGpu, Graphics and Audio packages, the GameEngine package of this repository and
+# the Animation package - is taken from THAT package's crates (its MASTER), never from crates.io,
+# and this package does NOT carry a copy of it: the bundles it builds on bring those crates to a
+# frontend (CardsAndDiceCrates.Register() registers them first). Only a crate no upstream package
+# provides would be vendored here (the owner approves a new crate first). `LibraryChecker revendor`
+# does it (`revendor --plan` first).
+#
+# NAMES NO CRATE YET: the CardsAndDice crate needs nothing beyond what its upstream packages carry,
+# so the set is empty and the package's vendor folder does not exist. NAMES ONLY THIRD-PARTY
+# CRATES: the first-party crates the CardsAndDice crate builds on are named by its own manifest,
+# never here.
+#
+# Repository-only (not in the package).
+[package]
+name = "codebrix-webplatform-gameengine-cardsanddice-crates"
+version = "1.0.0"
+edition = "2021"
+publish = false
+description = "The crate set of the CodeBrix.WebPlatform.GameEngine.CardsAndDice package: the third-party crates only it carries (none)."
+license = "Apache-2.0"
+
+[dependencies]

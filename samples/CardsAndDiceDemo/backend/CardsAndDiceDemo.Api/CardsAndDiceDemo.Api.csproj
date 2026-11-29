@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!--
+      The built frontend application is build output in frontend-built/ (written by the build program; it ignores
+      itself in git), which the Backend package serves and carries into the build and publish output. The SDK's
+      static-web-assets layer is switched off so that a development or test host serves exactly that folder.
+    -->
+    <StaticWebAssetsEnabled>false</StaticWebAssetsEnabled>
+    <RootNamespace>CardsAndDiceDemo.Api</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!--
+      ONE version for every CodeBrix.WebPlatform package (the same as in the build program's project file), and the
+      version of this repository's CardsAndDice package. The sample takes this repository's package as a PACKAGE, never
+      as a project reference into src/: it consumes it exactly as any application does. FOR NOW both are UNPUBLISHED
+      versions from a local folder of packages (see MAINTAINER-README.txt, THE PACKAGES); they move to published
+      versions before the sample is released.
+    -->
+    <WebPlatformPackageVersion>1.0.333.404</WebPlatformPackageVersion>
+    <CardsAndDicePackageVersion>1.0.333.497</CardsAndDicePackageVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The platform's backend library; it brings CodeBrix.WebPlatform.Core with it. -->
+    <PackageReference Include="CodeBrix.WebPlatform.Backend.ApacheLicenseForever" Version="$(WebPlatformPackageVersion)" />
+    <!--
+      The CardsAndDice package for its ASSETS assembly (the card, dice and symbol artwork, the five sounds and the
+      catalog as embedded files, and the file source that serves them - WireDeclarations.cs registers it). Its build
+      files are left out: they copy crate archives beside a BUILD PROGRAM, which a backend does not need.
+    -->
+    <PackageReference Include="CodeBrix.WebPlatform.GameEngine.CardsAndDice.ApacheLicenseForever" Version="$(CardsAndDicePackageVersion)" ExcludeAssets="build;buildTransitive" />
+  </ItemGroup>
+
+</Project>

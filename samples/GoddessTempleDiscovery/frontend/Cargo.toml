@@ -1,0 +1,40 @@
+[package]
+name = "goddesstemplediscovery"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "The frontend application of the GoddessTempleDiscovery sample: the table of the game on the CodeBrix.WebPlatform game engine with the CardsAndDice crate, and every pane of the game (title, setup, prologue, the newspaper inspector, the Field Journal, the Final Edition, epilogue, How to Play, history, gallery, settings, credits) as Dioxus components around the game canvas, with a self-test of all of it, in Rust and Dioxus compiled to WebAssembly."
+license = "Apache-2.0"
+
+[dependencies]
+# The platform's shared crate (the one set-up call, REST transport, the browser helpers), written into `platform/` by
+# the build program; the generated client code (src/generated) uses it.
+codebrix-webplatform = { path = "platform/codebrix-webplatform" }
+dioxus = { version = "=0.7.10", default-features = false, features = ["minimal", "web", "document", "mounted", "asset"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# The game engine and the cards, from the CodeBrix.WebPlatform.GameEngine and .CardsAndDice packages' crate bundles
+# (the build program registers them, and with them the WebGpu, Graphics, Audio and Animation bundles they build on;
+# their crates are reached through the re-exports).
+codebrix-gameengine = "=0.1.0"
+codebrix-gameengine-cardsanddice = "=0.1.0"
+# The game's own crates: the rules (no dependency at all) and the browser-free game on the table.
+goddesstemplediscovery-rules = { path = "crates/goddesstemplediscovery-rules" }
+goddesstemplediscovery-game = { path = "crates/goddesstemplediscovery-game" }
+# The browser bindings, at the versions the platform's crate set carries: local storage, the page's address, the
+# clock, blob addresses for the composed pictures, and the canvas read-back of the self-test.
+web-sys = { version = "=0.3.107", features = ["AudioContext", "AudioContextState", "BaseAudioContext", "Blob", "BlobPropertyBag", "CanvasRenderingContext2d", "Document", "DomRect", "Element", "HtmlCanvasElement", "HtmlElement", "ImageData", "Location", "Performance", "Storage", "Url", "Window", "console"] }
+js-sys = "=0.3.107"
+wasm-bindgen = "=0.2.130"
+wasm-bindgen-futures = "=0.4.80"
+
+[features]
+# Hot reload for `dx serve`; never enabled for a build that ships.
+devtools = ["dioxus/devtools"]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+# No `strip`: wasm-bindgen needs the custom sections the linker writes; wasm-opt shrinks the file afterwards.

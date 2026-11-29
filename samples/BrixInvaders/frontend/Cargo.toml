@@ -1,0 +1,40 @@
+[package]
+name = "brixinvaders"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "The frontend application of the BrixInvaders sample: one page whose whole purpose is the game - a game canvas filling the window, the game's files loaded by its asset manifest with a loading screen, local storage for the settings and the high scores, and a self-test of all of it - in Rust and Dioxus compiled to WebAssembly on the CodeBrix.WebPlatform game engine."
+license = "Apache-2.0"
+
+[dependencies]
+# The platform's shared crate (the one set-up call, REST transport), written into `platform/` by the build program;
+# the generated client code (src/generated) uses it.
+codebrix-webplatform = { path = "platform/codebrix-webplatform" }
+dioxus = { version = "=0.7.10", default-features = false, features = ["minimal", "web", "document", "mounted", "asset"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# The game engine, from the CodeBrix.WebPlatform.GameEngine package's crate bundle (the build program registers it,
+# and with it the WebGpu, Graphics and Audio bundles it builds on; their crates are reached through the engine's
+# re-exports, `codebrix_gameengine::browser::{codebrix_webgpu, codebrix_webgpu_graphics, codebrix_audio}`).
+codebrix-gameengine = "=0.1.0"
+# The game (browser-free) and its rules, in this sample.
+brixinvaders-game = { path = "crates/brixinvaders-game" }
+brixinvaders-rules = { path = "crates/brixinvaders-rules" }
+# The browser bindings, at the versions the platform's crate set carries: local storage (settings and high scores),
+# the page's address (the self-test's switches), the time (the games' seed), and what the self-test reads (the audio
+# context, the canvas's pixels).
+web-sys = { version = "=0.3.107", features = ["AudioContext", "AudioContextState", "BaseAudioContext", "CanvasRenderingContext2d", "Document", "DomRect", "Element", "HtmlCanvasElement", "ImageData", "Location", "Performance", "Storage", "Window", "console"] }
+js-sys = "=0.3.107"
+wasm-bindgen = "=0.2.130"
+wasm-bindgen-futures = "=0.4.80"
+
+[features]
+# Hot reload for `dx serve`; never enabled for a build that ships.
+devtools = ["dioxus/devtools"]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+# No `strip`: wasm-bindgen needs the custom sections the linker writes; wasm-opt shrinks the file afterwards.

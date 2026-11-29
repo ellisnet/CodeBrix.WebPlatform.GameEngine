@@ -1,0 +1,36 @@
+[package]
+name = "gameenginedemo"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "The frontend application of the GameEngineDemo sample: the CodeBrix.WebPlatform game engine (codebrix-gameengine) shown one feature group per page - the loop and the start action, drawing, input with gamepads and touch, sound and music, scenes, effects, maps and assets - with small sample games and a self-test of all of it, in Rust and Dioxus compiled to WebAssembly."
+license = "Apache-2.0"
+
+[dependencies]
+# The platform's shared crate (the one set-up call, REST transport), written into `platform/` by the build program;
+# the generated client code (src/generated) uses it.
+codebrix-webplatform = { path = "platform/codebrix-webplatform" }
+dioxus = { version = "=0.7.10", default-features = false, features = ["minimal", "web", "router", "document", "mounted", "asset"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# The game engine, from the CodeBrix.WebPlatform.GameEngine package's crate bundle (the build program registers it,
+# and with it the WebGpu, Graphics and Audio bundles it builds on; their crates are reached through the engine's
+# re-exports, `codebrix_gameengine::browser::{codebrix_webgpu, codebrix_webgpu_graphics, codebrix_audio}`).
+codebrix-gameengine = "=0.1.0"
+# The browser bindings, at the versions the platform's crate set carries: the page's address (query switches), the
+# title the self-test writes its result into, timers, and the gamepad page's live read-out of real pads.
+web-sys = { version = "=0.3.107", features = ["AudioContext", "AudioContextState", "BaseAudioContext", "CanvasRenderingContext2d", "Document", "DomRect", "Element", "Gamepad", "GamepadButton", "GamepadHapticActuator", "GamepadEffectParameters", "GamepadHapticEffectType", "GamepadMappingType", "HtmlCanvasElement", "HtmlElement", "ImageData", "Location", "Navigator", "Performance", "Window", "console"] }
+js-sys = "=0.3.107"
+wasm-bindgen = "=0.2.130"
+wasm-bindgen-futures = "=0.4.80"
+
+[features]
+# Hot reload for `dx serve`; never enabled for a build that ships.
+devtools = ["dioxus/devtools"]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+# No `strip`: wasm-bindgen needs the custom sections the linker writes; wasm-opt shrinks the file afterwards.

@@ -1,0 +1,59 @@
+# Line endings: LF, everywhere, on every platform.
+#
+# These rules stop a checkout from changing the committed LF files
+# (core.autocrlf=true on Windows would expand LF to CRLF). The vendored crate
+# folders record a checksum for every file, and cargo refuses to build from a
+# crate whose files no longer match, so a checkout that rewrote line endings
+# would break every vendored build.
+* text=auto eol=lf
+
+# Never touched. A binary file with newline translation applied to it is
+# silently corrupt, so these are declared rather than left to git's heuristic.
+*.png    binary
+*.nupkg  binary
+*.dylib  binary
+*.so     binary
+*.dll    binary
+*.pdb    binary
+*.xz     binary
+*.gz     binary
+*.zip    binary
+*.crate  binary
+*.wasm   binary
+*.a      binary
+*.lib    binary
+*.o      binary
+*.ico    binary
+*.jpg    binary
+*.gif    binary
+*.ttf    binary
+*.woff   binary
+*.woff2  binary
+
+# Audio files.
+*.ogg    binary
+*.oga    binary
+*.opus   binary
+*.mp3    binary
+*.wav    binary
+*.flac   binary
+*.m4a    binary
+*.aac    binary
+*.mid    binary
+
+# The vendored crate folders are byte-for-byte copies of their masters (the crates of the packages
+# this repository's packages depend on) or of what crates.io published; every vendored file has a
+# recorded checksum. Git must not normalise their line endings (some upstream files may be CRLF)
+# or cargo will refuse to build from them. Both packages' vendor folders. (*.svg files - the
+# CardsAndDice artwork - are text and stay LF, by the first rule.)
+src/CodeBrix.WebPlatform.GameEngine/Rust/vendor/**                 -text
+src/CodeBrix.WebPlatform.GameEngine.CardsAndDice/Rust/vendor/**    -text
+
+# The licence texts that came with the outside artwork are kept byte for byte as their authors
+# published them (one of them has CRLF line endings).
+src/CodeBrix.WebPlatform.GameEngine.CardsAndDice.Assets/Provenance/** -text
+
+# The Kenney files the samples carry are byte-for-byte copies of what Kenney published (several of
+# the licence files have CRLF line endings); git must not normalise them.
+samples/BrixInvaders/backend/BrixInvaders.Assets/Kenney/**        -text
+samples/GameEngineDemo/backend/GameEngineDemo.Assets/Files/Kenney/** -text

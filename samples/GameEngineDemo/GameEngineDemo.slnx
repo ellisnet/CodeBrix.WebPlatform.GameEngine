@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="MAINTAINER-README.txt" />
+    <File Path="README.md" />
+    <File Path="THIRD-PARTY-NOTICES.txt" />
+  </Folder>
+  <Folder Name="/Build/">
+    <Project Path="build/GameEngineDemo.BuildFrontend/GameEngineDemo.BuildFrontend.csproj" />
+  </Folder>
+  <Project Path="backend/GameEngineDemo.Api/GameEngineDemo.Api.csproj" />
+  <Project Path="backend/GameEngineDemo.Assets/GameEngineDemo.Assets.csproj" />
+  <Folder Name="/Tests/">
+    <Project Path="tests/GameEngineDemo.Assets.Tests/GameEngineDemo.Assets.Tests.csproj" />
+  </Folder>
+</Solution>

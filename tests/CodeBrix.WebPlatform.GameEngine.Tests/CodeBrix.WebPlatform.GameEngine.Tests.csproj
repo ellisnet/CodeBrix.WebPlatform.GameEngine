@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\CodeBrix.WebPlatform.GameEngine\CodeBrix.WebPlatform.GameEngine.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="xunit.v3" Version="4.0.3" />
+    <PackageReference Include="SilverAssertions.ApacheLicenseForever" Version="1.0.320.258" />
+  </ItemGroup>
+
+  <!--
+    THE REAL-MATERIALIZE TESTS (Materialize/): they run the platform's PlatformFrontend.MaterializeAsync
+    on a small frontend with this package's bundle registered (and, through it, the bundles of the
+    WebGpu, Graphics and Audio packages, whose buildTransitive targets copy their archives beside the
+    test assembly). FrontendBuilder is referenced at the exact version of the Core package the
+    library pins (FamilyVersions.props); its buildTransitive targets copy the platform's crates
+    archive beside the test assembly (frontend-crates/), as in a build program, and its assembly
+    carries the platform's shared crate, which Materialize writes into the frontend. The fixture
+    backend is built with this project and found beside it.
+  -->
+  <Import Project="..\..\src\CodeBrix.WebPlatform.GameEngine\FamilyVersions.props" />
+
+  <ItemGroup>
+    <PackageReference Include="CodeBrix.WebPlatform.FrontendBuilder.ApacheLicenseForever" Version="$(CodeBrixWebPlatformVersion)" />
+    <ProjectReference Include="..\CodeBrix.WebPlatform.GameEngine.Tests.SampleBackend\CodeBrix.WebPlatform.GameEngine.Tests.SampleBackend.csproj" />
+  </ItemGroup>
+
+  <!--
+    Also beside the test assembly: the first-party crate's Cargo.toml (its name and version, which
+    the test frontend names), and the test frontend's main.rs.
+  -->
+  <ItemGroup>
+    <None Include="..\..\src\CodeBrix.WebPlatform.GameEngine\Rust\codebrix-gameengine\Cargo.toml"
+          Link="codebrix-gameengine\Cargo.toml"
+          CopyToOutputDirectory="PreserveNewest"
+          Visible="false" />
+    <None Update="Materialize\frontend-main.rs" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

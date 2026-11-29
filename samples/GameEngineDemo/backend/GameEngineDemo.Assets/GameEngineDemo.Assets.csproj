@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>GameEngineDemo.Assets</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!--
+      ONE version for every CodeBrix.WebPlatform package, the same value as in the backend's and the build program's
+      project files. FOR NOW an UNPUBLISHED version from a local folder of packages (see MAINTAINER-README.txt, THE
+      PACKAGES); it moves to the published version before the sample is released.
+    -->
+    <WebPlatformPackageVersion>1.0.333.404</WebPlatformPackageVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      The platform's Core ONLY: the file-source interface (CodeBrix.WebPlatform.Core.FileSources). No ASP.NET of any
+      kind in this assembly: the backend (GameEngineDemo.Api) is the one web application of the sample.
+    -->
+    <PackageReference Include="CodeBrix.WebPlatform.Core.ApacheLicenseForever" Version="$(WebPlatformPackageVersion)" />
+  </ItemGroup>
+
+  <!--
+    THE DEMO'S FILES: everything below Files/ (Kenney's pictures, atlas and sounds with Kenney's licence file beside
+    them, the Roboto font with its licence file, the music tracks, the sample's own maps). They are NOT embedded: they
+    are copied as they are into the output folder of every project that references this one (the backend, the tests)
+    and into a published backend, below GameEngineDemo.Assets/, and GameEngineDemoFileSource serves them from disk.
+    The file's name in the source is its path below Files/, always with "/".
+  -->
+  <ItemGroup>
+    <None Remove="Files\**\*" />
+    <GameEngineDemoAsset Include="Files\**\*" ServedName="$([System.String]::Copy('%(RecursiveDir)').Replace('\', '/'))%(Filename)%(Extension)" />
+    <None Include="@(GameEngineDemoAsset)" Link="$(GameEngineDemoAssetFolder)/%(ServedName)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <!-- The folder below the output folder that holds the copies (GameEngineDemoFileSource.FolderName). -->
+    <GameEngineDemoAssetFolder>GameEngineDemo.Assets</GameEngineDemoAssetFolder>
+  </PropertyGroup>
+
+  <!--
+    THE LIST OF FILES, embedded as the resource "gameenginedemo-files.txt": one file name per line, exactly the files
+    copied above. The source serves exactly these names (a file left behind in an output folder by an earlier build is
+    not served), and refuses to start when one of them is missing from the folder.
+  -->
+  <Target Name="_WriteGameEngineDemoFileList" BeforeTargets="BeforeBuild">
+    <PropertyGroup>
+      <_GameEngineDemoFileList>$(IntermediateOutputPath)gameenginedemo-files.txt</_GameEngineDemoFileList>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(_GameEngineDemoFileList)" Lines="@(GameEngineDemoAsset->'%(ServedName)')" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <EmbeddedResource Include="$(_GameEngineDemoFileList)" LogicalName="gameenginedemo-files.txt" />
+      <FileWrites Include="$(_GameEngineDemoFileList)" />
+    </ItemGroup>
+  </Target>
+
+</Project>

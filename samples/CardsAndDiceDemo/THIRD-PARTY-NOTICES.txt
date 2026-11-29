@@ -1,0 +1,34 @@
+THIRD-PARTY NOTICES
+===================
+
+This file documents third-party content that is bundled with the CardsAndDiceDemo
+sample application of this repository (samples/CardsAndDiceDemo), together with
+the licences under which that content is provided.
+
+Third-party CODE is consumed as NuGet packages and as the Rust crates those
+packages bring. Each package carries its own licence and third-party notices
+(the CodeBrix.* packages ship their own THIRD-PARTY-NOTICES.txt, and the build
+program writes the notices of every crate compiled into the frontend beside the
+built frontend), so those are not reproduced here.
+
+The card, tarot, dice and symbol artwork and the five table sounds the sample
+shows and plays are not bundled with the sample: they are the
+CodeBrix.WebPlatform.GameEngine.CardsAndDice package's, served by the backend
+from the package's assets assembly. Where each set came from, and its licence,
+is in the repository's THIRD-PARTY-NOTICES.txt (section 2).
+
+------------------------------------------------------------------------
+Roboto  (bundled: frontend/assets/fonts/Roboto/Roboto-Regular.ttf)
+------------------------------------------------------------------------
+The font every label of the table is drawn in, and the lettering of the
+ELEMENTS table's composed cards (written into their SVG documents in the
+browser as outlines of Roboto's glyphs; nothing of it is stored). It is
+compiled into the frontend's WebAssembly; it is not part of any package of
+this repository.
+
+  Copyright 2011 The Roboto Project Authors
+  (https://github.com/googlefonts/roboto-classic)
+
+  Licensed under the SIL Open Font License, Version 1.1. The full licence text
+  is in frontend/assets/fonts/Roboto/OFL.txt, beside the font, taken with the
+  font from the CodeBrix.Platform.Fonts.Roboto repository.

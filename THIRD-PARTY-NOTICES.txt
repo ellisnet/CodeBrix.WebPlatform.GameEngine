@@ -1,0 +1,199 @@
+THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
+
+CodeBrix.WebPlatform.GameEngine brings a game engine, and cards, decks, piles,
+dice and a tabletop on it, to the browser frontends of CodeBrix.WebPlatform
+applications: its two packages carry the first-party Rust crates
+codebrix-gameengine and codebrix-gameengine-cardsanddice and the third-party
+Rust crates of their crate sets, each package in one archive, with the
+generated notices of those crates. CodeBrix.WebPlatform.GameEngine does not
+incorporate any third-party source code into its own assemblies.
+
+The CardsAndDice package also carries the card and dice artwork, embedded in
+its assets assembly (CodeBrix.WebPlatform.GameEngine.CardsAndDice.Assets) for
+an application's backend to serve. Some of that artwork, and the sounds, came
+from outside the project under CC0 or as public-domain works; section 2 below
+records where each set came from and on what basis it is redistributed.
+
+Jeremy Ellis and contributors license the CodeBrix.WebPlatform.GameEngine
+project to you under the terms set forth in the LICENSE file, which is located
+at the root of this repository. The LICENSE covers the code and the material
+written for the project, including the first-party Rust crates
+codebrix-gameengine and codebrix-gameengine-cardsanddice; it does not cover
+the vendored third-party crates listed below, which stay under their own
+licences, or the CC0 and public-domain artwork of section 2.
+
+If you have any questions about any third-party code or services referenced
+here, or if you believe that any third-party code has been included in
+CodeBrix.WebPlatform.GameEngine in error, please open a new issue at:
+https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/issues
+
+================================================================================
+
+1. The vendored Rust crates (carried in the packages' crate archives)
+
+The GameEngine package carries, in its crate archive
+tools/gameengine-crates/gameengine-crates.zip, and the repository in
+src/CodeBrix.WebPlatform.GameEngine/Rust/vendor, the Rust crates of its crate
+set - where an upstream package provides a crate, a byte-for-byte copy of
+its master (the copy of the CodeBrix.WebPlatform platform, or of the package
+of the family it comes from):
+  - the XML reader roxmltree (with memchr), at the CodeBrix.WebPlatform
+    platform's version and with the platform's content (it reads the engine's
+    XML texture atlases and Tiled maps);
+  - the decompressor flate2 (zlib and gzip; with its pure-Rust backend
+    miniz_oxide and the crates adler2, crc32fast and simd-adler32), at the
+    CodeBrix.WebPlatform platform's version and with the platform's content;
+  - the Zstandard decompressor ruzstd (MIT, Copyright (c) 2019 Moritz
+    Borcherding) with twox-hash (MIT, Copyright (c) 2015 Jake Goulding), the
+    hash that verifies a frame's checksum: no upstream package provides them,
+    so the GameEngine package carries them itself, exactly as crates.io
+    published them (both decompressors read compressed Tiled layer data);
+  - the browser binding crates wasm-bindgen, js-sys, web-sys and
+    wasm-bindgen-futures, with what they bring, at the CodeBrix.WebPlatform
+    platform's versions and with the platform's content (a frontend holds one
+    copy of each, shared with the platform).
+Every one of them but ruzstd and twox-hash is the platform's own copy, byte
+for byte. Each is exactly as crates.io published it, with ONE exception,
+web-sys: the platform's copy is
+MODIFIED in one way only - in its binding files (src/features/gen_*.rs), lines
+`#[cfg(web_sys_unstable_apis)]` were removed in front of the declarations that
+only add to the crate, and each file so changed begins with a notice of the
+change (what was changed, from which crates.io release, by the
+CodeBrix.WebPlatform project, and where it is recorded) - and nothing else was
+changed. web-sys is used under the Apache License 2.0 (elected from its "MIT
+OR Apache-2.0"), whose text travels inside the crate. The record of every
+removed line is in the CodeBrix.WebPlatform repository
+(src/CodeBrix.WebPlatform.FrontendBuilder/Rust/vendoring/web-sys).
+The CardsAndDice package carries no third-party crate of its own: the crates
+its crate builds on come from the packages it depends on.
+Their entries - versions, checksums, the licence each is used under and the
+full licence texts, and which of them are compiled into an application's
+WebAssembly file - are in the generated notices that travel with the crates:
+src/CodeBrix.WebPlatform.GameEngine/Rust/notices/THIRD-PARTY-NOTICES-GameEngineCrates.txt
+(in the package: tools/gameengine-crates/THIRD-PARTY-NOTICES-GameEngineCrates.txt;
+a build program reads it with GameEngineCrates.ReadNotices()) and
+src/CodeBrix.WebPlatform.GameEngine.CardsAndDice/Rust/notices/THIRD-PARTY-NOTICES-GameEngineCardsAndDiceCrates.txt
+(in the package: tools/gameengine-cardsanddice-crates/; read with
+CardsAndDiceCrates.ReadNotices()).
+
+================================================================================
+
+2. The CardsAndDice artwork (embedded in the assets assembly)
+
+The assets assembly CodeBrix.WebPlatform.GameEngine.CardsAndDice.Assets,
+packed into the CardsAndDice package, embeds SVG artwork and Ogg sounds, served
+by an application's backend (CardsAndDiceFileSource). It is never compiled
+into an application's WebAssembly file. The sets that came from outside the
+project are listed below. None of their permissions requires an artist credit
+screen or individual attribution; they are credited here anyway.
+
+THE PER-FILE MANIFEST is catalog.json, embedded in the assembly (and served by
+the file source as catalog.json; in the repository at
+src/CodeBrix.WebPlatform.GameEngine.CardsAndDice.Assets/catalog.json): for
+every file its key, its source address or bundle path, its licence
+identifier, the SHA-256 of the bytes as shipped and the SHA-256 of the
+original before any conversion (the same for an unchanged file).
+
+A. KENNEY - CC0-1.0
+   Author/distributor: Kenney (Kenney Vleugels), https://kenney.nl/
+   Source: Jeremy Ellis's purchased Kenney Game Assets All-in-1 3.6.0 bundle.
+   Included: Board Game Icons 1.1 (Vector/Icons; the files under
+   symbols/kenney/), Board Game Info 1.0 (Vector/Fantasy; the files under
+   symbols/info/), and five Casino Audio 1.1 effects (the files under
+   sounds/). Files are unmodified. Their packs' License.txt files designate
+   Creative Commons Zero and state that credit is optional. Payment is not the
+   permission basis: CC0 is.
+     https://kenney.nl/assets/board-game-icons
+     https://kenney.nl/assets/board-game-info
+     https://kenney.nl/assets/casino-audio
+   License: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+   Copies of the three original licence files are embedded too (served as
+   Provenance/Board-Game-Icons-License.txt, Provenance/Board-Game-Info-License.txt
+   and Provenance/Casino-Audio-License.txt; in the repository under
+   src/CodeBrix.WebPlatform.GameEngine.CardsAndDice.Assets/Provenance/).
+
+B. TRADITIONAL PLAYING CARDS - CC0-1.0
+   Author: Adrian Kennard (RevK). https://www.me.uk/cards/
+   The files under playing/traditional/. The creator designates the cards CC0
+   and says attribution is not required. Court designs are based on
+   nineteenth-century Goodall & Son cards. Only the standard 52-card
+   English-suit deck with Plain ace was imported; no alternate branded variant
+   is included. The SVG roots were extracted from the creator's generated deck
+   page; the vector artwork was not otherwise changed.
+   License: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+C. HISTORICAL RIDER-WAITE-SMITH TAROT - PUBLIC DOMAIN
+   Artist: Pamela Colman Smith (1878-1951), conceived with Arthur Edward Waite
+   (1857-1942). Original Pam-A edition, 1909/1910, not a modern recolouring.
+   The files under tarot/.
+   Source set: https://commons.wikimedia.org/wiki/Category:Rider-Waite-Smith_tarot_deck_(TaionWC)
+   Scans uploaded by TaionWC; the file pages identify the source as
+   muzendo.jp/blog/. Each imported file was checked for a public-domain
+   designation. The Commons file pages designate the work public domain in the
+   US through early publication and in its country of origin through expired
+   copyright. Smith's death in 1951 also places the original drawings beyond
+   life-plus-70 terms as of 2022. This records the basis used here, not a claim
+   about every country's term or about later editions, recolourings, card
+   backs or brands.
+   Public Domain Mark: https://creativecommons.org/publicdomain/mark/1.0/
+   Modification: the scanned JPEGs were converted into coloured SVG paths
+   (vtracer 0.6.15, after resizing to fit 620 x 1000; Wikimedia's cached
+   960px renditions were used where originals were rate limited, and each
+   entry's Source names the exact rendition downloaded). No raster image is
+   embedded in those SVG files; the original print and paper texture is kept;
+   the traces are automated, not hand-redrawn restorations. The tools were
+   build-time utilities and are not redistributed.
+   The per-card record - each card's Commons file page, the downloaded
+   address, its hashes, the public-domain designation read from the file page
+   and the trace settings - is tarot-provenance.json, embedded in the assembly
+   (served as tarot-provenance.json; in the repository at
+   src/CodeBrix.WebPlatform.GameEngine.CardsAndDice.Assets/tarot-provenance.json).
+
+D. STAR OF ISHTAR - PUBLIC DOMAIN (PD-self)
+   Artist: Raphael 75 (Raphael). Published 8 December 2009.
+   File page: https://commons.wikimedia.org/wiki/File:Ishtar-star-symbol.svg
+   Reviewed revision: https://commons.wikimedia.org/w/index.php?title=File:Ishtar-star-symbol.svg&oldid=1210908454
+   Original: https://upload.wikimedia.org/wikipedia/commons/f/f9/Ishtar-star-symbol.svg
+   The creator releases this work into the public domain worldwide, with a
+   fallback permission to use it for any purpose without conditions where
+   dedication is not possible. No attribution condition is imposed. The
+   original SVG is embedded as symbols/historical/ishtar-star.svg, byte for
+   byte unchanged. The card backs backs/royal.svg, backs/celestial.svg and
+   backs/crimson.svg incorporate its original vector geometry and colours,
+   scaled and centred inside a medallion of the project's own frame; their
+   SourceSha256 in the catalog identifies the input star and their Sha256 the
+   complete composite file.
+
+The rest of the artwork - the simple playing cards and the jokers
+(playing/simple/), the card-back frames, the dice and die faces (dice/), and
+the numeric and geometric symbols (symbols/values/, symbols/original/) - is
+the project's own original artwork, not third-party material. The
+CardsAndDice package is Apache-2.0; these catalog entries, labelled "MIT",
+are offered under the MIT licence as first released in the .NET
+CodeBrix.Platform.GameEngine repository. That licence's text, word for word
+as that repository's root LICENSE has it, ships with them as
+LICENSE-CardsAndDiceOriginalArtwork.txt: at the root of the CardsAndDice
+package, embedded in its assets assembly and served by CardsAndDiceFileSource
+beside catalog.json (in this repository at
+src/CodeBrix.WebPlatform.GameEngine.CardsAndDice.Assets/LICENSE-CardsAndDiceOriginalArtwork.txt).
+The three card backs (backs/royal.svg, backs/celestial.svg, backs/crimson.svg)
+also incorporate the public-domain Star of Ishtar (D above).
+
+================================================================================
+
+3. The samples (not part of either package)
+
+The sample applications under samples/ carry pictures, sounds and fonts of
+their own copying - Kenney's CC0 asset packs (BrixInvaders, GameEngineDemo),
+the Roboto and Merriweather typefaces under the SIL Open Font License
+(GameEngineDemo, CardsAndDiceDemo, GoddessTempleDiscovery), each with its
+licence file beside it, and art traced from public-domain and CC0 sources
+(GoddessTempleDiscovery). They are listed in each sample's own
+THIRD-PARTY-NOTICES.txt (samples/<name>/THIRD-PARTY-NOTICES.txt); none of them
+is in a package of this repository. The music of the BrixInvaders and
+GameEngineDemo samples is original to this repository and covered by its
+LICENSE.
+
+================================================================================
+
+END OF THIRD-PARTY SOFTWARE NOTICES AND INFORMATION

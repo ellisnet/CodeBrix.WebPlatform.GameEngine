@@ -424,3 +424,23 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# ---------------------------------------------------------------------------
+# The GameEngine and CardsAndDice libraries' Rust material
+# ---------------------------------------------------------------------------
+# cargo's build output from cargo commands on the crate sets.
+src/CodeBrix.WebPlatform.GameEngine/Rust/gameengine-crates/target/
+src/CodeBrix.WebPlatform.GameEngine.CardsAndDice/Rust/cardsanddice-crates/target/
+# The first-party crates: cargo's build output and a lock file, written when their tests run (each
+# crate is a library: an application's own lock decides its dependencies, and neither file enters
+# a crate archive).
+src/CodeBrix.WebPlatform.GameEngine/Rust/codebrix-gameengine/target/
+src/CodeBrix.WebPlatform.GameEngine/Rust/codebrix-gameengine/Cargo.lock
+src/CodeBrix.WebPlatform.GameEngine.CardsAndDice/Rust/codebrix-gameengine-cardsanddice/target/
+src/CodeBrix.WebPlatform.GameEngine.CardsAndDice/Rust/codebrix-gameengine-cardsanddice/Cargo.lock
+
+# The vendored crate folders are exact copies of their masters or of what crates.io published.
+# Every vendored file has a recorded checksum and cargo refuses to build when one is missing, so
+# NOTHING above may hide a file inside them. These lines must stay last.
+!src/CodeBrix.WebPlatform.GameEngine/Rust/vendor/**
+!src/CodeBrix.WebPlatform.GameEngine.CardsAndDice/Rust/vendor/**

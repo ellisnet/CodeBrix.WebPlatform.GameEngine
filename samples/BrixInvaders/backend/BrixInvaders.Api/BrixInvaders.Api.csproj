@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!--
+      The built frontend application is build output in frontend-built/ (written by the build program; it ignores
+      itself in git), which the Backend package serves and carries into the build and publish output. The SDK's
+      static-web-assets layer is switched off so that a development or test host serves exactly that folder.
+    -->
+    <StaticWebAssetsEnabled>false</StaticWebAssetsEnabled>
+    <RootNamespace>BrixInvaders.Api</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!--
+      ONE version for every CodeBrix.WebPlatform package, the same value as in the build program's and the assets
+      project's files (build/BrixInvaders.BuildFrontend, backend/BrixInvaders.Assets). FOR NOW an UNPUBLISHED version
+      from a local folder of packages (see MAINTAINER-README.txt, THE PACKAGES); it moves to the published version
+      before the sample is released.
+    -->
+    <WebPlatformPackageVersion>1.0.333.404</WebPlatformPackageVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The platform's backend library; it brings CodeBrix.WebPlatform.Core with it. -->
+    <PackageReference Include="CodeBrix.WebPlatform.Backend.ApacheLicenseForever" Version="$(WebPlatformPackageVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      The game's files and their file source (BrixInvaders.Assets): the files are copied beside this backend, below
+      BrixInvaders.Assets/, and served from disk.
+    -->
+    <ProjectReference Include="..\BrixInvaders.Assets\BrixInvaders.Assets.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,38 @@
+[package]
+name = "cardsanddicedemo"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "The frontend application of the CardsAndDiceDemo sample: the Fortune Table - playing cards, the tarot, dice, a gallery of every artwork and a dealer table - on the CodeBrix.WebPlatform game engine with the CardsAndDice crate (codebrix-gameengine-cardsanddice), with an unattended walkthrough as its self-test, in Rust and Dioxus compiled to WebAssembly."
+license = "Apache-2.0"
+
+[dependencies]
+# The platform's shared crate (the one set-up call, REST transport), written into `platform/` by the build program;
+# the generated client code (src/generated) uses it.
+codebrix-webplatform = { path = "platform/codebrix-webplatform" }
+dioxus = { version = "=0.7.10", default-features = false, features = ["minimal", "web", "document", "mounted", "asset"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# The game engine and the cards, from the CodeBrix.WebPlatform.GameEngine and .CardsAndDice packages' crate bundles
+# (the build program registers them, and with them the WebGpu, Graphics, Audio and Animation bundles they build on;
+# their crates are reached through the re-exports, `codebrix_gameengine::browser::{codebrix_webgpu, codebrix_audio,
+# ..}` and `codebrix_gameengine_cardsanddice::browser::codebrix_webgpu_animation`).
+codebrix-gameengine = "=0.1.0"
+codebrix-gameengine-cardsanddice = "=0.1.0"
+# The browser bindings, at the versions the platform's crate set carries: the page's address (the self-test switch),
+# the clock the walkthrough measures with, the title it writes its result into, and the canvas read-back.
+web-sys = { version = "=0.3.107", features = ["AudioContext", "AudioContextState", "BaseAudioContext", "CanvasRenderingContext2d", "Document", "DomRect", "Element", "HtmlCanvasElement", "HtmlElement", "ImageData", "Location", "Performance", "Window", "console"] }
+js-sys = "=0.3.107"
+wasm-bindgen = "=0.2.130"
+wasm-bindgen-futures = "=0.4.80"
+
+[features]
+# Hot reload for `dx serve`; never enabled for a build that ships.
+devtools = ["dioxus/devtools"]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+# No `strip`: wasm-bindgen needs the custom sections the linker writes; wasm-opt shrinks the file afterwards.

@@ -1,0 +1,15 @@
+# Only for resolving and auditing the GameEngine crate set inside the
+# CodeBrix.WebPlatform.GameEngine repository: the crates come from the vendored folder beside this
+# one, never from the network.
+#     cargo metadata --offline --locked --format-version 1
+#     cargo check --offline --locked --target wasm32-unknown-unknown
+# (with CARGO_TARGET_DIR outside the repository). The first-party crate codebrix-gameengine is NOT
+# built from here: MAINTAINER-README.txt (BUILDING, TESTING) says how it is built and tested against
+# a materialized frontend. Re-vendoring (`LibraryChecker revendor`) re-takes the vendor folder
+# without this file: every crate an upstream package provides from that package's archive (its
+# master), only the others from crates.io.
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "../vendor"

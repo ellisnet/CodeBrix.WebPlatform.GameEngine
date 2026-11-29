@@ -1,0 +1,97 @@
+# codebrix-gameengine: the first-party crate of the CodeBrix.WebPlatform.GameEngine package. It is
+# NOT published on crates.io: the package carries it in its crate archive, in vendored form, and
+# the platform's frontend build writes it into the application's vendor folder. A frontend names
+# it like any crate:
+#     codebrix-gameengine = "0.1"
+#
+# TWO PARTS, as codebrix-audio has them:
+#   - every module except `browser` is browser-free plain Rust, built and tested on the host
+#     (`cargo test`): the loop arithmetic, pause, start action, input, actions, gestures, gamepad
+#     mapping, draw lists, scenes, coordinate systems, views, tilesheets, animation, movement,
+#     collisions, effects curves, the music director as arithmetic over a sound interface, and
+#     the browser-free halves of the browser module's work (`browser_support`);
+#   - `src/browser/` is compiled for wasm32 only (the canvas component, the renderer over the
+#     graphics crate's SpriteBatch, gamepad polling, the bridge to the audio engine).
+#
+# EVERY DEPENDENCY IS AN EXACT VERSION that this package's vendored crates or its MASTERS carry:
+# roxmltree and flate2 are the PLATFORM's (its copy is the master; they are vendored here byte for
+# byte); ruzstd (with twox-hash) is this package's own, from crates.io;
+# dioxus, web-sys, js-sys, wasm-bindgen and wasm-bindgen-futures are the platform's;
+# codebrix-webgpu, codebrix-webgpu-graphics and codebrix-audio are the first-party crates of the
+# WebGpu, Graphics and Audio packages, at the versions their archives carry;
+# codebrix-webplatform-types is the platform's own browser-free crate, at the version the
+# FrontendBuilder of the Core pin carries.
+#
+# THE HOST BUILD COMPILES ONLY roxmltree (and memchr through it), flate2 (with miniz_oxide, adler2,
+# simd-adler32, crc32fast and cfg-if) and ruzstd (with twox-hash): everything the browser module
+# uses is a wasm32-only dependency, so the host tests of the browser-free modules (and a game's
+# rules crate that depends on this one) never compile dioxus, wgpu or web-sys. Cargo still
+# RESOLVES them for a host build (a lock file covers every target), so the crate is built against
+# a materialized frontend's vendor folder: MAINTAINER-README.txt (BUILDING, TESTING) gives the
+# commands.
+#
+# Change `version` whenever the crate's content changes in a release of the package: cargo treats
+# a name and version from a vendor folder as unchanging.
+[package]
+name = "codebrix-gameengine"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "A 2D / 2.5D game engine for CodeBrix.WebPlatform frontends: the fixed-step loop, pause and start action, input with gamepads and touch, input actions, draw lists, scenes and tiles in seven coordinate systems, views, tilesheets, sprites, animation, movement, collisions, particles, lighting, display effects, a music director, and the game canvas over WebGPU and Web Audio."
+license = "Apache-2.0"
+repository = "https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine"
+
+[dependencies]
+# The XML reader (texture atlases, Tiled maps): the platform's copy is the master. Default
+# features (std). It reads XML; it does not write it.
+roxmltree = "=0.21.2"
+
+# The decompressors of compressed Tiled layer data (every target, pure Rust, host-tested): flate2
+# for zlib and gzip - the platform's copy is the master, default features (its pure-Rust backend);
+# ruzstd for Zstandard - this package's own crate set carries it (with twox-hash, for the frame
+# checksum), default features (`hash`, `std`).
+flate2 = "=1.1.11"
+ruzstd = "=0.9.1"
+
+# The browser module (src/browser/), wasm32 only: the canvas host, the text facility and the
+# image decoders of codebrix-webgpu; SpriteBatch and textures of codebrix-webgpu-graphics; the
+# AudioEngine of codebrix-audio; the GameCanvas component through dioxus (the platform's, with
+# codebrix-webgpu's features); and web-sys for gamepads (with the RELEASED rumble declarations:
+# GamepadHapticActuator, GamepadEffectParameters, GamepadHapticEffectType - named by their cargo
+# features, never by a build switch), the screen wake lock (WakeLock, WakeLockSentinel,
+# WakeLockType - released too), the page's user activation before fullscreen and pointer lock
+# (UserActivation - released), fullscreen, pointer lock, the cursor, page visibility and focus,
+# external links and the console. Features add no crates.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+codebrix-webplatform-types = "=1.1.0"
+codebrix-webgpu = "=1.9.0"
+codebrix-webgpu-graphics = "=1.10.2"
+codebrix-audio = "=0.1.6"
+dioxus = { version = "=0.7.10", default-features = false, features = ["macro", "html", "signals", "hooks", "mounted"] }
+web-sys = { version = "=0.3.107", features = [
+    "console",
+    "CssStyleDeclaration",
+    "Document",
+    "Element",
+    "Event",
+    "EventTarget",
+    "Gamepad",
+    "GamepadButton",
+    "GamepadEffectParameters",
+    "GamepadHapticActuator",
+    "GamepadHapticEffectType",
+    "GamepadMappingType",
+    "HtmlCanvasElement",
+    "HtmlElement",
+    "MouseEvent",
+    "Navigator",
+    "UserActivation",
+    "VisibilityState",
+    "WakeLock",
+    "WakeLockSentinel",
+    "WakeLockType",
+    "Window",
+] }
+js-sys = "=0.3.107"
+wasm-bindgen = "=0.2.130"
+wasm-bindgen-futures = "=0.4.80"

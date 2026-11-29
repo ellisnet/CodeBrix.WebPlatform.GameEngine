@@ -1,0 +1,58 @@
+# THE GameEngine CRATE SET. This manifest is never built into anything: it names the third-party
+# crates the first-party crate codebrix-gameengine uses, with their features, so that the vendor
+# folder ../vendor holds exactly the crates that resolution needs. Its Cargo.lock beside it fixes
+# their versions.
+#
+# THE MASTER-COPY RULE: every crate a package this one depends on provides - the
+# platform, the WebGpu package, the Graphics package, the Audio package - is taken from THAT
+# package's crates (the copy of the furthest-upstream package that provides the name, its MASTER),
+# byte for byte, and never from crates.io; only a crate no upstream package provides would be
+# fetched from crates.io. `LibraryChecker revendor` does that (`revendor --plan` first);
+# vendoring/web-bindings/UPGRADE-README.txt says how the set is derived.
+#
+# NAMES ONLY THIRD-PARTY CRATES. The first-party crates the engine builds on (codebrix-webgpu,
+# codebrix-webgpu-graphics, codebrix-audio) and the platform's codebrix-webplatform-types are named
+# by codebrix-gameengine's own manifest, never here: they are not on crates.io and reach a frontend
+# through their own packages' bundles and the platform's patch table.
+#
+# Repository-only (not in the package). Its target is a browser build (wasm32-unknown-unknown); the
+# crates also build for the host, where the first-party crate's unit tests run.
+[package]
+name = "codebrix-webplatform-gameengine-crates"
+version = "1.0.0"
+edition = "2021"
+publish = false
+description = "The crate set of the CodeBrix.WebPlatform.GameEngine package: the third-party crates the game engine's frontend crate may use offline."
+license = "Apache-2.0"
+
+# The XML reader the engine's atlas and Tiled readers use (every target): the PLATFORM's crate
+# (its copy is the master), at the platform's exact version; it brings memchr, also the platform's.
+[dependencies]
+roxmltree = "=0.21.2"
+
+# The decompressors the engine's Tiled reader uses for compressed layer data (every target; pure
+# Rust, no build script that compiles C). zlib and gzip: flate2, the PLATFORM's crate (its copy is
+# the master) at the platform's exact version with its default features - the pure-Rust backend
+# (miniz_oxide, with crc32fast for gzip's CRC-32 and adler2 for zlib's Adler-32), exactly as the
+# platform's set has it. Zstandard: ruzstd, which no upstream package provides, so it is fetched
+# from crates.io into this set, with its default features (`hash`, `std`): `hash` brings twox-hash
+# (default features off, `xxhash64` only - as ruzstd asks), with which a frame's checksum is
+# verified. Nothing else comes in.
+flate2 = "=1.1.11"
+ruzstd = "=0.9.1"
+
+# The browser binding crates, for the engine's browser layer (wasm32 only): the PLATFORM'S crates
+# at the platform's exact versions (a frontend's build has one copy of each, shared with the
+# platform and every other bundle). web-sys features add no crates (its features name only other
+# features), so the engine's web-sys feature list lives in codebrix-gameengine's own manifest, not
+# here. Through the lock they bring only platform crates, at the platform's versions.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "=0.2.130"
+js-sys = "=0.3.107"
+web-sys = "=0.3.107"
+wasm-bindgen-futures = "=0.4.80"
+
+# Nothing is ever built from this package (its src/lib.rs is empty on purpose), so cargo's check of
+# unused dependencies would name every crate above; it is switched off here only.
+[lints.cargo]
+unused_dependencies = "allow"

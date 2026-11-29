@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>GoddessTempleDiscovery.Assets</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!--
+      ONE version for every CodeBrix.WebPlatform package, the same value as in the backend's and the build program's
+      project files. FOR NOW an UNPUBLISHED version from a local folder of packages (see MAINTAINER-README.txt, THE
+      PACKAGES); it moves to the published version before the sample is released.
+    -->
+    <WebPlatformPackageVersion>1.0.333.404</WebPlatformPackageVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      The platform's Core ONLY: the file-source interface (CodeBrix.WebPlatform.Core.FileSources) and the contract
+      attributes. No ASP.NET of any kind in this assembly: the backend (GoddessTempleDiscovery.Api) is the one web
+      application of the sample.
+    -->
+    <PackageReference Include="CodeBrix.WebPlatform.Core.ApacheLicenseForever" Version="$(WebPlatformPackageVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      The game's art and fonts, embedded in the assembly. The resource name is the file's name in the file source:
+      the path below Art/ or Fonts/, with the folder in lower case ("art/deities/deity-inanna.svg",
+      "fonts/merriweather/Merriweather-Regular.ttf"); GoddessTempleFileSource serves them under exactly those names,
+      ArtCatalog and FontAssets read them for the Field Journal. Art/ holds the 263 SVG files and ART-LICENSE.md, copied
+      byte for byte from the desktop game; Fonts/merriweather/ holds Merriweather Regular, Bold and Italic and the
+      font repository's OFL.txt, copied byte for byte from CodeBrix.Platform.Fonts.Merriweather (SIL Open Font
+      License 1.1 - in the sample only, never in a package). A font folder added here (Fonts/noto-sans-cuneiform/, see
+      MAINTAINER-README.txt) is embedded and served by the same rule.
+    -->
+    <None Remove="Art\**\*" />
+    <None Remove="Fonts\**\*" />
+    <EmbeddedResource Include="Art\**\*" LogicalName="art/%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Fonts\**\*" LogicalName="fonts/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

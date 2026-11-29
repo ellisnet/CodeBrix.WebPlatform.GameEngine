@@ -1,0 +1,8 @@
+The demo's own map (the GameEngineDemo sample's own work, Apache-2.0 with the repository):
+
+  meadow.tmx    a Tiled map (orthogonal, 24 x 12 cells of 16 px, CSV layer data): the layers "ground" and
+                "decor" and an object layer "spawns" (a point "player", a rectangle "goal")
+  meadow.tsx    its external tile set (8 tiles; "collision" properties: blocking ground, dirt and stone,
+                water and coins as triggers; an animated water tile)
+  maptiles.png  the tile set's picture, 64 x 32, drawn by a small program of the sample's maintainer
+                (flat colours and simple shapes, no third-party art)

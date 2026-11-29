@@ -1,0 +1,21 @@
+# goddesstemplediscovery-game: the GoddessTempleDiscovery game on the table, browser-free (host-tested). It mirrors
+# the desktop game's GoddessTempleDiscovery.Game library: the table session over the CardsAndDice crate's table model
+# (decks, areas, dice forced to the rules engine's values, every engine event a queued table step), the card face
+# composer (SVG text with every letter a vector path, from a glyph outline source the frontend gives it), the HUD
+# painted into the engine's draw lists, the player's controls and the narrator, the computer teams' pacing, the
+# settings and the last setup as key/value text behind a storage seam, and the texts of the panes. It knows nothing
+# of a browser: the frontend gives it fonts, art and storage.
+[package]
+name = "goddesstemplediscovery-game"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "The GoddessTempleDiscovery game on the CodeBrix.WebPlatform game engine's CardsAndDice table: session, presentation queue, card faces as SVG with vector text, HUD, controls, pacing, settings and the panes' texts, browser-free."
+license = "Apache-2.0"
+
+[dependencies]
+goddesstemplediscovery-rules = { path = "../goddesstemplediscovery-rules" }
+codebrix-gameengine = "=0.1.0"
+codebrix-gameengine-cardsanddice = "=0.1.0"
+# The XML reader of the platform's crate set (the master copy, brought by the engine): the SVG art is read with it.
+roxmltree = "=0.21.2"

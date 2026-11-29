@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+    <File Path="MAINTAINER-README.txt" />
+    <File Path="THIRD-PARTY-NOTICES.txt" />
+    <File Path="backend/GoddessTempleDiscovery.Assets/Art/ART-LICENSE.md" />
+  </Folder>
+  <Folder Name="/Build/">
+    <Project Path="build/GoddessTempleDiscovery.BuildFrontend/GoddessTempleDiscovery.BuildFrontend.csproj" />
+  </Folder>
+  <Project Path="backend/GoddessTempleDiscovery.Api/GoddessTempleDiscovery.Api.csproj" />
+  <Project Path="backend/GoddessTempleDiscovery.Assets/GoddessTempleDiscovery.Assets.csproj" />
+  <Project Path="backend/GoddessTempleDiscovery.Journal/GoddessTempleDiscovery.Journal.csproj" />
+  <Folder Name="/Tests/">
+    <Project Path="tests/GoddessTempleDiscovery.Api.Tests/GoddessTempleDiscovery.Api.Tests.csproj" />
+    <Project Path="tests/GoddessTempleDiscovery.Assets.Tests/GoddessTempleDiscovery.Assets.Tests.csproj" />
+    <Project Path="tests/GoddessTempleDiscovery.Journal.Tests/GoddessTempleDiscovery.Journal.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,31 @@
+<Project>
+
+  <!--
+    THE FAMILY VERSIONS: the ONE place in this repository (outside samples/) where the versions of
+    the other CodeBrix.WebPlatform packages are written. Imported, never packed, by every project
+    that references one of them: the two libraries, the assets assembly, the maintainer tool and
+    the tests. Every reference is EXACT (Version="[$(...)]") where a packed project makes it, so a
+    change here moves every pin together.
+
+      CodeBrixWebPlatformVersion        the platform's packages (Core, FrontendBuilder, ...): one
+                                        version for all of them.
+      CodeBrixWebPlatformWebGpuVersion  the WebGpu family (CodeBrix.WebPlatform.WebGpu, .Graphics
+                                        and .Animation), built and published together under one
+                                        version.
+      CodeBrixWebPlatformAudioVersion   CodeBrix.WebPlatform.Audio.
+
+    THE ONE-CORE RULE: the WebGpu family release and the Audio release used together
+    must pin the SAME Core, and it must be the Core named here (each pins Core exactly, so NuGet
+    refuses anything else). LibraryChecker's platform group checks it.
+
+    A release that is not yet on nuget.org is restored from a local folder of its packages passed
+    to the restore (RestoreAdditionalProjectSources=<folder>, as a -p: switch or an environment
+    variable). There is no nuget.config and no feed folder in the repository.
+  -->
+  <PropertyGroup>
+    <CodeBrixWebPlatformVersion>1.0.333.404</CodeBrixWebPlatformVersion>
+    <CodeBrixWebPlatformWebGpuVersion>1.0.333.430</CodeBrixWebPlatformWebGpuVersion>
+    <CodeBrixWebPlatformAudioVersion>1.0.333.413</CodeBrixWebPlatformAudioVersion>
+  </PropertyGroup>
+
+</Project>

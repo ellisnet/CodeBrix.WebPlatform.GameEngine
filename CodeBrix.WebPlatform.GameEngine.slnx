@@ -1,0 +1,25 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+    <File Path="AGENT-README.txt" />
+    <File Path="EXTRAS-README.txt" />
+    <File Path="global.json" />
+    <File Path="icon-codebrix-128.png" />
+    <File Path="LICENSE" />
+    <File Path="MAINTAINER-README.txt" />
+    <File Path="README-INDEX.txt" />
+    <File Path="README.md" />
+    <File Path="THIRD-PARTY-NOTICES.txt" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="tests/CodeBrix.WebPlatform.GameEngine.CardsAndDice.Assets.Tests/CodeBrix.WebPlatform.GameEngine.CardsAndDice.Assets.Tests.csproj" />
+    <Project Path="tests/CodeBrix.WebPlatform.GameEngine.CardsAndDice.Tests/CodeBrix.WebPlatform.GameEngine.CardsAndDice.Tests.csproj" />
+    <Project Path="tests/CodeBrix.WebPlatform.GameEngine.LibraryChecker.Tests/CodeBrix.WebPlatform.GameEngine.LibraryChecker.Tests.csproj" />
+    <Project Path="tests/CodeBrix.WebPlatform.GameEngine.Tests/CodeBrix.WebPlatform.GameEngine.Tests.csproj" />
+    <Project Path="tests/CodeBrix.WebPlatform.GameEngine.Tests.SampleBackend/CodeBrix.WebPlatform.GameEngine.Tests.SampleBackend.csproj" />
+  </Folder>
+  <Project Path="libs/CodeBrix.WebPlatform.GameEngine.LibraryChecker/CodeBrix.WebPlatform.GameEngine.LibraryChecker.csproj" />
+  <Project Path="src/CodeBrix.WebPlatform.GameEngine.CardsAndDice.Assets/CodeBrix.WebPlatform.GameEngine.CardsAndDice.Assets.csproj" />
+  <Project Path="src/CodeBrix.WebPlatform.GameEngine.CardsAndDice/CodeBrix.WebPlatform.GameEngine.CardsAndDice.csproj" />
+  <Project Path="src/CodeBrix.WebPlatform.GameEngine/CodeBrix.WebPlatform.GameEngine.csproj" />
+</Solution>

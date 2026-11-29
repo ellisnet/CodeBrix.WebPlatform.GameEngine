@@ -1,0 +1,52 @@
+# codebrix-gameengine-cardsanddice: the first-party crate of the
+# CodeBrix.WebPlatform.GameEngine.CardsAndDice package. It is NOT published on crates.io: the
+# package carries it in its crate archive, in vendored form, and the platform's frontend build
+# writes it into the application's vendor folder. A frontend names it like any crate:
+#     codebrix-gameengine-cardsanddice = "0.1"
+#
+# Cards, decks, piles, dice and an animated tabletop on the game engine (codebrix-gameengine), with
+# the card artwork drawn through the Animation package's SVG reader.
+#
+# TWO PARTS, as the engine has them:
+#   - every module except `browser` is browser-free plain Rust, built and tested on the host
+#     (`cargo test`): cards, decks, piles, dice, layouts, the table with its animation and its
+#     queue of steps, the texture cache's policy and the catalog. Outcomes come from the crate's
+#     own seeded generator (no random-number crate): a seeded game replays identically.
+#   - `src/browser/` is compiled for wasm32 only: the artwork drawn ONCE into textures through the
+#     Animation package (`DrawingSvg`, `OffscreenRenderer`), handed to the engine as render
+#     targets, and the table attached to a running engine (time, pointer, sounds, draw lists).
+#
+# EVERY DEPENDENCY IS AN EXACT VERSION that a package this one depends on carries (the MASTER
+# copies): codebrix-gameengine is the GameEngine package's first-party crate (this repository's),
+# codebrix-webgpu-animation the Animation package's, codebrix-webplatform-types the platform's
+# browser-free crate (at the version the FrontendBuilder of the Core pin carries). The crate set
+# (../cardsanddice-crates/Cargo.toml) names no third-party crate: everything comes through them.
+#
+# THE HOST BUILD COMPILES ONLY codebrix-gameengine's browser-free part (with its host crates:
+# roxmltree and memchr, flate2 and its backend, ruzstd and twox-hash):
+# the Animation crate and the types crate are wasm32-only dependencies. Cargo still RESOLVES them
+# for a host build (a lock file covers every target), so the crate is built against a materialized
+# frontend's vendor folder: MAINTAINER-README.txt (BUILDING, TESTING) gives the commands.
+#
+# Change `version` whenever the crate's content changes in a release of the package: cargo treats
+# a name and version from a vendor folder as unchanging.
+[package]
+name = "codebrix-gameengine-cardsanddice"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Cards, decks, piles, dice and an animated tabletop for CodeBrix.WebPlatform frontends, on the game engine codebrix-gameengine."
+license = "Apache-2.0"
+repository = "https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine"
+
+[dependencies]
+# The engine: its maths types and JSON reader (every target), and its browser module (wasm32):
+# draw lists, the render-target adoption, input, the sound facade, the canvas, graphics and audio
+# crates through its re-exports.
+codebrix-gameengine = "=0.1.0"
+
+# The artwork (src/browser/, wasm32 only): SVG documents read and drawn into textures by the
+# Animation package's crate.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+codebrix-webplatform-types = "=1.1.0"
+codebrix-webgpu-animation = "=1.10.3"

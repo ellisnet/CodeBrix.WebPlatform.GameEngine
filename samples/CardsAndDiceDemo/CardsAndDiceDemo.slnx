@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="MAINTAINER-README.txt" />
+    <File Path="README.md" />
+    <File Path="THIRD-PARTY-NOTICES.txt" />
+  </Folder>
+  <Folder Name="/Build/">
+    <Project Path="build/CardsAndDiceDemo.BuildFrontend/CardsAndDiceDemo.BuildFrontend.csproj" />
+  </Folder>
+  <Project Path="backend/CardsAndDiceDemo.Api/CardsAndDiceDemo.Api.csproj" />
+</Solution>
