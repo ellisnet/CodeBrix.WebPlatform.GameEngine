@@ -16,7 +16,7 @@
       project files. FOR NOW an UNPUBLISHED version from a local folder of packages (see MAINTAINER-README.txt, THE
       PACKAGES); it moves to the published version before the sample is released.
     -->
-    <WebPlatformPackageVersion>1.0.333.404</WebPlatformPackageVersion>
+    <WebPlatformPackageVersion>1.0.340.542</WebPlatformPackageVersion>
   </PropertyGroup>
 
   <ItemGroup>

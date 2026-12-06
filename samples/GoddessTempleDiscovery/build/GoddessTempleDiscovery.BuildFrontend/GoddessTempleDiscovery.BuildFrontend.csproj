@@ -19,7 +19,7 @@
       move to published versions before the sample is released. The versions of the game engine, the WebGpu family
       and CodeBrix.WebPlatform.Audio come through the CardsAndDice package's own exact pins.
     -->
-    <WebPlatformPackageVersion>1.0.333.404</WebPlatformPackageVersion>
+    <WebPlatformPackageVersion>1.0.340.542</WebPlatformPackageVersion>
     <CardsAndDicePackageVersion>1.0.333.628</CardsAndDicePackageVersion>
   </PropertyGroup>
 

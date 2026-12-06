@@ -23,7 +23,7 @@
       versions from a local folder of packages (see MAINTAINER-README.txt, THE PACKAGES); they move to published
       versions before the sample is released.
     -->
-    <WebPlatformPackageVersion>1.0.333.404</WebPlatformPackageVersion>
+    <WebPlatformPackageVersion>1.0.340.542</WebPlatformPackageVersion>
     <CardsAndDicePackageVersion>1.0.333.628</CardsAndDicePackageVersion>
   </PropertyGroup>
 
