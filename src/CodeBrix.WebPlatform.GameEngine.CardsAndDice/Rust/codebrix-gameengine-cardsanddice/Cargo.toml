@@ -49,4 +49,4 @@ codebrix-gameengine = "=0.1.0"
 # Animation package's crate.
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 codebrix-webplatform-types = "=1.1.0"
-codebrix-webgpu-animation = "=1.10.3"
+codebrix-webgpu-animation = "=1.12.1"
