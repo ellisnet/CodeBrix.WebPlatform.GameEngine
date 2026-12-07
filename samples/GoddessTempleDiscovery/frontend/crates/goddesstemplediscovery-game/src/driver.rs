@@ -1,4 +1,4 @@
-//! The game's host logic without the engine (the desktop game's `GoddessTempleGameHost`, the parts that are not the
+//! The game's host logic without the engine (the parts that are not the
 //! window or the renderer): a new game on the table, the computer teams' pace (they act only when the presentation
 //! queue is idle and no newspaper page is open), the human player's clicks, keys and HUD buttons (a button acts on
 //! the RELEASE over the button its press held), the ticker and the prompt, and what the panes must show - handed to
@@ -67,7 +67,7 @@ pub enum UiEvent {
     Rustle,
 }
 
-/// A key the table answers (the desktop's action map).
+/// A key the table answers.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TableKey {
     /// Space or Enter: roll; once the dice are rolled, end the turn.
@@ -773,7 +773,7 @@ mod tests {
     }
 }
 
-/// The golden games of the web sample: the desktop autoplay's seats on the game's own content, played by the rules
+/// The golden games of the web sample: the autoplay seats on the game's own content, played by the rules
 /// crate alone with the computer teams' seeded random source. The browser self-test plays the same setup on the
 /// animated table and compares; the host test below pins the values.
 pub mod golden {
@@ -785,7 +785,7 @@ pub mod golden {
     /// The pinned outcome of seed 1913.
     pub const GOLDEN_1913: &str = "285|The Date Palm Trust=36#3;The Morning Star Mission=34#4;The Lapis Road Society=44#1;The Reed Marsh Expedition=42#2|4b37c0c2d44716fd";
 
-    /// The desktop autoplay's seats (four computer teams: Surveyor, Deep Digger, Scholar, Surveyor, on the first
+    /// The autoplay seats (four computer teams: Surveyor, Deep Digger, Scholar, Surveyor, on the first
     /// four team cards) at one turn a season.
     pub fn autoplay_setup(seed: i32) -> GameSetup {
         let seats = [Temperament::Surveyor, Temperament::DeepDigger, Temperament::Scholar, Temperament::Surveyor]

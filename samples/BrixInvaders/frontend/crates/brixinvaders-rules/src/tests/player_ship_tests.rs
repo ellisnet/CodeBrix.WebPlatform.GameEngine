@@ -1,4 +1,5 @@
-//! The desktop `PlayerShipTests`.
+//! Tests of [`crate::PlayerShip`]: movement, hits and the shield, respawning, firing and the
+//! ship's limits.
 
 use super::support::{assert_near, collect};
 use crate::{collision_resolver, playfield, GameEventKind, GameEvents, PlayerHitResult, PlayerShip};
@@ -187,8 +188,6 @@ fn count_down_snaps_floating_point_residue_to_zero() {
 fn count_down_never_goes_negative() {
     assert_eq!(PlayerShip::count_down(0.01, 1.0), 0.0);
 }
-
-// Added.
 
 #[test]
 fn the_ship_limits_match_the_design() {

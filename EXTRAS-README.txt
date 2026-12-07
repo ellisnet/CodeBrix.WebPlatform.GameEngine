@@ -52,9 +52,9 @@ THE RUST MATERIAL OF THE LIBRARIES
 
 Each holds a crate set (its Cargo.toml and Cargo.lock), the vendored crates
 (vendor/, where the package carries any), the first-party crate, the notes on
-upgrading the vendored crates (vendoring/) and the notices (notices/). Only
-the archive made from vendor/ and the first-party crate, and the generated
-notices, travel in a package; the rest is repository material. See
+upgrading the vendored crates (vendoring/, likewise) and the notices
+(notices/). Only the archive made from vendor/ and the first-party crate, and
+the generated notices, travel in a package; the rest is repository material. See
 MAINTAINER-README.txt (VENDORED SNAPSHOTS).
 
 

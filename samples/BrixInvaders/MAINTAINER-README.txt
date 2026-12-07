@@ -10,11 +10,9 @@ about this sample only.
 
 PURPOSE AND SCOPE
 =================
-BrixInvaders is an arcade game in the spirit of the classic invaders games,
-adapted from the desktop BrixInvaders sample of the CodeBrix.Platform game
-engine. It is the browser engine's early proof: a
-complete game, playable with the keyboard and mouse, with a gamepad (two
-button profiles) and by touch (on-screen controls).
+BrixInvaders is an arcade game in the spirit of the classic invaders games:
+a complete game on the browser engine, playable with the keyboard and mouse,
+with a gamepad (two button profiles) and by touch (on-screen controls).
 
 Where things are:
 
@@ -65,9 +63,9 @@ not in the manifest, or a manifest file is missing from the folder.
 
 HOW THE KENNEY FILES WERE TAKEN
 ===============================
-The desktop sample keeps the five Kenney zips whole. This sample keeps only
-the files the game uses, as loose files, one folder per pack, each with the
-pack's own licence file beside it:
+This sample keeps only the files the game uses from the Kenney packs, as
+loose files, one folder per pack, each with the pack's own licence file
+beside it:
 
   Kenney/space-shooter-remastered   Spritesheet/sheet.png + sheet.xml (the
                                     main atlas), Backgrounds/ (black, blue,
@@ -98,8 +96,8 @@ Beside the pack folders: Kenney/Kenney_asset_bundle.png, Kenney's own
 promotional picture of the Kenney game assets bundle, copied byte for byte
 from the desktop sample (assets/kenney/ there). It belongs to no pack and has
 no licence file of its own; the game shows it unmodified, with credit, on the
-Kenney card (sector briefing and sector clear), exactly where and as large as
-the desktop game does, as the link to the bundle (THIRD-PARTY-NOTICES.txt).
+Kenney card (sector briefing and sector clear), as the link to the bundle
+(THIRD-PARTY-NOTICES.txt).
 
 
 HOW THE MUSIC WAS MADE
@@ -322,7 +320,7 @@ src/loading.rs, from brixinvaders_game::assets::manifest (the one list the
 backend serves exactly):
   1. the file source's list (brix_invaders::list) gives every file's size;
   2. the ENGINE'S asset loader (AssetLoader + browser::load_assets) downloads
-     the two atlases (PNG + XML), the fifteen loose pictures, the two fonts
+     the two atlases (PNG + XML), the loose pictures, the two fonts
      and the sound effects, a few at a time, each with brix_invaders::bytes;
      the loading screen shows files and megabytes as they arrive;
   3. then: each font to the text facility under its manifest key

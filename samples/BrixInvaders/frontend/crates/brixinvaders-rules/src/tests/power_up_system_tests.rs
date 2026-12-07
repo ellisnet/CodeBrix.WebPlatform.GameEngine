@@ -1,4 +1,4 @@
-//! The desktop `PowerUpSystemTests`.
+//! Tests of [`crate::PowerUpSystem`]: drops, weights, timers and collecting power-ups.
 
 use std::collections::BTreeMap;
 
@@ -183,8 +183,6 @@ fn choose_kind_follows_the_weights() {
         );
     }
 }
-
-// Added.
 
 #[test]
 fn the_weights_match_the_design_table() {

@@ -1,8 +1,7 @@
 # goddesstemplediscovery-rules: the rules of Goddess Temple Discovery and every card's content, as
-# plain Rust with no dependency at all (the standard library only). It mirrors the desktop game's
-# GoddessTempleDiscovery.Rules library module by module - the same concepts and names, the same
-# numbers, the same behaviour and the same data tables - so that both versions can be developed
-# together. It knows nothing of a browser, a canvas, storage, PDF or rendering: it builds for the
+# plain Rust with no dependency at all (the standard library only): the concepts and their names,
+# the numbers, the behaviour and the data tables of the game. It knows nothing of a browser, a
+# canvas, storage, PDF or rendering: it builds for the
 # host (its tests) and for wasm32-unknown-unknown (the frontend) alike.
 [package]
 name = "goddesstemplediscovery-rules"

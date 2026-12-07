@@ -1,4 +1,4 @@
-//! The state hash (the desktop `GameEngine.Hash`).
+//! The state hash.
 
 use std::fmt::Write;
 
@@ -10,8 +10,8 @@ impl GameEngine {
     /// rows, dice, every team, the journal's length and the random source's state. Identical for
     /// identical seeds and actions; it changes with every applied action.
     ///
-    /// The hash runs over the UTF-16 code units of [`canonical_state`](Self::canonical_state), as
-    /// the desktop game's does over its string's characters, so the two agree on a game.
+    /// The hash runs over the UTF-16 code units of [`canonical_state`](Self::canonical_state) (the
+    /// characters of a .NET string), so a .NET program hashing the same text gets the same value.
     pub fn state_hash(&self) -> String {
         let mut hash: u64 = 14_695_981_039_346_656_037;
         for unit in self.canonical_state().encode_utf16() {

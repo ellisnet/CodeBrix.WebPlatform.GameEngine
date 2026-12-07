@@ -4,7 +4,7 @@ use crate::content::HeadlinePair;
 use crate::scoring::FinalScore;
 
 /// What the Field Journal PDF is made from: plain data, for a frontend to send to the backend that
-/// builds the PDF (the desktop game's `JournalPdfInput`, made self-sufficient). Make one with
+/// builds the PDF, self-sufficient. Make one with
 /// [`crate::engine::GameEngine::journal_record`].
 ///
 /// The PDF is the bound run of the game's editions of the Warka Herald: a cover; then, in the
@@ -13,8 +13,8 @@ use crate::scoring::FinalScore;
 /// Edition when [`scores`](Self::scores) is not empty; the Note on Cultural Heritage and History;
 /// and the sources.
 ///
-/// The desktop builder looks each season and discovery up in the game's catalog for its headline
-/// edition and its record lines. Here each page carries them, so the backend needs no copy of the
+/// Each page carries its season's or discovery's headline edition and record lines, so the
+/// backend needs no copy of the
 /// content: only the art (by [`JournalEntry::art_key`]) and the fonts.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct JournalRecord {
@@ -24,7 +24,7 @@ pub struct JournalRecord {
     pub team_names: Vec<String>,
     /// The final scores, in seat order (empty when the game is not over).
     pub scores: Vec<FinalScore>,
-    /// The date printed on the cover, as the frontend gives it (the desktop game uses `yyyy-MM-dd`).
+    /// The date printed on the cover, as the frontend gives it (`yyyy-MM-dd`).
     pub date: String,
     /// The game's seed, which chose each headline's edition.
     pub seed: i32,
@@ -36,10 +36,10 @@ pub struct JournalPage {
     /// The journal entry.
     pub entry: JournalEntry,
     /// The edition this game prints, its byline filled ([`crate::editions`]), for a Season entry
-    /// or a Discovery entry whose card is known; `None` for the other entries. (The desktop
-    /// journal adds " · with " and the team's name to a discovery's byline when it prints it.)
+    /// or a Discovery entry whose card is known; `None` for the other entries. (The journal
+    /// adds " · with " and the team's name to a discovery's byline when it prints it.)
     pub headline: Option<HeadlinePair>,
-    /// The card of a Discovery entry (found by its title, as the desktop builder finds it), for
+    /// The card of a Discovery entry (found by its title), for
     /// the WHERE IT IS NOW and THE RECORD boxes and the columns; `None` for the other entries.
     pub discovery: Option<DiscoveryCard>,
     /// The card of a Season entry (found by its year), for the notice and the columns; `None` for

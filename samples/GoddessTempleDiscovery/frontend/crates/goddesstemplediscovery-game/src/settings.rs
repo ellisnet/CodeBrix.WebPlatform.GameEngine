@@ -1,6 +1,5 @@
-//! The game's settings and the last setup (the desktop game's `SettingsService`, DESIGN.md section 14), as pure
-//! key/value text behind a storage seam ([`KeyValueStore`]): the desktop keeps them in the AppSettings store; the web
-//! sample keeps them in the browser's local storage under the same keys. A store that refuses (or holds nonsense)
+//! The game's settings and the last setup, as pure key/value text behind a storage seam ([`KeyValueStore`]): the
+//! sample keeps them in the browser's local storage. A store that refuses (or holds nonsense)
 //! gives the documented defaults: nothing here fails.
 
 use codebrix_gameengine::json::{self, JsonValue};
@@ -75,7 +74,7 @@ impl KeyValueStore for MemoryStore {
     }
 }
 
-/// One seat of the last setup (the desktop's `SeatRecord`; written as JSON with its property names).
+/// One seat of the last setup (written as JSON with the property names of a .NET `SeatRecord`).
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct SeatRecord {
     /// A typed team name (empty for a team card).
@@ -94,7 +93,7 @@ fn json_string(text: &str) -> String {
     JsonValue::String(text.to_string()).to_json_string()
 }
 
-/// The seats as a JSON array (the desktop's `ToJson`: System.Text.Json's names).
+/// The seats as a JSON array (with the names System.Text.Json writes for a .NET `SeatRecord`).
 pub fn seats_to_json(seats: &[SeatRecord]) -> String {
     let items: Vec<String> = seats
         .iter()
@@ -211,7 +210,7 @@ fn read_int(store: &dyn KeyValueStore, key: &str, default: i32) -> i32 {
 }
 
 impl Settings {
-    /// The settings in a store (defaults for what it lacks or refuses), clamped as the desktop clamps them.
+    /// The settings in a store (defaults for what it lacks or refuses), each clamped to its range.
     pub fn load(store: &dyn KeyValueStore) -> Settings {
         let d = Settings::default();
         Settings {
@@ -401,7 +400,7 @@ mod tests {
     }
 
     #[test]
-    fn the_speed_options_are_the_desktop_ones() {
+    fn the_speed_options_and_headline_texts_read_as_the_pane_shows_them() {
         assert_eq!(option_of_speed(1.4), "1.5×");
         assert_eq!(speed_of_option("0.5×"), 0.5);
         assert_eq!(headline_text(true, 1), "Closes by itself after 1 second");

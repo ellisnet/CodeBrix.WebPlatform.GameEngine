@@ -160,11 +160,11 @@ runs the assets tests.
 A FRESH CLONE: the frontend does not compile until `generate` has written
 src/generated, platform/, .cargo/ and assets/generated/.
 
-A NEW ENGINE PACKAGE AT AN UNCHANGED CRATE VERSION: cargo does not compile a
-vendored crate again at a name and version it has built (the repository root's
-maintainer file, BUILDING, the crate archives): delete the folders named
-codebrix-gameengine below frontend/target/wasm32-unknown-unknown/*/build/
-before the next build.
+A NEW ENGINE PACKAGE AT AN UNCHANGED CRATE VERSION: cargo by itself does not
+compile a vendored crate again at a name and version it has built. The build
+program's materialize step sees to it: a crate whose content changed under the
+same version is compiled again on the next build, so nothing has to be deleted
+by hand.
 
 
 THE SELF-TEST

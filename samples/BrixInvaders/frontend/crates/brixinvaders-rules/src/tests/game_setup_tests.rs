@@ -1,4 +1,4 @@
-//! The desktop `GameSetupTests`.
+//! Tests of [`crate::GameSetup`]: its defaults and the values it refuses.
 
 use super::support::panics;
 use crate::{Difficulty, GameSetup};

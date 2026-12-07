@@ -6,8 +6,8 @@ namespace GoddessTempleDiscovery.Journal.Pdf;
 
 /// <summary>
 /// Converts the SVG path mini-language used by the game's art (the <c>d</c> attribute of an SVG <c>&lt;path&gt;</c>) into a
-/// <see cref="XGraphicsPath"/>, mapping a source design box onto a destination rectangle (the desktop game's
-/// <c>SvgPathToPdf</c>, with <see cref="ControlPointBounds"/> added for <see cref="SvgToPdf.ContentBounds"/>).
+/// <see cref="XGraphicsPath"/>, mapping a source design box onto a destination rectangle; <see cref="ControlPointBounds"/>
+/// gives a path's bounds for <see cref="SvgToPdf.ContentBounds"/>.
 /// </summary>
 /// <remarks>
 /// <para>

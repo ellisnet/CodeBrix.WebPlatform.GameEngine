@@ -1,5 +1,5 @@
-//! The human player's choices in progress (the desktop game's `PlayerControls`) and the wire-service lines of the
-//! ticker (its `Narrator`). The controls turn a choice into an engine action and ask the engine whether it is legal;
+//! The human player's choices in progress (`PlayerControls`) and the wire-service lines of the
+//! ticker (`Narrator`). The controls turn a choice into an engine action and ask the engine whether it is legal;
 //! they never decide a rule themselves.
 
 use std::collections::BTreeSet;

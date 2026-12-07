@@ -1,7 +1,7 @@
-//! The painter of every screen of the rules' screen flow, as the desktop game's screens draw
-//! them: the splash, the title, attract mode, ship select, difficulty select, the sector
-//! briefing, play, the pause menu, sector clear, game over, the name entry, the high scores, the
-//! settings and the credits. Each takes the seconds since its screen opened.
+//! The painter of every screen of the rules' screen flow: the splash, the title, attract mode, ship
+//! select, difficulty select, the sector briefing, play, the pause menu, sector clear, game over,
+//! the name entry, the high scores, the settings and the credits. Each takes the seconds since its
+//! screen opened.
 
 use brixinvaders_rules::{
     difficulty_table, sector_rules, Difficulty, EnemyColour, EnemyRole, GameScreen, GameSetup, InputDevice, NameEntry,

@@ -7,7 +7,7 @@ namespace GoddessTempleDiscovery.Journal.Contracts;
 /// <c>JournalPage</c>). A Season entry carries its <see cref="Season"/> card and its <see cref="Headline"/>, a
 /// Discovery entry its <see cref="Discovery"/> card and its <see cref="Headline"/>; every other entry carries none of
 /// the three. A Season or Discovery entry whose card is not known may leave them out: the page is then made from the
-/// entry alone, as the desktop game makes it.
+/// entry alone.
 /// </summary>
 [WireRequired]
 public sealed class FieldJournalPage

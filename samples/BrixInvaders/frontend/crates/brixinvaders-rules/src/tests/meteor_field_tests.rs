@@ -1,4 +1,4 @@
-//! The desktop `MeteorFieldTests`.
+//! Tests of [`crate::MeteorField`]: meteor showers, falling, hits and clearing.
 
 use std::collections::HashSet;
 
@@ -68,8 +68,6 @@ fn clear_all_removes_every_meteor() {
     assert!(removed > 0);
     assert!(field.meteors().is_empty());
 }
-
-// Added.
 
 #[test]
 fn spawned_meteors_follow_the_design_ranges() {

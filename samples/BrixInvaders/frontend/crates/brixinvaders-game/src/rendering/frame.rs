@@ -2,7 +2,7 @@
 //! from: the WORLD list (backdrop, every object; drawn under the particles), the PARTICLES list
 //! (the engine's particle surface, filled by the game) and the OVERLAY list (HUD, menus, cards
 //! and the clickable links as hit regions; drawn over everything). The painters add to them
-//! through the small helpers here, in the desktop game's argument order and units (f64, ARGB).
+//! through the small helpers here, which take f64 coordinates and ARGB colours.
 
 use codebrix_gameengine::draw::{
     CircleOptions, DrawImageLibrary, DrawList, DrawListSnapshot, ImageOptions, RectangleOptions, TextAlign, TextOptions,

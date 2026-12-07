@@ -1,4 +1,4 @@
-//! The desktop `NameEntryTests`.
+//! Tests of [`crate::NameEntry`]: the three-letter name entry.
 
 use crate::{MenuInput, NameEntry};
 
@@ -95,7 +95,7 @@ fn handle_maps_menu_input_and_reports_completion() {
     assert!(!entry.handle(MenuInput { confirm: true, ..MenuInput::NONE }));
 }
 
-/// The desktop cases, with its null case read as empty text (a Rust string cannot be null).
+/// Any text becomes a valid name; empty text becomes the default name.
 #[test]
 fn normalize_makes_any_text_a_valid_name() {
     for (raw, expected) in
@@ -104,8 +104,6 @@ fn normalize_makes_any_text_a_valid_name() {
         assert_eq!(NameEntry::normalize(raw), expected, "raw {raw:?}");
     }
 }
-
-// Added.
 
 #[test]
 fn normalize_replaces_letters_outside_the_alphabet() {

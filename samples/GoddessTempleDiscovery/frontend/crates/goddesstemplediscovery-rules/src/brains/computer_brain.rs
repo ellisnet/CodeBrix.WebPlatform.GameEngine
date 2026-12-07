@@ -9,12 +9,12 @@ use crate::random::RulesRandom;
 const SINGLE_DIE_COST: f64 = 0.15;
 const BOTH_DICE_COST: f64 = 0.8;
 
-/// The computer teams' decision procedure (DESIGN.md section 10): one procedure, three
-/// weightings. Each call returns one action taken from [`GameEngine::legal_actions`], so it is
-/// always legal.
+/// The computer teams' decision procedure: one procedure, three weightings (one per
+/// [`Temperament`](crate::engine::Temperament)). Each call returns one action taken from
+/// [`GameEngine::legal_actions`], so it is always legal.
 ///
 /// The jitter comes from the random source the caller passes, NOT from the engine's own: the
-/// desktop game seeds a separate generator with the game's seed, so a seeded game also plays its
+/// caller seeds a separate generator with the game's seed, so a seeded game also plays its
 /// computer turns the same way ([`crate::random::SubtractiveRandom`] is that generator).
 #[derive(Debug, Clone, Copy)]
 pub struct ComputerBrain;

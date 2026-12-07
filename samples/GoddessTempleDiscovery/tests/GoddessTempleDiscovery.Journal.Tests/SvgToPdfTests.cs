@@ -9,7 +9,7 @@ using Xunit;
 
 namespace GoddessTempleDiscovery.Journal.Tests;
 
-/// <summary>The art drawn as vectors (the desktop game's tests), and the drawn part of a picture worked out from its shapes.</summary>
+/// <summary>The art drawn as vectors, and the drawn part of a picture worked out from its shapes.</summary>
 public class SvgToPdfTests
 {
     private const string Fixture =
@@ -111,18 +111,46 @@ public class SvgToPdfTests
     }
 
     [Fact]
-    public void every_picture_of_the_game_parses_and_has_drawn_bounds_inside_its_view_box()
+    public void two_gradients_of_one_id_paint_as_the_first_in_Draw_and_in_ContentBounds()
     {
+        //Arrange - the first gradient of id "g" has a colour, the second has no stop (so it paints nothing)
+        const string svg =
+            "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\">" +
+            "<defs><linearGradient id=\"g\"><stop offset=\"0\" stop-color=\"#D9A441\"/></linearGradient>" +
+            "<radialGradient id=\"g\"/></defs>" +
+            "<rect x=\"10\" y=\"20\" width=\"30\" height=\"40\" fill=\"url(#g)\"/>" +
+            "</svg>";
+        using var document = new PdfDocument();
+        var page = document.AddPage();
+        using var gfx = XGraphics.FromPdfPage(page);
+
+        //Act
+        var drawn = SvgToPdf.Draw(gfx, svg, new XRect(50, 50, 300, 300));
+        var bounds = SvgToPdf.ContentBounds(svg);
+
+        //Assert
+        drawn.Should().Be(1);
+        (bounds.X, bounds.Y, bounds.Width, bounds.Height).Should().Be((10.0, 20.0, 30.0, 40.0));
+    }
+
+    [Fact]
+    public void every_picture_of_the_game_parses_draws_and_has_drawn_bounds_inside_its_view_box()
+    {
+        using var document = new PdfDocument();
         foreach (var key in ArtCatalog.Keys)
         {
             //Arrange
             var svg = ArtCatalog.ReadSvg(key);
             var picture = SvgPicture.Parse(svg);
+            var page = document.AddPage();
+            using var gfx = XGraphics.FromPdfPage(page);
 
             //Act
             var bounds = SvgToPdf.ContentBounds(svg);
+            var drawn = SvgToPdf.Draw(gfx, svg, new XRect(50, 50, 300, 300), bounds);
 
             //Assert
+            drawn.Should().BeGreaterThan(0, key);
             bounds.Width.Should().BeGreaterThan(0, key);
             bounds.Height.Should().BeGreaterThan(0, key);
             bounds.X.Should().BeGreaterThanOrEqualTo(picture.MinX, key);

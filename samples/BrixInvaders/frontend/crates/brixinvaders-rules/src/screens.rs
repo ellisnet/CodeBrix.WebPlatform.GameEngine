@@ -95,8 +95,7 @@ impl TitleMenuItem {
         [TitleMenuItem::Play, TitleMenuItem::HighScores, TitleMenuItem::Settings, TitleMenuItem::Credits, TitleMenuItem::Quit];
 
     /// Every item but [`TitleMenuItem::Quit`], top to bottom: the menu of a host that cannot close
-    /// itself (a browser page). Added for the browser game; see
-    /// [`ScreenStateMachine::set_quit_offered`].
+    /// itself (a browser page); see [`ScreenStateMachine::set_quit_offered`].
     pub const WITHOUT_QUIT: [TitleMenuItem; 4] =
         [TitleMenuItem::Play, TitleMenuItem::HighScores, TitleMenuItem::Settings, TitleMenuItem::Credits];
 }
@@ -472,14 +471,15 @@ impl ScreenStateMachine {
         }
     }
 
-    /// Whether the title menu offers [`TitleMenuItem::Quit`] (true, as the desktop game).
+    /// Whether the title menu offers [`TitleMenuItem::Quit`] (true unless
+    /// [`set_quit_offered`](Self::set_quit_offered) left it out).
     pub fn quit_offered(&self) -> bool {
         self.quit_offered
     }
 
     /// Offers [`TitleMenuItem::Quit`] on the title menu (true, the default) or leaves it out
     /// (false: a browser page cannot close itself). Leaving it out with the cursor on Quit moves
-    /// the cursor to the first item. Added for the browser game.
+    /// the cursor to the first item.
     pub fn set_quit_offered(&mut self, offered: bool) {
         self.quit_offered = offered;
         if !offered && self.title_cursor == TitleMenuItem::Quit {
@@ -749,6 +749,9 @@ impl ScreenStateMachine {
     fn update_title(&mut self, input: MenuInput, confirm: bool) {
         let items = self.title_items();
         let count = items.len() as i32;
+        // The item's discriminant is its position in `items`: true for both lists, because
+        // WITHOUT_QUIT leaves out only the LAST item of ALL. A list that leaves out an item in the
+        // middle needs a position lookup here.
         if input.up {
             self.title_cursor = items[wrap(self.title_cursor as i32 - 1, count) as usize];
         }

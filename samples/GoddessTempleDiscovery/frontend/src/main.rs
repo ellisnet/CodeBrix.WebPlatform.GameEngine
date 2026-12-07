@@ -1,5 +1,5 @@
 //! The GoddessTempleDiscovery application, served at the site root: the game's table on the CodeBrix.WebPlatform game
-//! engine with the CardsAndDice crate (`game`), and every pane of the desktop game as Dioxus components over and
+//! engine with the CardsAndDice crate (`game`), and every pane of the game as Dioxus components over and
 //! around the game canvas (`panes`): the title, the setup, the prologue, play, the newspaper inspector (the Warka
 //! Herald), the Field Journal with EXPORT PDF, the epilogue, the Final Edition, How to Play, the history, the gallery,
 //! the settings and the credits with the Note on Cultural Heritage and History.

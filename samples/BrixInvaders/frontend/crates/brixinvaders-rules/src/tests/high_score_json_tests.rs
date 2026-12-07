@@ -1,4 +1,4 @@
-//! The desktop `SettingsServiceTests` JSON cases, and (added) the edges of the stored JSON form.
+//! Tests of the high-score tables' stored JSON form, its edges among them.
 
 use crate::settings::{high_scores_from_json, high_scores_to_json};
 use crate::{HighScoreEntry, HighScoreRecord};
@@ -16,8 +16,6 @@ fn to_json_and_from_json_round_trip() {
     let records = high_scores_from_json(&high_scores_to_json(&entries));
     assert_eq!(records, vec![HighScoreRecord { name: "ABC".to_string(), score: 100, sector: 2 }]);
 }
-
-// Added.
 
 #[test]
 fn an_empty_table_is_an_empty_array() {

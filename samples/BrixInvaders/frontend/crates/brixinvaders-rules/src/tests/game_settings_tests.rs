@@ -1,7 +1,6 @@
-//! The desktop `SettingsServiceTests` (the Game project's), for the parts that are pure data:
-//! defaults, clamping, the stored form and the unlock rule. Opening and closing the desktop
-//! settings store, and the music choices, have no counterpart here (storage is the game's; the
-//! browser game has no music choices).
+//! Tests of [`crate::GameSettings`] and the stored high-score values: defaults, clamping, the
+//! stored form and the unlock rule (reading and writing the browser's storage is the game
+//! crate's).
 
 use std::collections::HashMap;
 
@@ -139,8 +138,6 @@ fn unlocked_start_sector_is_one_past_the_best_cleared_up_to_five() {
         assert_eq!(settings.unlocked_start_sector(Difficulty::Cadet), expected, "cleared {cleared}");
     }
 }
-
-// Added.
 
 #[test]
 fn unreadable_stored_values_read_as_defaults_and_names_ignore_case() {

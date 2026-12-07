@@ -1,8 +1,7 @@
-//! The game's own splash, composed from the Kenney content as DRAW COMMANDS (the desktop game
-//! composes a picture once; here the same composition is drawn each frame): a sky, a planet
-//! rising from the bottom, the invasion fleet as a silhouette against it, and the title in the
-//! Kenney future font. It fades in for 0.6 s, holds for 2.6 s and fades out for 0.6 s, then the
-//! session goes on to the title.
+//! The game's own splash, composed from the Kenney content as DRAW COMMANDS drawn each frame: a
+//! sky, a planet rising from the bottom, the invasion fleet as a silhouette against it, and the
+//! title in the Kenney future font. It fades in for 0.6 s, holds for 2.6 s and fades out for 0.6 s,
+//! then the session goes on to the title.
 
 use brixinvaders_rules::{EnemyColour, EnemyRole, GameRandom, RandomSource};
 use codebrix_gameengine::draw::TextAlign;

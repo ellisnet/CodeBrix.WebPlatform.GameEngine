@@ -1,4 +1,4 @@
-//! The desktop `UfoTests`.
+//! Tests of [`crate::Ufo`]: where it enters, flies and escapes.
 
 use crate::{playfield, Ufo};
 

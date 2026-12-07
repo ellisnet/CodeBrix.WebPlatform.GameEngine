@@ -1,6 +1,6 @@
 //! Input: every check is REAL input through the driver (keys, mouse, wheel, touch), except the gamepad: headless
 //! Chrome has no pad, so the engine's SIMULATED gamepad source is put at the state-reading seam (the engine reads it
-//! exactly as it reads `navigator.getGamepads()` - the plan's section 8) and the rest of the path - the standard
+//! exactly as it reads `navigator.getGamepads()`) and the rest of the path - the standard
 //! mapping, the .NET names, sticks, triggers, the action map, the last device, rumble - is the engine's own.
 
 use std::cell::RefCell;
@@ -255,7 +255,7 @@ pub async fn run(report: &mut Report, demo: Demo, mut shown: Shown) {
             web::sleep_ms(300.0).await;
             let pads = host.with_engine(|e| e.input.gamepads.count()).unwrap_or(99);
             let rumble = host.with_engine(|e| e.rumble(0, 1.0, 1.0, 0.2));
-            verdict(!before && started && pads == 0 && rumble == Some(RumbleOutcome::NoSuchPad), format!("pads read before the click {before}, after {started}; pads the browser shows {pads} (headless Chrome has none: Jeremy's controller is for the page itself); rumble with no pad {rumble:?}"))
+            verdict(!before && started && pads == 0 && rumble == Some(RumbleOutcome::NoSuchPad), format!("pads read before the click {before}, after {started}; pads the browser shows {pads} (headless Chrome has none: a real controller is for the Gamepad page itself); rumble with no pad {rumble:?}"))
         })
         .await;
 

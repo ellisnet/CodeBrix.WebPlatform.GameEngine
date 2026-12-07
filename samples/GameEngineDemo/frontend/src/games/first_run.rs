@@ -52,7 +52,7 @@ pub struct FirstRun {
     pub ship_y: f32,
     /// How far the keys / stick moved the ship (playfield pixels), apart from its drift.
     pub steered: f32,
-    /// Sounds the game asked for, and how many the facade took.
+    /// Sounds the game asked for.
     pub sounds_asked: u32,
     /// Sounds the facade took.
     pub sounds_played: u32,

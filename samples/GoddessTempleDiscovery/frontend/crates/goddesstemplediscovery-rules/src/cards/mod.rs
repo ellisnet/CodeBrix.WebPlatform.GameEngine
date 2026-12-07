@@ -1,4 +1,4 @@
-//! The cards of the game and the nine depth tiers (the desktop `GoddessTempleDiscovery.Rules.Cards`).
+//! The cards of the game and the nine depth tiers.
 //!
 //! Every card is plain data with public fields. The game's own cards are in [`crate::content`];
 //! a test or a variant of the game may make its own.

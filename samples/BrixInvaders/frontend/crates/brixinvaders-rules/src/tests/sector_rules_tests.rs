@@ -1,4 +1,4 @@
-//! The desktop `SectorRulesTests`.
+//! Tests of [`crate::sector_rules`]: sector designs, loops and the features each design adds.
 
 use super::support::{assert_near, panics};
 use crate::{sector_rules, SectorFeatures};
@@ -81,8 +81,6 @@ fn roman_numeral_converts() {
         assert_eq!(sector_rules::roman_numeral(value), expected);
     }
 }
-
-// Added.
 
 #[test]
 fn every_design_has_its_name_and_briefing() {

@@ -12,7 +12,6 @@ license = "Apache-2.0"
 codebrix-webplatform = { path = "platform/codebrix-webplatform" }
 dioxus = { version = "=0.7.10", default-features = false, features = ["minimal", "web", "document", "mounted", "asset"] }
 serde = { version = "1", features = ["derive"] }
-serde_json = "1"
 # The game engine and the cards, from the CodeBrix.WebPlatform.GameEngine and .CardsAndDice packages' crate bundles
 # (the build program registers them, and with them the WebGpu, Graphics, Audio and Animation bundles they build on;
 # their crates are reached through the re-exports, `codebrix_gameengine::browser::{codebrix_webgpu, codebrix_audio,
@@ -20,8 +19,9 @@ serde_json = "1"
 codebrix-gameengine = "=0.1.0"
 codebrix-gameengine-cardsanddice = "=0.1.0"
 # The browser bindings, at the versions the platform's crate set carries: the page's address (the self-test switch),
-# the clock the walkthrough measures with, the title it writes its result into, and the canvas read-back.
-web-sys = { version = "=0.3.107", features = ["AudioContext", "AudioContextState", "BaseAudioContext", "CanvasRenderingContext2d", "Document", "DomRect", "Element", "HtmlCanvasElement", "HtmlElement", "ImageData", "Location", "Performance", "Window", "console"] }
+# the clock the walkthrough measures with, the title it writes its result into, and the canvas and element positions
+# its driver lines are measured from.
+web-sys = { version = "=0.3.107", features = ["Document", "DomRect", "Element", "HtmlCanvasElement", "Location", "Performance", "Window", "console"] }
 js-sys = "=0.3.107"
 wasm-bindgen = "=0.2.130"
 wasm-bindgen-futures = "=0.4.80"

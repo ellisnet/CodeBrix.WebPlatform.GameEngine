@@ -1,5 +1,4 @@
-//! The content checks of the desktop game's `CatalogIntegrityTests` (all but the one that needs the
-//! art catalog, which is not part of the rules), and a few of this crate's own.
+//! The content checks of the catalog (all but the art, which is not part of the rules).
 
 use std::collections::HashSet;
 

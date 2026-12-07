@@ -1,6 +1,6 @@
-//! The asset keys and atlas frame names the game draws and plays, as the desktop game's asset
-//! keys spell them (`kenney:<pack>/<path without extension>`), so both games can share the
-//! catalog. Frame names are the atlas XML's names without the `.png` ending.
+//! The asset keys and atlas frame names the game draws and plays. An asset key is spelled
+//! `kenney:<pack>/<path without extension>`; a frame name is the atlas XML's name without the
+//! `.png` ending.
 //!
 //! The atlas XML files are Kenney's, byte for byte, so every frame name here is Kenney's own.
 
@@ -208,8 +208,7 @@ pub const PLANETS: [(i32, &str); 8] = [
 
 /// The pictures shown on the Kenney card: the pack previews and Kenney's bundle picture.
 pub mod promo {
-    /// Kenney's own promotional picture of the Kenney game assets bundle (not part of any pack; the
-    /// desktop game's key).
+    /// Kenney's own promotional picture of the Kenney game assets bundle (not part of any pack).
     pub const BUNDLE: &str = "promo/Kenney_asset_bundle";
     /// The remastered pack's preview.
     pub const REMASTERED_PREVIEW: &str = "kenney:space-shooter-remastered/preview";

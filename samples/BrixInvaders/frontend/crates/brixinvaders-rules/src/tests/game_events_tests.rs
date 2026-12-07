@@ -1,4 +1,4 @@
-//! The desktop `GameEventsTests`.
+//! Tests of [`crate::GameEvents`] and [`crate::GameEvent`]: the events list and its kinds.
 
 use crate::{BossSectionKind, EnemyColour, EnemyRole, GameEvent, GameEventKind, GameEvents, PowerUpKind};
 
@@ -28,8 +28,6 @@ fn game_event_to_string_names_the_kind() {
     assert!(GameEvent::new(GameEventKind::WaveStarted).with_value(3).to_string().starts_with("WaveStarted("));
 }
 
-// Added.
-
 #[test]
 fn an_event_keeps_defaults_for_the_fields_it_does_not_set() {
     let event = GameEvent::new(GameEventKind::PowerUpExpired).with_power_up(PowerUpKind::SpeedBoost);
@@ -56,7 +54,7 @@ fn events_iterate_in_order() {
     assert_eq!(events.items().len(), 2);
 }
 
-// Added: `GameEventKind::ALL` lists every kind exactly once.
+// `GameEventKind::ALL` lists every kind exactly once.
 #[test]
 fn all_lists_every_event_kind_once() {
     use crate::GameEventKind;

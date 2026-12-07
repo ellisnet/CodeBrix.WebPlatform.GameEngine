@@ -106,6 +106,9 @@ https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/tree/main/tests
 and complete sample games and demonstrations are in the samples folder:
 https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/tree/main/samples
 
+Blueprints - how-to recipes drawn from the sample games, one file per topic, each with the code and the file it came from - start at `BLUEPRINTS-Index.md` in the repository:
+https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/blob/main/BLUEPRINTS-Index.md
+
 ## License
 
 CodeBrix.WebPlatform.GameEngine is licensed under the Apache License 2.0 - see the

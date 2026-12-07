@@ -1,5 +1,4 @@
-//! The desktop `GameSimulationTests`. (Its `constructor_rejects_null` has no counterpart: a
-//! Rust value cannot be null.)
+//! Tests of [`crate::GameSimulation`]: the whole rules engine, step by step.
 
 use super::support::{
     advance_to_wave_active, assert_near, clear_waves_until_boss, default_simulation, make_safe, simulation, step_until,
@@ -480,8 +479,6 @@ fn different_seeds_give_different_games() {
     }
     assert_ne!(a.compute_state_hash(), b.compute_state_hash());
 }
-
-// Added.
 
 #[test]
 fn a_cloned_simulation_is_a_saved_copy_that_replays_identically() {

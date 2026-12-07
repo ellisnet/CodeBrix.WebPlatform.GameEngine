@@ -1,7 +1,7 @@
 namespace GoddessTempleDiscovery.Journal;
 
 /// <summary>
-/// Jeremy's Note on Cultural Heritage and History (DESIGN decision 3), verbatim: printed on the Credits screen, in the
+/// Jeremy's Note on Cultural Heritage and History, verbatim: printed on the Credits screen, in the
 /// Field Journal and in the README. Never paraphrase it; a revision of the note replaces this text whole.
 /// </summary>
 public static class HeritageNote

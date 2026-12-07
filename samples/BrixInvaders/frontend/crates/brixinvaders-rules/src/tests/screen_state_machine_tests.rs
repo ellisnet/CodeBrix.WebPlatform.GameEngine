@@ -1,4 +1,4 @@
-//! The desktop `ScreenStateMachineTests`.
+//! Tests of [`crate::ScreenStateMachine`]: the screen flow, its menus and its commands.
 
 use super::support::panics;
 use crate::{
@@ -497,8 +497,6 @@ fn constructor_wraps_ship_defaults() {
     assert_eq!(machine.ship_colour(), 3);
 }
 
-// Added.
-
 #[test]
 fn every_screen_index_round_trips() {
     for screen in GameScreen::ALL {
@@ -544,7 +542,7 @@ fn a_high_score_submission_names_its_screen_change_after_it() {
     assert_eq!(ScreenCommand::new(ScreenCommandKind::QuitGame).to_string(), "QuitGame(value=0, delta=0, text='')");
 }
 
-// Added: the browser game's title menu has no Quit (a page cannot close itself).
+// The browser game's title menu has no Quit (a page cannot close itself).
 #[test]
 fn a_title_without_quit_wraps_over_four_items_and_never_sends_quit() {
     let mut machine = at_title();
@@ -562,7 +560,7 @@ fn a_title_without_quit_wraps_over_four_items_and_never_sends_quit() {
     assert_eq!(machine.title_cursor(), TitleMenuItem::Play);
 }
 
-// Added: leaving Quit out while the cursor is on it puts the cursor back on Play.
+// Leaving Quit out while the cursor is on it puts the cursor back on Play.
 #[test]
 fn leaving_quit_out_moves_a_cursor_on_quit_to_play() {
     let mut machine = at_title();

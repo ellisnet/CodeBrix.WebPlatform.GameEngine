@@ -1,9 +1,9 @@
-//! The one macro the crate uses: a plain enum with the desktop game's value names.
+//! The one macro the crate uses: a plain enum with stable value names.
 
-/// Declares an enum whose values carry the desktop game's names: `ALL` lists the values in
-/// declaration order (the order of the C# `Enum.GetValues`), `name` gives a value's name as the
-/// desktop game spells it (it appears in the state hash, the journal and the fixtures), `index`
-/// gives its position (the C# enum's integer value), and `Display` writes the name.
+/// Declares an enum whose values carry stable names: `ALL` lists the values in declaration
+/// order, `name` gives a value's name exactly as declared (it appears in the state hash, the
+/// journal and the fixtures), `index` gives its position in that order, and `Display` writes the
+/// name.
 macro_rules! named_enum {
     (
         $(#[$meta:meta])*
@@ -27,7 +27,7 @@ macro_rules! named_enum {
             /// Every value, in declaration order.
             pub const ALL: &'static [$name] = &[$($name::$variant,)+];
 
-            /// The value's name, as the desktop game spells it.
+            /// The value's name, as declared.
             pub fn name(self) -> &'static str {
                 match self {
                     $($name::$variant => stringify!($variant),)+

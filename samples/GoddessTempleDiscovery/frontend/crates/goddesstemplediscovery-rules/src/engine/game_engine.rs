@@ -130,7 +130,7 @@ impl GameEngine {
     /// (each Season and Discovery entry with its card and the headline edition this game prints),
     /// the teams in seat order, the scores once the game is over (empty before), the seed (which
     /// chooses each headline's edition) and the date to print on the cover, as the caller gives it
-    /// (the desktop game prints `yyyy-MM-dd`; there is no clock here).
+    /// (`yyyy-MM-dd`; there is no clock here).
     pub fn journal_record(&self, date: &str) -> JournalRecord {
         JournalRecord {
             pages: self

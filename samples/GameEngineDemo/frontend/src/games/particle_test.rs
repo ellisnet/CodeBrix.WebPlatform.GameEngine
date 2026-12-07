@@ -1,4 +1,4 @@
-//! THE PARTICLE TEST (a sample game in the spirit of the .NET repository's): a free particle surface over the whole
+//! THE PARTICLE TEST (a small sample game): a free particle surface over the whole
 //! playfield, drawn by the game into a draw list of its own, with three fountains (the middle one ADDITIVE, light)
 //! and fireworks where you click; Up / Down change the fountains' rate, Space clears everything.
 

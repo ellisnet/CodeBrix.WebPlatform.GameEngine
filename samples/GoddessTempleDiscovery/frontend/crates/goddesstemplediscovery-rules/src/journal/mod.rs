@@ -1,4 +1,4 @@
-//! The Field Journal (the desktop `GoddessTempleDiscovery.Rules.Journal`): the entries the engine
+//! The Field Journal: the entries the engine
 //! writes as things are read, and the record a backend turns into the Field Journal PDF.
 
 mod journal_entry;

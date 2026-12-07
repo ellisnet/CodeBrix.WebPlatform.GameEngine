@@ -32,7 +32,7 @@ pub fn DrawingPage() -> Element {
     rsx! {
         PageHead { title: "Drawing",
             p { "A draw list holds pictures (here from Kenney's texture atlas: plain, turning, tinted, faded), rectangles (rounded and outlined), circles, lines, polygons, transforms (the turning squares), clips (the bar sliding through a window), blend modes (additive lights, a multiplied shade), a RENDER TARGET (a small scene drawn into a texture, then shown twice), and text at several sizes - the snowman is a character the font lacks: its empty box is drawn and the console says so once." }
-            p { "The playfield is 320 x 180 pixels, scaled up into the canvas: with Linear presentation it is smoothed, with NearestNeighbor every pixel stays a sharp square. A 4:3 playfield shows LETTERBOX bars. The three coloured shapes are HIT REGIONS: click one." }
+            p { "The playfield is 320 x 256 pixels, scaled up into the canvas: with Linear presentation it is smoothed, with NearestNeighbor every pixel stays a sharp square. A 4:3 playfield shows LETTERBOX bars. The three coloured shapes are HIT REGIONS: click one." }
         }
         PageCanvas { host: host.clone(), font, label: "The drawing demo: click a coloured shape" }
         Row {

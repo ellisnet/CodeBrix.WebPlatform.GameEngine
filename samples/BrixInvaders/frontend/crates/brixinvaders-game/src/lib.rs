@@ -1,10 +1,9 @@
 //! # brixinvaders-game
 //!
 //! The BrixInvaders sample game on the CodeBrix.WebPlatform game engine, everything of it that
-//! is not the browser. It mirrors the desktop game's Game project - its structure, numbers and
-//! behaviour - over the browser engine's equivalents, and is tested on the host the same way: the
-//! session without an engine, the painters by reading their draw lists, and an unattended full
-//! game through the real [`codebrix_gameengine::Engine`].
+//! is not the browser. It is tested on the host: the session without an engine, the painters by
+//! reading their draw lists, and an unattended full game through the real
+//! [`codebrix_gameengine::Engine`].
 //!
 //! - [`session`]: [`session::GameSession`], the whole game without the engine (the screen flow,
 //!   the running game, the attract demo, the high scores, the settings and their storage), and
@@ -23,8 +22,8 @@
 //!   the registration of loaded assets.
 //! - [`BrixInvadersGame`]: the engine `Game` that ties it together.
 //!
-//! The vocabulary is the desktop game's (and the rules crate's): the player FIRES bolts, the
-//! boss has TURRETS and a CANNON. The title on screen is "BRIXINVADERS".
+//! The vocabulary is the rules crate's: the player FIRES bolts, the boss has TURRETS and a
+//! CANNON. The title on screen is "BRIXINVADERS".
 
 #![warn(missing_docs)]
 #![forbid(unsafe_code)]

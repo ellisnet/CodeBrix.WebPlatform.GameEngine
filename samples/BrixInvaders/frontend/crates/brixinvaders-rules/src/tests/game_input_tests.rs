@@ -1,4 +1,4 @@
-//! The desktop `GameInputTests`.
+//! Tests of [`crate::GameInput`]: the move axis and the no-input check.
 
 use crate::GameInput;
 

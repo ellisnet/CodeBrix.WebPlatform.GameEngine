@@ -1,4 +1,4 @@
-//! Inlining one SVG picture into another (the desktop game's `SvgInliner`): its root's children go under a
+//! Inlining one SVG picture into another: its root's children go under a
 //! `<g transform="translate(..) scale(..)">` that fits its view box into a target box, the header comment is dropped,
 //! the root's presentation attributes move to the group, and every id (and every `url(#id)` or `#id` reference) gets
 //! a prefix so that two inlined pictures never collide. The pictures are read with roxmltree (the platform's XML
@@ -257,7 +257,7 @@ pub fn plain(value: f64) -> String {
     format!("{value}")
 }
 
-/// The Title, Subject and "Sources consulted" lines of an art file's header comment (the desktop `ArtInfo.Parse`).
+/// The Title, Subject and "Sources consulted" lines of an art file's header comment.
 pub fn header_lines(svg: &str) -> (Option<String>, Option<String>, Option<String>) {
     let (mut title, mut subject, mut sources) = (None, None, None);
     if let Some(start) = svg.find("<!--") {

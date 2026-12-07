@@ -1,6 +1,4 @@
-//! The crate tests: every test of the desktop rules project, carried over case for case with the
-//! same expected values (one file per desktop test class, same test names in snake case), plus
-//! tests for what is new or thin there (marked "Added" in each file).
+//! The crate tests: one file per module or concept of the rules.
 
 mod support;
 

@@ -1,6 +1,5 @@
-//! The desktop game's rules tests, carried over case for case with the same expected values (the
-//! desktop `GoddessTempleDiscovery.Rules.Tests`), plus the content checks of its catalog tests and
-//! a few of this crate's own.
+//! The rules tests: every rule's cases with their expected values, and the content checks of
+//! the catalog.
 
 mod support;
 

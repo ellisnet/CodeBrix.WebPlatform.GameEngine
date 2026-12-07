@@ -239,7 +239,7 @@ fn the_final_season_leaves_unpublished_finds_in_the_hand_to_score_half() {
 
     harness::pass_season(&mut engine);
 
-    // Nothing is published for the team; the crates score half at the end (DESIGN.md section 5).
+    // Nothing is published for the team; the crates score half their printed points at the end.
     let t = &engine.state().teams()[team];
     assert_eq!(t.hand().len(), 2);
     assert!(t.reports().is_empty());

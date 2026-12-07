@@ -6,7 +6,7 @@ using System.Linq;
 namespace GoddessTempleDiscovery.Assets;
 
 /// <summary>
-/// The game's vector art, as the desktop game's <c>ArtCatalog</c> has it: every SVG travels inside this assembly and
+/// The game's vector art: every SVG travels inside this assembly and
 /// is reached by its KEY, the file name without its extension (for example <c>building-limestone-temple</c>). Its file
 /// name in the file source is <c>art/&lt;category&gt;/&lt;key&gt;.svg</c> (<see cref="FileNameOf"/>). The art is
 /// original work made for the game and is licensed under the Apache License 2.0; <see cref="LicenseText"/> is the

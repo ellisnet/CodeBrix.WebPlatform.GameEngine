@@ -3,7 +3,7 @@ use std::fmt;
 /// Why a game could not be set up: the seats, the turns per season or the catalog are not playable.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SetupError {
-    /// The reason, in plain words (the desktop game's message).
+    /// The reason, in plain words.
     pub message: &'static str,
 }
 

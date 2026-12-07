@@ -1,5 +1,7 @@
 //! The nine depth tiers of the Site deck: the deeper the layer, the higher its Dig Number and the
-//! more points its discovery is worth (DESIGN.md section 4).
+//! more points its discovery is worth: Dig Numbers 3 to 11, points 1 to 6. A single die reaches
+//! tiers 1 to 3 on its own; both dice together reach tier 7 (a sum of 9 or more) a little more than
+//! one roll in four, and Workers, Tablets and Specialists bring tiers 8 and 9 within reach.
 
 /// The shallowest tier (Seleucid, Parthian, the surface).
 pub const SHALLOWEST: i32 = 1;

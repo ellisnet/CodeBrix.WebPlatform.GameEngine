@@ -11,8 +11,7 @@
 //! Reading and writing the browser's storage is the game's job: this module only turns values
 //! into text and text back into values, and never fails on bad text.
 //!
-//! The desktop game's two music rows (music model and instrument library) do not exist here: the
-//! browser game plays pre-rendered music, so there is nothing to choose.
+//! There is no music choice among the rows: the game plays pre-rendered music.
 
 use std::fmt;
 

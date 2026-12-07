@@ -354,8 +354,9 @@ writes the text onto a card as LETTER OUTLINES - pure shapes, one <path>, no
 or right alignment inside a box. What is drawn is what was measured: the box
 is laid out ONCE as a paragraph (the WebGpu package's paragraph layout over
 the game's font: every glyph with its exact pen position), and each glyph's
-outline is written at exactly that place. No font is bundled; no system font
-is used.
+outline is written at exactly that place. No font is bundled: the font is
+the game's own choice, which it carries with its licence file and credits in
+its own notices. No system font is used.
 
     use codebrix_gameengine_cardsanddice::compose::{CardComposer, CardFace, CardTextAlign, TextOverflow,
         CardTextBox, compose_text_svg};

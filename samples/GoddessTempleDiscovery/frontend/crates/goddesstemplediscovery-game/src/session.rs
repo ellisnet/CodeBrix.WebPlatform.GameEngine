@@ -1,12 +1,12 @@
-//! One game on the table (the desktop game's `TableSession`): owns the rules engine and lays its state out on the
+//! One game on the table: owns the rules engine and lays its state out on the
 //! CardsAndDice table. Every rules card is one table card of a deck per rules deck (the rules card is the card's
 //! data); every engine event becomes a queued table step (a deal, a flip, a roll, a gather), drained one step at a
 //! time. The session never decides a rule: actions go through [`TableSession::apply`] to the engine, and only the
 //! events that come back move cards.
 //!
 //! DICE: the engine rolls. The table's three traditional dice then tumble to the engine's values through the table's
-//! `roll_to` (a roll decided elsewhere: no random number drawn) - the desktop forces each die's face with a random
-//! source that can only answer that face (`FixedFaceRandom`, kept here as [`FixedFaceRandom`] for the same use).
+//! `roll_to` (a roll decided elsewhere: no random number drawn). [`FixedFaceRandom`], a random source that can only
+//! answer one face, forces a die rolled by hand.
 //!
 //! HANDS: only the current team's hand and specialist shelf are on the table (a Fan and a Row); the other teams'
 //! cards wait in piles with no area and change places when a turn starts.
@@ -44,7 +44,7 @@ pub enum RulesCard {
     Favor(FavorCard),
 }
 
-/// A random source that always answers one face index (the desktop's `FixedFaceRandom`): a die rolled with it lands
+/// A random source that always answers one face index: a die rolled with it lands
 /// on that face. The table's own `roll_to` does the same without a source; this is kept for a die rolled by hand.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct FixedFaceRandom {
@@ -77,7 +77,7 @@ impl CardsRandom for FixedFaceRandom {
     }
 }
 
-/// The name of an event's kind, as the desktop names its event types.
+/// The name of an event's kind (the event's variant name).
 pub fn event_kind(event: &GameEvent) -> &'static str {
     match event {
         GameEvent::SeasonStarted { .. } => "SeasonStarted",

@@ -1,5 +1,5 @@
 //! THE GAME'S STORAGE: the game crate's key/value seam over the browser's LOCAL STORAGE (the settings and the last
-//! setup, under the `GoddessTempleDiscovery.*` keys of the desktop game's DESIGN.md section 14). The engine keeps
+//! setup, under the `GoddessTempleDiscovery.*` keys). The engine keeps
 //! nothing; this sample keeps these in the browser.
 //!
 //! EVERY ACCESS IS GUARDED: a browser can refuse local storage (a private window, blocked site data, a full quota),

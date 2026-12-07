@@ -1,6 +1,6 @@
 use crate::cards::{DiscoveryCard, FavorCard, SeasonCard, SpecialistCard, TabletCard, TeamProfile};
 
-/// The decks a game is dealt from (the desktop `ICardCatalog`). [`super::CatalogSnapshot::from_catalog`]
+/// The decks a game is dealt from. [`super::CatalogSnapshot::from_catalog`]
 /// reads the game's own content; a test or a variant of the game may supply its own decks.
 pub trait CardCatalog {
     /// The Site deck's cards.

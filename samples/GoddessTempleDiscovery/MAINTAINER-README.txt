@@ -21,9 +21,11 @@ the text whole, in both places, from the desktop game.
 PURPOSE AND SCOPE
 =================
 GoddessTempleDiscovery is the browser version of the desktop game of the same
-name (CodeBrix.Samples, samples/GoddessTempleDiscovery there - read-only for
-this work: it is the source the web version mirrors). It is a
-CodeBrix.WebPlatform application:
+name. The desktop game is publicly available in the CodeBrix.Samples
+repository, https://github.com/ellisnet/CodeBrix.Samples (its
+GoddessTempleDiscovery folder); it is the source the web version mirrors, and
+it is never changed from here. The web version is a CodeBrix.WebPlatform
+application:
 
   - the FRONTEND (frontend/) runs the game in WebAssembly on the game engine and
     the CardsAndDice add-on of this repository; its rules are the crate
@@ -46,13 +48,21 @@ For this sample:
     way round. Preserve every diacritic; "Goddess", Her / She and "Holy Inanna"
     are capitalised as the desktop game has them.
   - THE ART IS COPIED BYTE FOR BYTE from the desktop game's Assets Art/ folder
-    (with its ART-LICENSE.md). Never edit a picture here alone.
-  - THE FONTS AND THEIR LICENCE FILES ARE TAKEN FROM THE
-    CodeBrix.Platform.Fonts.* REPOSITORIES, byte for byte (never from the
-    desktop game, never corrected against an upstream copy). The sample's
-    .gitattributes keeps them out of the line-ending normalisation, because the
-    font repository commits its licence file with CRLF line endings. OFL fonts
-    live in this sample only, never in a package.
+    (with its ART-LICENSE.md, which here names this repository as the one
+    whose license applies). Never edit a picture here alone.
+  - THE FONTS ARE THE APPLICATION'S OWN. This sample is an application, and
+    an application built on CodeBrix.WebPlatform may supply and use fonts of
+    its own; the libraries and packages of this repository use and reference
+    only fonts that ship in a CodeBrix.* NuGet package. The sample carries
+    its fonts each with its licence file beside it: Merriweather, the
+    font of the CodeBrix.Platform.Fonts.Merriweather package, taken byte for
+    byte from that font repository, and Noto Sans Cuneiform, the
+    application's own font, which no CodeBrix package carries (THE
+    CUNEIFORM FONT, below). Every font file and licence file is kept byte
+    for byte and never corrected against an upstream copy; the sample's
+    .gitattributes keeps them out of the line-ending normalisation, because
+    the Merriweather font repository commits its licence file with CRLF line
+    endings. These fonts live in this sample only, never in a package.
   - NO ASP.NET outside backend/GoddessTempleDiscovery.Api: the assets and the
     journal projects are plain libraries.
   - THE RECORD COMES FROM A BROWSER: nothing in it is trusted. Every record is
@@ -69,7 +79,7 @@ All paths are inside samples/GoddessTempleDiscovery.
                                 solution does NOT include it)
   README.md                     opens with the heritage note
   MAINTAINER-README.txt         this file
-  THIRD-PARTY-NOTICES.txt       the font, the traced plates' sources, the
+  THIRD-PARTY-NOTICES.txt       the fonts, the traced plates' sources, the
                                 quotations in the card texts
   .gitattributes                keeps the font files exactly as copied
   backend/
@@ -89,8 +99,8 @@ All paths are inside samples/GoddessTempleDiscovery.
     GoddessTempleDiscovery.Journal/
                                 Contracts/ (THE WIRE CONTRACT of the record),
                                 FieldJournalValidator and FieldJournalLimits,
-                                JournalPdfBuilder (the desktop game's builder,
-                                made from the record), CardText, HeritageNote,
+                                JournalPdfBuilder (the PDF, made from the
+                                record), CardText, HeritageNote,
                                 Pdf/ (SvgToPdf, SvgPathToPdf, SvgPicture,
                                 JournalFonts). References CodeBrix.PdfDocuments
                                 and the assets project.
@@ -127,8 +137,7 @@ All paths are inside samples/GoddessTempleDiscovery.
     GoddessTempleDiscovery.Assets.Tests/
                                 the file source, the art and the fonts
     GoddessTempleDiscovery.Journal.Tests/
-                                the PDF (the desktop game's journal tests on the
-                                web record), the SVG drawing, the checks of the
+                                the PDF, the SVG drawing, the checks of the
                                 record (real records pass, hostile ones do not);
                                 Fixtures/ holds two real records written by the
                                 rules crate for seeded games of computer teams
@@ -176,10 +185,9 @@ two steps:
      camelCase path (pages[3].entry.title) - builds the PDF and answers a
      FieldJournalTicket (id, file name, pages, length, how long it is kept).
      A body over FieldJournalLimits.MaximumRequestBytes is refused before it
-     is read: 413. (That answer comes from the web server as the body is read
-     and carries NO problem body today, and the server logs it as an unhandled
-     exception: a gap in the platform's Backend package, reported to be fixed
-     there, not here.)
+     is read: 413 validation_failed ("The request is too large."), the
+     standard problem body UsePlatformBackend writes for a request the server
+     refuses while it is read below /api, noted at debug level only.
   2. GET /api/journal/{id}/pdf ([WireFile]; journal::download_url(&id), handed
      to the browser) answers the PDF as an attachment named
      "Goddess Temple Discovery - Field Journal yyyy-MM-dd.pdf", with
@@ -206,18 +214,22 @@ instead of being drawn as outlines.
 THE CUNEIFORM FONT
 ==================
 The game sets its cuneiform lines in Noto Sans Cuneiform, as the desktop game
-does. The sample carries it in backend/GoddessTempleDiscovery.Assets/:
+does. It is the application's own font: no CodeBrix font package carries it,
+so the sample supplies it itself, as any CodeBrix.WebPlatform application may,
+with its licence file beside it in backend/GoddessTempleDiscovery.Assets/:
 
     Fonts/noto-sans-cuneiform/NotoSansCuneiform-Regular.ttf
-    Fonts/noto-sans-cuneiform/OFL-NotoSansCuneiform.txt
+    Fonts/noto-sans-cuneiform/OFL-NotoSansCuneiform.txt   the font's licence
 
-both copied byte for byte from the desktop sample's Assets/Fonts folder (this
-sample's .gitattributes keeps Fonts/ out of line-ending normalisation); it is
-part of this sample only, never of a package (THIRD-PARTY-NOTICES.txt has its
-entry). The project embeds everything below Fonts/, the file source serves it
-as fonts/noto-sans-cuneiform/..., and FontAssets.HasCuneiformFont (the one
-switch) is true: the Field Journal registers the face, prints the signs and
-names both fonts in its sources (a subset of it is embedded in the PDF), and
+Both files are kept byte for byte, never corrected against an upstream copy
+(this sample's .gitattributes keeps Fonts/ out of line-ending
+normalisation). The font is part of this sample only, never of a package,
+and no library of this repository uses or names it; THIRD-PARTY-NOTICES.txt
+has its entry. The project embeds everything below Fonts/, the file source
+serves it as fonts/noto-sans-cuneiform/..., and FontAssets.HasCuneiformFont
+(the one switch) is true: the Field Journal registers the face, prints the
+signs and names both fonts in its sources (a subset of it is embedded in the
+PDF), and
 the frontend - which finds the file in the goddess-temple list - composes the
 cuneiform line on every card face, each sign a vector path from the font's
 glyph outlines. Should the file be missing, the switch turns false by itself:
@@ -338,28 +350,30 @@ folder up, gives cargo the vendored crates). Its golden games
 autoplay's seats on the game's own content; the self-test plays seed 2718 on
 the animated table and compares.
 
-THE TABLE is a fixed 1280 x 800 playfield, letterboxed (the desktop widens the
-table with the window; this sample does not yet). The start action: the
+THE TABLE is a fixed 1280 x 800 playfield, letterboxed (it does not widen
+with the window). The start action: the
 title's first click or tap starts the engine and the sound (one user action
 starts both, as the browser requires) (GameHost::start_now from the title's click handler).
 
 THE PANES' TEXTS are the desktop's, byte for byte, with these exceptions, which
-say what the web sample is: the Credits items "The fonts" and "The table"
-(the desktop's name the desktop add-on and a font the web sample does not
-carry yet), the journal's status line after EXPORT PDF ("Downloading ...":
+say what the web sample is: the Credits items "The fonts" (adding that the
+backend serves the fonts) and "The table" (naming the CardsAndDice package of
+this repository), the art's license line (which names no repository), the
+journal's status line after EXPORT PDF ("Downloading ...":
 the browser saves the file; there is no OPEN FOLDER on the web).
 
 
 LOCAL STORAGE
 =============
 The settings and the last setup are kept in the browser's local storage under
-the desktop game's keys (its DESIGN.md section 14), every one starting
-"GoddessTempleDiscovery.": SoundEnabled, ReducedMotion, AnimationSpeed,
-RevealComputerDiscoveries, HumanHeadlinesAutoDismiss, HumanHeadlinesSeconds,
-ComputerHeadlinesAutoDismiss, ComputerHeadlinesSeconds, TurnsPerSeason,
-Difficulty, LastSeats (a JSON array with the desktop's SeatRecord names). A
-browser that refuses local storage gives the defaults and keeps nothing; the
-game plays on.
+these keys, every one starting "GoddessTempleDiscovery.": SoundEnabled,
+ReducedMotion, AnimationSpeed, RevealComputerDiscoveries,
+HumanHeadlinesAutoDismiss, HumanHeadlinesSeconds, ComputerHeadlinesAutoDismiss,
+ComputerHeadlinesSeconds, TurnsPerSeason, Difficulty, LastSeats (a JSON array of
+seats, each with TeamName, TeamProfileId, EmblemProfileId, IsComputer and
+Temperament). Each key's type, default and range is documented on its constant
+in the game crate's settings.rs. A browser that refuses local storage gives the
+defaults and keeps nothing; the game plays on.
 
 
 THE SELF-TEST

@@ -1,6 +1,7 @@
 use super::{Difficulty, SeatSetup};
 
-/// The options of one game (DESIGN.md sections 1 and 2).
+/// The options of one game: two to four seats, each a human or a computer, played through the
+/// twelve seasons.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GameSetup {
     /// Two to four seats, in the order the setup screen lists them; the engine shuffles the seat order.
@@ -14,7 +15,7 @@ pub struct GameSetup {
 }
 
 impl GameSetup {
-    /// A setup with the desktop game's defaults: two turns per season, Standard, no seed.
+    /// A setup with the defaults: two turns per season, Standard, no seed.
     pub fn new(seats: Vec<SeatSetup>) -> GameSetup {
         GameSetup {
             seats,

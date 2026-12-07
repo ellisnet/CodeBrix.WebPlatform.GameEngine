@@ -1,5 +1,4 @@
-//! How a Preliminary Report is classified and scored, and the final tally (the desktop
-//! `GoddessTempleDiscovery.Rules.Scoring`).
+//! How a Preliminary Report is classified and scored, and the final tally.
 
 mod final_score;
 mod final_scoring;

@@ -1,4 +1,5 @@
-//! The desktop `BossTests`.
+//! Tests of the bosses: each design's sections and phases, health by difficulty and loop, and
+//! the fight.
 
 use std::collections::BTreeSet;
 
@@ -268,8 +269,6 @@ fn base_healths_pin_every_design() {
     assert_eq!(healths[4], [150, 35, 45, 40]);
 }
 
-// Added.
-
 #[test]
 fn section_geometry_matches_the_design() {
     let boss = Rig::new(5).boss;
@@ -293,9 +292,9 @@ fn section_geometry_matches_the_design() {
 }
 
 #[test]
-fn health_rounds_half_to_even_as_the_desktop_rules_do() {
-    // Ace, design 2: each turret is 25 x 1.3 = 32.5, which rounds half to even (32), as the
-    // desktop rules' rounding does - not up to 33. The core is 80 x 1.3 = 104.
+fn health_rounds_half_to_even() {
+    // Ace, design 2: each turret is 25 x 1.3 = 32.5, which rounds half to even (32) - not up to
+    // 33. The core is 80 x 1.3 = 104.
     let boss = Rig::with(2, Difficulty::Ace).boss;
     assert_eq!(boss.sections()[1].max_health(), 32);
     assert_eq!(boss.sections()[0].max_health(), 104);

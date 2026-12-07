@@ -1119,7 +1119,10 @@ the built site (see NOTICES FOR A BUILT SITE in the platform's AGENT-README):
             GameEngineCrates.ReadNotices()),
         FrontendConfiguration.Release);
 
-Fonts and art a game ships are the game's to credit.
+Fonts and art a game ships are the game's to credit. The engine ships no
+font: the fonts are the game's own choice (any font whose licence lets the
+game ship it), and the game carries each font file with its licence file
+beside it and names it in its own notices.
 
 
 CORE API REFERENCE
@@ -1560,7 +1563,9 @@ A host test of the game (no browser): drive the engine as the browser does.
 The repository's samples are complete applications: GameEngineDemo (one page
 per feature group, small sample games, a self-test), BrixInvaders (an arcade
 game with keyboard, gamepad and touch, streamed music, settings and scores in
-local storage), CardsAndDiceDemo (the CardsAndDice package).
+local storage), CardsAndDiceDemo (the CardsAndDice package),
+GoddessTempleDiscovery (a cards-and-dice board game on the engine and the
+CardsAndDice package).
 
 
 MINIMUM VIABLE PROJECT TEMPLATE
@@ -1634,11 +1639,12 @@ COMMON PITFALLS TO AVOID
   - Mixing family versions: the pins are exact, so NuGet refuses a WebGpu,
     Graphics, Audio or Core version other than the pinned one. Fix: use the
     versions the package pins.
-  - A NEW PACKAGE AT AN UNCHANGED CRATE VERSION: cargo never rebuilds a
-    vendored crate at a name and version it has compiled, so a frontend's
-    target folder keeps the old engine. Fix: delete the folders named
-    codebrix-gameengine below the frontend's target/ (target/**/build/) and
-    build again after taking a new package of the same crate version.
+  - A NEW PACKAGE AT AN UNCHANGED CRATE VERSION: cargo by itself never
+    rebuilds a vendored crate at a name and version it has compiled. The
+    platform's FrontendBuilder sees to it: when it materializes a crate whose
+    content changed under the same version, the crate is compiled again on the
+    next build, and MaterializeResult.RecompiledCrates names it. Build through
+    the build program and nothing has to be deleted by hand.
   - Not calling map.update(&mut engine.input, step.delta_seconds) FIRST in
     every fixed step (or calling it twice): the actions read stale or lose
     edges.

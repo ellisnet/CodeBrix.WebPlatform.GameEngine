@@ -1,11 +1,11 @@
 //! Where everything sits on the 1280 x 800 table, widened with the window (never narrower than 1280): the top band
 //! (header, season banner, team ribbons), the Tell and the Site Row, the Expedition Row, the Tablet deck, the hand,
 //! the dice tray and the action buttons, and the bottom band (specialist shelf, report stacks, the Favor deck). Pure
-//! arithmetic, shared by the session (card areas) and the HUD painter (the desktop game's `TableLayout`).
+//! arithmetic, shared by the session (card areas) and the HUD painter.
 
 use codebrix_gameengine_cardsanddice::{RectangleF, SizeF, Vector2};
 
-/// A rectangle by its edges (the desktop's SKRect).
+/// A rectangle by its edges.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Rect {
     /// The left edge.

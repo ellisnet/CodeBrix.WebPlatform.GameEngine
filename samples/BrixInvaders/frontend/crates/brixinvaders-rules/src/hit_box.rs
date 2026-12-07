@@ -2,8 +2,8 @@
 
 use std::fmt;
 
-/// An axis-aligned rectangle in world units, described by its centre and half extents (the
-/// design's `Box`; named `HitBox` here because `Box` is the standard library's heap pointer).
+/// An axis-aligned rectangle in world units, described by its centre and half extents (named
+/// `HitBox` because `Box` is the standard library's heap pointer).
 #[derive(Clone, Copy, Debug, PartialEq, Default)]
 pub struct HitBox {
     /// Centre x.

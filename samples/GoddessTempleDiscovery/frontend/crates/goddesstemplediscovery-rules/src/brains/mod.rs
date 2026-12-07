@@ -1,5 +1,6 @@
-//! The computer teams (the desktop `GoddessTempleDiscovery.Rules.Brains`): one decision procedure,
-//! three weightings (DESIGN.md section 10).
+//! The computer teams: one decision procedure, three weightings (one per temperament). Every
+//! action it chooses is one of the engine's legal actions, so a computer team never makes an
+//! illegal move.
 
 mod computer_brain;
 mod temperament_weights;

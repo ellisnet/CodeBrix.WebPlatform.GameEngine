@@ -17,7 +17,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- The PDF library, the one the desktop game draws its Field Journal with (from nuget.org). -->
+    <!-- The PDF library the Field Journal is drawn with (from nuget.org). -->
     <PackageReference Include="CodeBrix.PdfDocuments.MitLicenseForever" Version="1.0.285.692" />
   </ItemGroup>
 

@@ -1,8 +1,7 @@
 //! The visible upgrades of the player's ship: which Kenney parts sit on which spot of each of the
-//! three hull shapes while a capability power-up is active (design section 8, "Visible
-//! upgrades"). Pure tables - the playfield painter draws them. The spread shot, rapid fire,
-//! piercing laser and speed boost change the ship; the shield already shows as its bubble, and
-//! the extra life and the bomb are not capabilities.
+//! three hull shapes while a capability power-up is active. Pure tables - the playfield painter
+//! draws them. The spread shot, rapid fire, piercing laser and speed boost change the ship; the
+//! shield already shows as its bubble, and the extra life and the bomb are not capabilities.
 
 use brixinvaders_rules::{PowerUpKind, PowerUpSystem};
 

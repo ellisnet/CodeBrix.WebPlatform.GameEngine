@@ -1,4 +1,4 @@
-//! The pending presentation steps of the table (the desktop game's `PresentationQueue`), drained one at a time: a
+//! The pending presentation steps of the table, drained one at a time: a
 //! step starts (it queues its table animation), then the queue waits until the table has settled and the step's hold
 //! time has passed before starting the next. Nothing blocks; steps that start no animation pass at once (up to 64 in
 //! one update, so a burst of bookkeeping steps never costs a frame each).
@@ -108,7 +108,7 @@ impl<T> PresentationQueue<T> {
         }
     }
 
-    /// The flushes finished since the last call (the desktop logs those over two seconds).
+    /// The flushes finished since the last call (for a caller that reports the slow ones).
     pub fn take_flushes(&mut self) -> Vec<Flush> {
         std::mem::take(&mut self.flushes)
     }

@@ -5,8 +5,8 @@
 //!    the card faces' vector text), and every art picture (the faces inline them; the gallery reads their headers).
 //! 2. The CardsAndDice catalog, the card back and the dice, and the table's sounds.
 //! 3. THE CARD FACES: every face composed as SVG (every letter a vector path) a few at a time within a budget per
-//!    animation frame, as the desktop registers them a few per step while its progress bar fills, and handed to the
-//!    artwork store, which reads each document once; then the Deco pieces of the HUD, cropped to their drawn part.
+//!    animation frame while the progress bar fills, and handed to the artwork store, which reads each document once;
+//!    then the Deco pieces of the HUD, cropped to their drawn part.
 //!
 //! Nothing here fetches but through the generated file-source client (`files`).
 
@@ -138,11 +138,11 @@ pub struct Assets {
     pub face_problems: Vec<String>,
     /// The drawn size of every HUD piece, by its plain key.
     pub deco_sizes: HashMap<String, (f32, f32)>,
-    /// The Merriweather bytes (for the engine's fonts).
+    /// The CardsAndDice asset catalog (also handed to the artwork store).
     pub catalog: Rc<AssetCatalog>,
     /// When the faces were composed and read (performance.now() milliseconds from the page's start).
     pub faces_ms: f64,
-    /// When loading began and ended.
+    /// When loading began.
     pub started_ms: f64,
     /// When loading ended.
     pub finished_ms: f64,
@@ -187,7 +187,7 @@ async fn font(name: &str) -> Result<(Vec<u8>, Rc<dyn GlyphSource>), String> {
     Ok((bytes, Rc::new(WebFont(f))))
 }
 
-/// The slot plate's art without its limestone label plate (the desktop removes `<g id="label-plate">..</g>`).
+/// The slot plate's art without its limestone label plate (the `<g id="label-plate">..</g>` group removed).
 fn without_label_plate(svg: &str) -> String {
     let start_tag = "<g id=\"label-plate\">";
     match svg.find(start_tag) {

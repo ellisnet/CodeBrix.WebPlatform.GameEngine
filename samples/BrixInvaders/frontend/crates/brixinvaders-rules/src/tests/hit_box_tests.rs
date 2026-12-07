@@ -1,4 +1,4 @@
-//! The desktop `BoxTests`.
+//! Tests of [`crate::HitBox`]: making boxes and their intersection.
 
 use crate::HitBox;
 
@@ -44,8 +44,6 @@ fn is_inside_allows_touching_edges() {
 fn is_inside_is_false_when_poking_out() {
     assert!(!HitBox::from_center(5.0, 5.0, 12.0, 10.0).is_inside(HitBox::from_center(5.0, 5.0, 10.0, 10.0)));
 }
-
-// Added.
 
 #[test]
 fn display_names_centre_and_size() {

@@ -1,4 +1,4 @@
-//! The desktop `EnemyTests`.
+//! Tests of [`crate::Enemy`]: hits, shields, boxes, roles and colour tiers.
 
 use crate::{Enemy, EnemyColour, EnemyRole, EnemyState};
 
@@ -34,8 +34,6 @@ fn box_is_centred_on_the_enemy() {
     assert_eq!(hit_box.center_x, 100.0);
     assert_eq!(hit_box.center_y, 200.0);
 }
-
-// Added.
 
 #[test]
 fn role_letters_and_colour_tiers_match_the_design() {

@@ -4,7 +4,9 @@ use super::FinalScore;
 use crate::cards::{TabletCard, TabletKind};
 use crate::engine::{game_rules, TeamState};
 
-/// The end-of-game tally (DESIGN.md section 6), valid at any moment of the game.
+/// The end-of-game tally, valid at any moment of the game: published points, half the printed
+/// points still in the hand, 2 per Tablet, 3 per complete set of the four Tablet kinds, and 5 to the
+/// teams with the most star-marked Discoveries.
 #[derive(Debug, Clone, Copy)]
 pub struct FinalScoring;
 

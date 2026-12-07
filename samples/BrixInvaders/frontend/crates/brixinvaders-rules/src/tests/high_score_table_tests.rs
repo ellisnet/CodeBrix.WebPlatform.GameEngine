@@ -1,4 +1,4 @@
-//! The desktop `HighScoreTableTests`.
+//! Tests of [`crate::HighScoreTable`]: ranks, order, the table's size and the stored lines.
 
 use crate::{Difficulty, HighScoreEntry, HighScoreTable};
 
@@ -97,7 +97,7 @@ fn from_lines_skips_malformed_lines_and_normalises_names() {
     assert!(table.entries_for(Difficulty::Ace).is_empty());
 }
 
-/// The desktop test passes null; the Rust counterpart is no lines at all.
+/// No lines at all read as an empty table.
 #[test]
 fn from_lines_null_is_an_empty_table() {
     assert!(HighScoreTable::from_lines(Vec::<String>::new()).to_lines().is_empty());
@@ -114,10 +114,8 @@ fn clear_and_clear_all_remove_entries() {
     assert!(table.to_lines().is_empty());
 }
 
-// Added.
-
 #[test]
-fn from_lines_accepts_what_the_desktop_parser_accepts() {
+fn from_lines_takes_a_level_by_index_or_name_and_skips_or_clamps_bad_values() {
     let lines = ["1|BOB|900|2", " Ace |EVE| 77 | 3 ", "9|BAD|5|1", "Pilot|NEG|-5|1", "Pilot|ONE|1|-4"];
     let table = HighScoreTable::from_lines(lines);
     assert_eq!(table.entries_for(Difficulty::Pilot).iter().map(|e| e.name()).collect::<Vec<_>>(), vec!["BOB", "ONE"]);

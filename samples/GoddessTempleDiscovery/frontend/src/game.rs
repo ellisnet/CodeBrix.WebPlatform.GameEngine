@@ -31,7 +31,7 @@ use crate::web;
 pub const WIDTH: f32 = layout::BASE_WIDTH;
 /// The table's height.
 pub const HEIGHT: f32 = layout::HEIGHT;
-/// The newspaper's rustle: the CardsAndDice package's own card-slide sound (as the desktop plays it).
+/// The newspaper's rustle: the CardsAndDice package's own card-slide sound.
 pub const RUSTLE: &str = "sounds/card-slide-1.ogg";
 
 /// The engine's configuration: a fixed 1280 x 800 playfield, letterboxed in the Night colour, waiting for the start
@@ -139,7 +139,6 @@ impl TableGame {
     /// The settings changed.
     pub fn apply_settings(&mut self, settings: &Settings) {
         self.driver.apply_settings(settings, &mut self.cards.table);
-        self.cards.table.sound_enabled = settings.sound_enabled;
     }
 
     /// A new game: the table is set, and the deal waits for the textures of what it shows first.
@@ -278,7 +277,7 @@ impl TableGame {
             self.driver.frame.preparation = if self.driver.is_waiting_to_start() { self.preparing().unwrap_or(0.99) } else { -1.0 };
             let mut deco = WebDeco { cards: &mut self.cards, engine, sizes: &assets.deco_sizes };
             painter.paint_under(&mut hud, &mut deco, layout, in_game);
-            // The table is drawn every frame (as the desktop draws it under the preparation's progress): drawing is
+            // The table is drawn every frame (also under the preparation's progress): drawing is
             // also what draws the waiting textures, a few a frame.
             deco.cards.draw(deco.engine, &mut hud);
             let session = if in_game { self.driver.session() } else { None };

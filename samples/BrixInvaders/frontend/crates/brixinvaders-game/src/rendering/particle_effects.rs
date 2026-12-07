@@ -1,7 +1,7 @@
 //! Turns game events into bursts on one of the engine's particle surfaces (sparks, debris,
 //! pickups). The surface is FREE (the engine advances it every frame; the game draws it into its
 //! particle list, between the world and the overlay). Each burst is a short-lived emitter with
-//! gravity y 60, jitter 6 and a Gaussian spread, as the desktop game's.
+//! gravity y 60, jitter 6 and a Gaussian spread.
 
 use brixinvaders_rules::{EnemyColour, GameEvent, GameEventKind};
 use codebrix_gameengine::draw::DrawList;
@@ -150,7 +150,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn events_burst_with_the_desktop_numbers() {
+    fn events_burst_with_their_pinned_counts_and_colours() {
         let enemy = GameEvent::new(GameEventKind::EnemyDestroyed).at(10.0, 20.0).with_colour(EnemyColour::Green);
         let b = bursts_for(&enemy);
         assert_eq!(b.iter().map(|b| b.count).collect::<Vec<_>>(), vec![26, 10]);

@@ -1,5 +1,7 @@
 named_enum! {
-    /// The three ways a computer team weighs its choices (DESIGN.md section 10).
+    /// The three ways a computer team weighs its choices. They double as the computer opponents'
+    /// difficulty: the Deep Digger is the ambitious opponent, the Surveyor the steady one and the
+    /// Scholar the gentle one, so a new player meets Scholars and Surveyors first.
     pub enum Temperament {
         /// Steady shallow digs, keeps Tablets, publishes stratigraphy reports.
         Surveyor,

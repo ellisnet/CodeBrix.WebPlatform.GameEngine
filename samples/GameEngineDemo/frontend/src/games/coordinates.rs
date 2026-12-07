@@ -1,4 +1,4 @@
-//! THE COORDINATE-SYSTEM TEST (a sample game in the spirit of the .NET repository's): a 5 x 5 layer in each of the
+//! THE COORDINATE-SYSTEM TEST (a small sample game): a 5 x 5 layer in each of the
 //! seven coordinate systems - orthogonal, isometric rhombic and axial, hexagonal axial flat-top and pointed-top,
 //! oblique right and left - one shown at a time (keys 1 to 7, or Tab for the next); a click picks the cell under the
 //! pointer (the view's screen-to-cell mapping) and lights it; the cell's neighbours are tinted.

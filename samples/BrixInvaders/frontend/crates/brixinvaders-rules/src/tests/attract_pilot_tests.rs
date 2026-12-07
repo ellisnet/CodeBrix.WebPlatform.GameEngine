@@ -1,5 +1,4 @@
-//! The desktop `AttractPilotTests`. (Its `Decide_rejects_null` has no counterpart: a Rust
-//! reference cannot be null.)
+//! Tests of [`crate::AttractPilot`]: the attract-mode pilot's dodging, aiming and firing.
 
 use super::support::{assert_near, clear_waves_until_boss, default_simulation, simulation, step_until, DT};
 use crate::{AttractPilot, BossState, Difficulty, PlayerShip};
@@ -95,8 +94,6 @@ fn the_pilot_plays_a_convincing_demo_wave() {
     assert!(!simulation.is_game_over());
     assert!(simulation.score() > 500, "score {}", simulation.score());
 }
-
-// Added.
 
 #[test]
 fn with_nothing_to_do_the_pilot_heads_home_to_the_centre() {

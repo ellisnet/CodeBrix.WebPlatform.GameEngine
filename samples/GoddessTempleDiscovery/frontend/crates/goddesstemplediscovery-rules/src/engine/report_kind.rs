@@ -1,5 +1,5 @@
 named_enum! {
-    /// The kind of a Preliminary Report, which sets its bonus (DESIGN.md section 5).
+    /// The kind of a Preliminary Report, which sets the bonus it adds to the cards' printed points.
     pub enum ReportKind {
         /// No bonus.
         Plain,

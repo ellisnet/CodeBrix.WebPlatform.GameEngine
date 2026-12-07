@@ -507,7 +507,7 @@ pub mod state_hash {
             }
         }
 
-        /// A real number, rounded half to even (as the desktop rules round) to a whole number.
+        /// A real number, rounded half to even to a whole number.
         fn real(&mut self, value: f64) {
             self.int(value.round_ties_even() as i64);
         }

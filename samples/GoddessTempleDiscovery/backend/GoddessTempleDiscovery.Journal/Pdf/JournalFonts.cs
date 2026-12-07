@@ -6,8 +6,8 @@ using GoddessTempleDiscovery.Assets;
 namespace GoddessTempleDiscovery.Journal.Pdf;
 
 /// <summary>
-/// Registers the Assets library's embedded faces with the CodeBrix.PdfDocuments font system, as the desktop game's
-/// <c>JournalFonts</c> does: Merriweather under one family alias (its Bold-Italic face maps to Bold, which the set does
+/// Registers the Assets library's embedded faces with the CodeBrix.PdfDocuments font system: Merriweather under one
+/// family alias (its Bold-Italic face maps to Bold, which the set does
 /// not carry) and, when it is embedded (<see cref="FontAssets.HasCuneiformFont"/>), Noto Sans Cuneiform under another.
 /// Whatever a page uses is embedded in the PDF as a subset. No system font is ever used: the journal names only these
 /// two aliases, and it names the cuneiform one only when that font is there.

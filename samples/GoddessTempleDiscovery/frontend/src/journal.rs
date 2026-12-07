@@ -2,7 +2,7 @@
 //! Discovery with its card and the headline edition this game printed, the teams, the scores, the seed and the date)
 //! converted into the backend's wire contract (the GENERATED types), sent with the generated `journal::build`, and
 //! the PDF the backend made downloaded from `journal::download_url` (the backend answers it as an attachment, so the
-//! page stays where it is). The byline goes WITHOUT " · with <team>": the backend adds it, as the desktop does.
+//! page stays where it is). The byline goes WITHOUT " · with <team>": the backend adds it.
 
 use goddesstemplediscovery_rules::engine::GameEngine;
 use goddesstemplediscovery_rules::journal::JournalRecord;

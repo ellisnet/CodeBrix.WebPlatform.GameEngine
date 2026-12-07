@@ -1,4 +1,4 @@
-//! What the inspector shows of a card: a page of the Warka Herald (the desktop game's `CardViews` and `CardView`).
+//! What the inspector shows of a card: a page of the Warka Herald.
 //! The texts, the facts and the newspaper headline of the edition this game prints; the pictures are the page's
 //! own business (the web page shows the art file the backend serves).
 

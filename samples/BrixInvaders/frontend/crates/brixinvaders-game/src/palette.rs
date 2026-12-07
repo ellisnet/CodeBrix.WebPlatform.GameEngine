@@ -1,5 +1,4 @@
-//! The game's colours (ARGB, the desktop game's values), in one place so the screens stay
-//! consistent.
+//! The game's colours (ARGB), in one place so the screens stay consistent.
 
 use codebrix_gameengine::Color;
 

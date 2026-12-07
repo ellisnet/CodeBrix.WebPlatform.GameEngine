@@ -1,4 +1,4 @@
-//! Seasons, turns and the decks (the desktop `GameEngine.Flow`).
+//! Seasons, turns and the decks.
 
 use super::{game_rules, GameEngine, GameEvent, GamePhase};
 use crate::cards::{DiscoveryCard, FavorEffect, SeasonEffect, SpecialistCard};
@@ -94,7 +94,7 @@ impl GameEngine {
 
     /// Ends the season: every team gains its Worker and the season's grants lapse. Nothing is
     /// published for a team automatically, not even in the final season: finds left in a hand at
-    /// the end score half (DESIGN.md section 5), which is what keeps publishing worth doing.
+    /// the end score half their summed printed points, which is what keeps publishing worth doing.
     fn end_season(&mut self) {
         for i in 0..self.state.teams.len() {
             let team = &mut self.state.teams[i];

@@ -3,9 +3,10 @@
 //! the keyboard and the pads (their buttons are bound by id in both profiles, see
 //! [`super::controls`]). Two layouts, chosen by the screen:
 //!
-//! - PLAY (Playing, and the pause menu's Resume): a floating stick on the left (move), FIRE
-//!   and BOMB on the right, a pause button top right.
-//! - MENUS (every other screen): a four-way pad on the left, OK and BACK on the right.
+//! - PLAY (Playing only): a floating stick on the left (move), FIRE and BOMB on the right, a
+//!   pause button top right.
+//! - MENUS (every other screen, the pause menu among them): a four-way pad on the left, OK and
+//!   BACK on the right.
 //!
 //! A tap anywhere else stays a tap: the game hit-tests it against the overlay's links.
 

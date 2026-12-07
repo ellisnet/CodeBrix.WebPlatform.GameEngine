@@ -1,7 +1,6 @@
-//! The Kenney card on the briefing and sector-clear screens, as the desktop game draws it: the
-//! three pack previews (straight out of the packs), the credit line, the "everything came from
-//! the packs" line and Kenney's own bundle picture with its clickable link (a hit region whose id
-//! is the address).
+//! The Kenney card on the briefing and sector-clear screens: the three pack previews (straight out
+//! of the packs), the credit line, the "everything came from the packs" line and Kenney's own
+//! bundle picture with its clickable link (a hit region whose id is the address).
 
 use codebrix_gameengine::draw::TextAlign;
 

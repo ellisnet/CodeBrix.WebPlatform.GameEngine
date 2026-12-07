@@ -1,4 +1,4 @@
-//! The desktop `MenuInputTests`.
+//! Tests of [`crate::MenuInput`]: what counts as input.
 
 use crate::MenuInput;
 

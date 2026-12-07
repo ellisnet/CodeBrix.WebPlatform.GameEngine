@@ -23,12 +23,10 @@ twelve real pre-war campaigns of the German excavations of Eanna, the precinct o
 Every find opens as an EXTRA! edition of the Warka Herald, and the whole game can be printed as a
 Field Journal: a PDF of every edition the game produced.
 
-This sample is the browser version of the CodeBrix.Samples desktop game of the same name: a
-CodeBrix.WebPlatform application whose frontend runs the game in WebAssembly on the
-CodeBrix.WebPlatform.GameEngine and its CardsAndDice add-on, and whose backend serves the art
-and the fonts and builds the Field Journal. The rules are the desktop game's, mirrored module by
-module in a Rust crate with the desktop game's own test cases, so that both versions can be
-developed together.
+This sample is a CodeBrix.WebPlatform application whose frontend runs the game in WebAssembly on
+the CodeBrix.WebPlatform.GameEngine and its CardsAndDice add-on, and whose backend serves the art
+and the fonts and builds the Field Journal. The rules live in a Rust crate of their own, with no
+dependency, tested on the host.
 
 ## What is here
 
@@ -46,8 +44,10 @@ developed together.
 Every picture is original vector work made for the game and is licensed under the Apache License,
 Version 2.0; `backend/GoddessTempleDiscovery.Assets/Art/ART-LICENSE.md` says how it may be reused.
 The traced plates name their public-domain or CC0 sources in their header comments and in
-`THIRD-PARTY-NOTICES.txt`. The Merriweather typeface is under the SIL Open Font License 1.1, with
-its licence file beside it; it is part of this sample only.
+`THIRD-PARTY-NOTICES.txt`. The Merriweather and Noto Sans Cuneiform typefaces are under the SIL Open
+Font License 1.1, each with its licence file beside it. Merriweather is the font of a CodeBrix font
+package; Noto Sans Cuneiform is the game's own font, supplied by the sample itself, as any
+application may. Both are part of this sample only.
 
 ## Running it
 
@@ -84,4 +84,4 @@ The first click on the title starts the game and its sound.
   it plays on with the defaults.
 
 The card faces carry their cuneiform line, every sign drawn from the outlines of the Noto Sans
-Cuneiform font the backend serves, and the Field Journal prints the signs, as the desktop game does.
+Cuneiform font the backend serves, and the Field Journal prints the signs.

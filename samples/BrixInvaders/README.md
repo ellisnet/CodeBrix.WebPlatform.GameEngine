@@ -1,10 +1,10 @@
 # BrixInvaders in the browser
 
 BrixInvaders is an arcade game in the spirit of the classic invaders games: waves of enemy formations, bosses, power-ups,
-five sectors, four difficulties and a high-score table for each. This sample is the browser version of the desktop
-BrixInvaders game: a CodeBrix.WebPlatform application whose frontend runs the game in WebAssembly on the
-CodeBrix.WebPlatform.GameEngine, and whose backend serves the game's pictures, fonts, sounds and music. The rules are the
-desktop game's, mirrored in a Rust crate with the desktop game's own test cases.
+five sectors, four difficulties and a high-score table for each. This sample is a CodeBrix.WebPlatform application
+whose frontend runs the game in WebAssembly on the CodeBrix.WebPlatform.GameEngine, and whose backend serves the game's
+pictures, fonts, sounds and music. The rules are in a Rust crate of their own, with no engine and no browser, tested on
+the host.
 
 ## What is here
 

@@ -15,7 +15,7 @@ pub fn PixelFramesPage() -> Element {
     let line = host.with_game(|g: &mut PixelGame, _| format!("frames handed over {}, uploads {}, {} format", g.frames_presented, g.uploads, if g.rgba { "RGBA" } else { "indexed" })).unwrap_or_default();
     rsx! {
         PageHead { title: "Mode B: pixel frames",
-            p { "The engine's second way to show a game (the .NET engine's Mode B): the GAME draws every pixel itself into a byte buffer - here a 160 x 100 plasma, 256 colours from a palette that cycles - and hands a frame over 35 times a second; the engine uploads it into one texture and letterboxes it with NearestNeighbor presentation. Click the canvas, then P switches the palette and F the format (indexed or RGBA)." }
+            p { "The engine's second way to show a game (Mode B): the GAME draws every pixel itself into a byte buffer - here a 160 x 100 plasma, 256 colours from a palette that cycles - and hands a frame over 35 times a second; the engine uploads it into one texture and letterboxes it with NearestNeighbor presentation. Click the canvas, then P switches the palette and F the format (indexed or RGBA)." }
         }
         PageCanvas { host: host.clone(), font, label: "The pixel-frame presenter: a plasma the game draws pixel by pixel" }
         p { id: "pixels-state", class: "mt-2 {READOUT}", "{line}" }

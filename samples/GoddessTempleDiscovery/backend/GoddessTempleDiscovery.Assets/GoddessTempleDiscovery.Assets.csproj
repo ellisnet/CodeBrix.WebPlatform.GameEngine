@@ -32,11 +32,14 @@
       The game's art and fonts, embedded in the assembly. The resource name is the file's name in the file source:
       the path below Art/ or Fonts/, with the folder in lower case ("art/deities/deity-inanna.svg",
       "fonts/merriweather/Merriweather-Regular.ttf"); GoddessTempleFileSource serves them under exactly those names,
-      ArtCatalog and FontAssets read them for the Field Journal. Art/ holds the 263 SVG files and ART-LICENSE.md, copied
-      byte for byte from the desktop game; Fonts/merriweather/ holds Merriweather Regular, Bold and Italic and the
+      ArtCatalog and FontAssets read them for the Field Journal. Art/ holds the SVG files, copied byte for byte from the
+      desktop game (publicly available in the CodeBrix.Samples repository, https://github.com/ellisnet/CodeBrix.Samples),
+      and ART-LICENSE.md (the desktop game's page, naming this repository as the one whose license applies);
+      Fonts/merriweather/ holds Merriweather Regular, Bold and Italic and the
       font repository's OFL.txt, copied byte for byte from CodeBrix.Platform.Fonts.Merriweather (SIL Open Font
-      License 1.1 - in the sample only, never in a package). A font folder added here (Fonts/noto-sans-cuneiform/, see
-      MAINTAINER-README.txt) is embedded and served by the same rule.
+      License 1.1 - in the sample only, never in a package); Fonts/noto-sans-cuneiform/ holds Noto Sans Cuneiform and its
+      licence file, the application's own font (see MAINTAINER-README.txt). Every file below Fonts/ is embedded and
+      served by the same rule.
     -->
     <None Remove="Art\**\*" />
     <None Remove="Fonts\**\*" />

@@ -113,6 +113,7 @@ public static class Program
         FrontendDirectory = Path.Combine(root, "frontend"),
         BackendProjectPath = BackendProject(root),
         CrateMode = CrateMode.PlatformCratesOnly,
+        ServeFeatures = { "devtools" },
         Output = output,
     };
 
@@ -120,7 +121,7 @@ public static class Program
     {
         if (!File.Exists(Path.Combine(root, "frontend", "Cargo.toml")))
         {
-            throw new FrontendBuildException("The sample's frontend application (frontend/Cargo.toml) is not written yet: there is nothing to materialize. The rules crate is in frontend/crates/.");
+            throw new FrontendBuildException("The sample's frontend application (frontend/Cargo.toml) is missing: there is nothing to materialize.");
         }
 
         var materialized = await frontend.MaterializeAsync(cancellationToken);

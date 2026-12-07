@@ -4,8 +4,8 @@ using GoddessTempleDiscovery.Journal.Contracts;
 namespace GoddessTempleDiscovery.Journal;
 
 /// <summary>
-/// The short labels the Field Journal prints, as the desktop game's <c>CardText</c> makes them (and the rules crate's
-/// <c>editions</c> module too): the date line of a season, a season's effect line and a title without its German name.
+/// The short labels the Field Journal prints, made as the rules crate's <c>editions</c> module makes them: the date
+/// line of a season, a season's effect line and a title without its German name.
 /// </summary>
 public static class CardText
 {

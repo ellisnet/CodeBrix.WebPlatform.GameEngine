@@ -1,4 +1,4 @@
-//! The desktop `EnemyBehavioursTests`.
+//! Tests of [`crate::EnemyBehaviours`]: column fire, shooters, missile carriers and divers.
 
 use std::collections::BTreeSet;
 
@@ -247,8 +247,6 @@ fn loop_sectors_scale_intervals_speed_and_caps() {
     assert_eq!(looped.max_divers(), first.max_divers() + 1);
     assert_eq!(looped.missile_cap(), first.missile_cap() + 1);
 }
-
-// Added.
 
 #[test]
 fn the_first_shots_come_after_half_to_all_of_an_interval() {

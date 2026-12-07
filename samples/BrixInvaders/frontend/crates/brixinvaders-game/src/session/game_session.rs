@@ -3,7 +3,7 @@
 //! fixed step at a time. The engine `Game` feeds it input and draws what it holds; everything
 //! that is not drawing happens here, and is unit tested.
 //!
-//! Per step (design section 12): update the screen machine, act on its commands, step the
+//! Per step: update the screen machine, act on its commands, step the
 //! simulation while the screen is Playing (or the demo while it is Attract), notify the machine
 //! of what the simulation reported and act on the commands that produced. What the session wants
 //! done OUTSIDE it - sounds, mixer levels, music moments, links, rumble - is queued as

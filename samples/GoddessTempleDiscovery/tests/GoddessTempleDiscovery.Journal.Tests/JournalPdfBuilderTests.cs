@@ -11,7 +11,7 @@ using Xunit;
 
 namespace GoddessTempleDiscovery.Journal.Tests;
 
-/// <summary>The Field Journal PDF, built from real records (the desktop game's journal tests, on the web record).</summary>
+/// <summary>The Field Journal PDF, built from real records.</summary>
 public class JournalPdfBuilderTests
 {
     private static readonly Lazy<(FieldJournalRecord Record, JournalPdf Pdf)> Full = new(() => Build(Records.FullGame()));
@@ -87,7 +87,7 @@ public class JournalPdfBuilderTests
     }
 
     [Fact]
-    public void the_heritage_note_is_the_desktop_games_text()
+    public void the_heritage_note_is_two_whole_paragraphs_with_the_sources_diacritics_and_dashes()
     {
         //Assert - the two paragraphs, a blank line between them, and the diacritics and dashes of the source
         HeritageNote.Text.Should().Be(HeritageNote.FirstParagraph + "\n\n" + HeritageNote.SecondParagraph);
@@ -195,7 +195,7 @@ public class JournalPdfBuilderTests
         => Full.Value.Pdf.DrawnText.Should().Contain(line => line.Any(c => char.IsSurrogate(c)) && line.EnumerateRunes().Any(r => r.Value >= 0x12000 && r.Value <= 0x1254F));
 
     [Fact]
-    public void the_file_name_is_the_desktop_games_with_the_records_date()
+    public void the_file_name_carries_the_records_date()
     {
         //Assert
         Full.Value.Pdf.FileName.Should().Be("Goddess Temple Discovery - Field Journal 2026-11-28.pdf");

@@ -28,8 +28,8 @@ public sealed record JournalPdf(byte[] Bytes, int PageCount, IReadOnlyList<strin
 /// History; and the sources. All art is vector (<see cref="SvgToPdf"/>).
 /// </summary>
 /// <remarks>
-/// The desktop game's builder, made from the web game's record (<see cref="FieldJournalRecord"/>) instead of its
-/// engine: each Season and Discovery page carries its card and its chosen edition, so nothing is looked up in a
+/// Builds from the web game's record (<see cref="FieldJournalRecord"/>), not from a game engine: each Season and
+/// Discovery page carries its card and its chosen edition, so nothing is looked up in a
 /// catalog of the content here, only the art (by key) and the fonts. Build only a record that
 /// <see cref="FieldJournalValidator"/> passed. The cuneiform signs are set only when the cuneiform font is embedded
 /// (<see cref="JournalFonts.HasCuneiform"/>); without it those lines are left out. One builder builds one journal at a
@@ -529,9 +529,8 @@ public sealed class JournalPdfBuilder
 
     private double Cuneiform(string signs, double x, double y, double size)
     {
-        //The Noto face draws the signs as text. The desktop game falls back to vector outlines made by its graphics
-        //  library should the PDF font system refuse a sign; the web backend has no such library, so such a line is
-        //  left out (its reading is still printed)
+        //The Noto face draws the signs as text. Should the PDF font system refuse a sign, the line is left out (its
+        //  reading is still printed): the backend has no graphics library to draw the signs as outlines
         try
         {
             var font = new XFont(JournalFonts.Cuneiform, size, XFontStyle.Regular);

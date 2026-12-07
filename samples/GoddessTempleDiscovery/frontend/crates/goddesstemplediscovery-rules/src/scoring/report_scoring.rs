@@ -3,7 +3,8 @@ use std::borrow::Borrow;
 use crate::cards::DiscoveryCard;
 use crate::engine::{game_rules, ReportKind};
 
-/// How a Preliminary Report is classified and scored (DESIGN.md section 5).
+/// How a Preliminary Report is classified and scored: three or more cards, worth their printed
+/// points plus the kind's bonus.
 #[derive(Debug, Clone, Copy)]
 pub struct ReportScoring;
 

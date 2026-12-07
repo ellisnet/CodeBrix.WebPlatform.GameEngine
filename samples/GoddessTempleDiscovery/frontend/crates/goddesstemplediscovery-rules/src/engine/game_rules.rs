@@ -1,4 +1,4 @@
-//! The fixed numbers of the rules (DESIGN.md sections 1 to 6; the desktop `GameRules`).
+//! The fixed numbers of the rules.
 
 use super::Difficulty;
 

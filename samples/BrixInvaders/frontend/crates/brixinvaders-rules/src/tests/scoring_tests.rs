@@ -1,4 +1,4 @@
-//! The desktop `ScoringTests`.
+//! Tests of [`crate::Scoring`]: points, the hit chain and its multiplier.
 
 use super::support::{collect, panics};
 use crate::{EnemyColour, EnemyRole, GameEventKind, GameEvents, Scoring};
@@ -125,8 +125,6 @@ fn constructor_rejects_a_non_positive_percent() {
         Scoring::new(0);
     }));
 }
-
-// Added.
 
 #[test]
 fn a_miss_below_ten_hits_breaks_the_chain_without_a_multiplier_change() {

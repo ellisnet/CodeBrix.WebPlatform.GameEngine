@@ -1,4 +1,4 @@
-//! The desktop `DifficultyTableTests`.
+//! Tests of [`crate::difficulty_table`]: the four levels' order and tuning numbers.
 
 use crate::{difficulty_table, Difficulty};
 
@@ -52,8 +52,7 @@ fn every_level_is_harder_than_the_one_before() {
     }
 }
 
-/// The desktop test passes an undefined enum value; in Rust a `Difficulty` is always defined, so
-/// the counterpart is the lookup by index.
+/// A `Difficulty` value is always defined, so the undefined level is an index with no level.
 #[test]
 fn for_rejects_an_undefined_level() {
     assert_eq!(Difficulty::from_index(42), None);
@@ -64,8 +63,6 @@ fn for_rejects_an_undefined_level() {
 fn name_of_is_the_level_name() {
     assert_eq!(difficulty_table::name_of(Difficulty::Legend), "Legend");
 }
-
-// Added.
 
 #[test]
 fn the_table_pins_every_design_number() {

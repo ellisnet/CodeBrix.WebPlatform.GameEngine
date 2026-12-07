@@ -1,4 +1,4 @@
-//! The table's chrome drawn into the engine's draw lists (the desktop game's `HudPainter`): the Night board with its
+//! The table's chrome drawn into the engine's draw lists: the Night board with its
 //! Deco tiles and plates, the header strip (wordmark, ticker, GALLERY / JOURNAL / SETTINGS), the season banner, the
 //! team ribbons (the standings), the slot labels with the legal-dice hint, the Expedition Row's costs, the dice
 //! labels, the dig preview and the Worker stepper, the action buttons (every one enabled from the engine's legal

@@ -1,8 +1,7 @@
 # brixinvaders-rules: the rules of the BrixInvaders sample game, in plain Rust. It knows nothing
 # of the browser, the engine, drawing, sound or storage: the game crate steps it, reads its state
-# and events, and draws and plays them. It mirrors the desktop game's pure rules project module by
-# module, with the same numbers and the same test cases, so that both versions can share one
-# design, its data tables and its tests.
+# and events, and draws and plays them. One module per concept of the game, each pinned by the
+# crate's tests.
 #
 # NO DEPENDENCIES: the standard library only. It builds for the host (where its tests run) and for
 # wasm32-unknown-unknown (where the game runs): no threads, no clock, no files.

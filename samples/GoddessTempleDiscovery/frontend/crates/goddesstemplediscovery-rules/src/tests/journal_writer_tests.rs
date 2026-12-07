@@ -94,7 +94,7 @@ fn a_tablet_entry_joins_the_quote_and_its_attribution_and_the_paragraphs_skip_bl
 }
 
 #[test]
-fn the_record_suggests_the_desktop_file_name() {
+fn the_record_suggests_the_dated_file_name() {
     let record = JournalRecord {
         pages: Vec::new(),
         team_names: Vec::new(),
@@ -110,7 +110,7 @@ fn the_record_suggests_the_desktop_file_name() {
 }
 
 #[test]
-fn a_discovery_entry_states_its_depth_as_the_desktop_writes_it() {
+fn a_discovery_entry_states_its_depth_in_words() {
     let entry = JournalWriter::for_discovery(
         &discovery_full(
             "vase",

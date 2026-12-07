@@ -1,9 +1,9 @@
-//! Text set as vector outlines (the desktop game's `VectorText`): the glyphs of a font turned into SVG path data, so
-//! that a card face carries its lettering without a font. On the desktop the glyph outlines come from SkiaSharp; here
-//! they come from a [`GlyphSource`] - in the browser the WebGpu package's text facility over the font's bytes
+//! Text set as vector outlines: the glyphs of a font turned into SVG path data, so
+//! that a card face carries its lettering without a font. The glyph outlines
+//! come from a [`GlyphSource`] - in the browser the WebGpu package's text facility over the font's bytes
 //! (`codebrix_webgpu::text`), in the host tests a stand-in - so the composer is the same code either way.
 //!
-//! The measuring rule is the desktop's: each character's glyph is looked up in the font's character map and the
+//! The measuring rule: each character's glyph is looked up in the font's character map and the
 //! line's width is the sum of the glyphs' advances (no shaping, no kerning, no hinting), and a character the font
 //! lacks is set in the fallback face when there is one.
 
@@ -122,7 +122,7 @@ impl VectorText {
     }
 
     /// The SVG path data of one line of text whose left edge is `x` and whose baseline is `baseline` (empty for empty
-    /// text). Numbers keep one decimal (the desktop trims Skia's output the same way).
+    /// text). Numbers keep one decimal (see [`number`]).
     pub fn path_data(&self, text: &str, size: f32, x: f32, baseline: f32, tracking: f32) -> String {
         if text.is_empty() {
             return String::new();
@@ -195,7 +195,7 @@ fn push_command(data: &mut String, letter: char, numbers: &[f32]) {
     }
 }
 
-/// A number as path data writes it: at most one decimal, cut (not rounded) as the desktop's trimming does, and no
+/// A number as path data writes it: at most one decimal, cut (not rounded), and no
 /// ".0".
 pub fn number(value: f32) -> String {
     let value = if value.is_finite() { value } else { 0.0 };

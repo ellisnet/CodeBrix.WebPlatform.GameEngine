@@ -1,4 +1,4 @@
-//! The desktop `WaveScriptTests`.
+//! Tests of [`crate::wave_script`]: each wave's layout and the roles it uses.
 
 use super::support::panics;
 use crate::{wave_script, EnemyColour, EnemyRole};
@@ -87,8 +87,6 @@ fn for_rejects_wave_seven() {
 fn loops_repeat_the_designs() {
     assert_eq!(wave_script::layout_for(7, 3).row_roles(), wave_script::layout_for(2, 3).row_roles());
 }
-
-// Added.
 
 #[test]
 fn the_wave_table_pins_every_code() {

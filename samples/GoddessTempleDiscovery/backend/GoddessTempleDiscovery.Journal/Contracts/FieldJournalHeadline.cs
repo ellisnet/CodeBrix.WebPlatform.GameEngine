@@ -5,7 +5,7 @@ namespace GoddessTempleDiscovery.Journal.Contracts;
 /// <summary>
 /// The newspaper edition a game prints for a season or a discovery (the rules crate's <c>HeadlinePair</c>, as
 /// <c>editions::for_season</c> / <c>editions::for_discovery</c> give it, the byline filled). The PDF adds
-/// " · with " and the team's name to a discovery's byline itself, as the desktop game does: send the byline without it.
+/// " · with " and the team's name to a discovery's byline itself: send the byline without it.
 /// </summary>
 [WireRequired]
 public sealed class FieldJournalHeadline

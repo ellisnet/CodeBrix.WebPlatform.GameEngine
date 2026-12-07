@@ -1,4 +1,4 @@
-/// One team's score, as section 6 of the design counts it.
+/// One team's score, part by part, as the end-of-game tally counts it.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct FinalScore {
     /// The team.

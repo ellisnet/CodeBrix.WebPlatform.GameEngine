@@ -1,13 +1,12 @@
-//! The desktop `GoldenSeedRuns`: determinism fences. Each run plays 10 000 fixed steps (about 2
+//! Golden-seed runs: determinism fences. Each run plays 10 000 fixed steps (about 2
 //! minutes 47 seconds of game time) from a fixed seed with a scripted input (the attract pilot
 //! plus a bomb every 20 seconds, and the next sector started as soon as one is complete), then
 //! compares the score and the state hash with pinned values.
 //!
-//! The pinned values are the desktop game's own: this crate's generator, draw order and
-//! arithmetic follow the desktop rules exactly, so on the host the same seeds reach the same
-//! states. A changed number means the RULES changed (a tuning value, an event order, the order of
-//! the random draws ...). If that change was deliberate, change the pinned values here and in the
-//! desktop tests together and say so; if it was not, it is a bug.
+//! The pinned values are the states a host run reaches from these seeds with this crate's
+//! generator, draw order and arithmetic. A changed number means the RULES changed (a tuning value,
+//! an event order, the order of the random draws ...). If that change was deliberate, change the
+//! pinned values here and say so; if it was not, it is a bug.
 
 use crate::{playfield, AttractPilot, Difficulty, GameInput, GameSetup, GameSimulation, StagePhase};
 

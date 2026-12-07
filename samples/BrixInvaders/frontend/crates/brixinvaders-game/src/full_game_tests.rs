@@ -1,8 +1,8 @@
-//! Unattended full games through the REAL engine, in the spirit of the desktop game's autopilot
-//! run: the start splash and its Continue click, then the autopilot walking the menus and
-//! playing with the attract pilot for thousands of frames, with simulated keyboard, gamepad and
-//! touch input mixed in - asserting no panic, sounds and music requested, every frame's draw
-//! lists non-empty and bounded, and the flow reaching the game over and the high-score entry.
+//! Unattended full games through the REAL engine: the start splash and its Continue click, then the
+//! autopilot walking the menus and playing with the attract pilot for thousands of frames, with
+//! simulated keyboard, gamepad and touch input mixed in - asserting no panic, sounds and music
+//! requested, every frame's draw lists non-empty and bounded, and the flow reaching the game over
+//! and the high-score entry.
 
 use std::cell::RefCell;
 use std::rc::Rc;

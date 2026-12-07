@@ -8,8 +8,9 @@ namespace GoddessTempleDiscovery.Assets;
 /// </summary>
 /// <remarks>
 /// THE CUNEIFORM SWITCH. The Noto Sans Cuneiform folder (<c>Fonts/noto-sans-cuneiform/</c>: the font and its licence
-/// file, byte for byte from the desktop sample) is in the sample, so <see cref="HasCuneiformFont"/> is true and the
-/// Field Journal here and the card faces in the frontend set the cuneiform lines. Should the folder be missing, the
+/// file; the application's own font, which no CodeBrix font package carries) is in the sample, so
+/// <see cref="HasCuneiformFont"/> is true and the Field Journal here and the card faces in the frontend set the
+/// cuneiform lines. Should the folder be missing, the
 /// switch turns false by itself and everything that would set a cuneiform line leaves it out (the readings are still
 /// printed): the project embeds every file below <c>Fonts/</c>, and the frontend reads the source's list.
 /// </remarks>
@@ -36,7 +37,7 @@ public static class FontAssets
     /// <summary>Noto Sans Cuneiform Regular.</summary>
     public const string NotoSansCuneiform = NotoSansCuneiformFolder + "NotoSansCuneiform-Regular.ttf";
 
-    /// <summary>The licence file of Noto Sans Cuneiform, as the desktop sample has it.</summary>
+    /// <summary>The licence file of Noto Sans Cuneiform, kept beside the font.</summary>
     public const string NotoSansCuneiformLicense = NotoSansCuneiformFolder + "OFL-NotoSansCuneiform.txt";
 
     /// <summary>

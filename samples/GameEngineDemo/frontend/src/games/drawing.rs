@@ -56,7 +56,7 @@ pub const SHAPES: [(&str, f32, f32); 3] = [("red", 30.0, 150.0), ("green", 75.0,
 /// The playfield's backdrop colour.
 pub const BACKDROP: Color = Color::rgb(16, 24, 48);
 
-/// The engine's configuration: 320 x 180 letterboxed into the canvas; starts at once (no sound on this page).
+/// The engine's configuration: 320 x 256 letterboxed into the canvas; starts at once (no sound on this page).
 pub fn configuration(filter: RenderScalingFilter) -> EngineConfiguration {
     EngineConfiguration { render_resolution: RenderResolution::Fixed { width: WIDTH, height: HEIGHT }, scaling_filter: filter, wait_for_start_action: false, clear_color: Color::rgb(40, 20, 50), ..EngineConfiguration::default() }
 }

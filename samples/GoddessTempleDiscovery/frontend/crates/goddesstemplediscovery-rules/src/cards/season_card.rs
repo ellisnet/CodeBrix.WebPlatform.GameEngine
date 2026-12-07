@@ -1,5 +1,6 @@
 named_enum! {
-    /// The one effect a Season card applies to every team for that season (DESIGN.md section 7).
+    /// The one effect a Season card applies to every team for that season. The twelve Season
+    /// cards are not shuffled: one flips each season, in order.
     pub enum SeasonEffect {
         /// No effect; the story only.
         None,

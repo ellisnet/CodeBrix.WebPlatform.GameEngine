@@ -1,6 +1,5 @@
-//! THE PANES of the desktop game (its MainPage.xaml and view models) as Dioxus components over and around the game
-//! canvas: every label and line is the desktop's, byte for byte (the long texts come from the game crate's
-//! `screens`, generated from the desktop sources), styled in the game's Art Deco palette with the Tailwind
+//! THE PANES of the game as Dioxus components over and around the game canvas (the long texts come from the game
+//! crate's `screens`), styled in the game's Art Deco palette with the Tailwind
 //! stylesheet. The panes never decide a rule: they show what the game reports and hand the player's choices to it.
 
 use dioxus::prelude::*;

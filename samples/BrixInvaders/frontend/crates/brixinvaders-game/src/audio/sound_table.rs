@@ -1,6 +1,6 @@
 //! THE table from game events (and menu actions) to sound effects: the one place that decides
 //! what the game sounds like. Every event kind is either mapped here or listed in
-//! [`SILENT_KINDS`]. Volumes and priorities are the desktop game's.
+//! [`SILENT_KINDS`]. Each sound has its volume and priority here.
 
 use brixinvaders_rules::{GameEvent, GameEventKind, PowerUpKind, Scoring};
 

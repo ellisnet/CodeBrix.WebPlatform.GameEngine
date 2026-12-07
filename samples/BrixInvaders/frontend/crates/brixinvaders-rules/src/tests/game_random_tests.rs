@@ -1,4 +1,4 @@
-//! The desktop `GameRandomTests`.
+//! Tests of [`crate::GameRandom`] and [`crate::IdSource`]: seeded sequences, ranges and ids.
 
 use std::collections::BTreeSet;
 
@@ -77,8 +77,6 @@ fn next_double_range_overload_scales() {
     assert!(values.iter().all(|v| *v >= 16.0));
     assert!(values.iter().all(|v| *v < 24.0));
 }
-
-// Added.
 
 #[test]
 fn negative_seeds_work_and_differ_from_their_positive_twins() {

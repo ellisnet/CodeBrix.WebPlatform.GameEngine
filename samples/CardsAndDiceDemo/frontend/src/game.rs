@@ -1,8 +1,7 @@
-//! THE FORTUNE TABLE: a small game and a gallery on the CardsAndDice crate, after the desktop sample of the same
-//! name. Seven tables - traditional playing cards, minimal playing cards, the tarot, the ELEMENTS (two decks of
-//! cards COMPOSED by the game with the CardsAndDice crate's `CardComposer`, see `elements`), dice, a gallery of every
-//! SVG artwork, and a dealer table with three players and a free board - and the footer's sound, motion and speed
-//! settings. Everything on the canvas is drawn by the game itself (the engine ships no widgets): its buttons are
+//! THE FORTUNE TABLE: a small game and a gallery on the CardsAndDice crate. Seven tables - traditional playing cards,
+//! minimal playing cards, the tarot, the ELEMENTS (two decks of cards COMPOSED by the game with the CardsAndDice
+//! crate's `CardComposer`, see `elements`), dice, a gallery of every SVG artwork, and a dealer table with three
+//! players and a free board - and the footer's sound, motion and speed settings. Everything on the canvas is drawn by the game itself (the engine ships no widgets): its buttons are
 //! hit regions of its draw list, clicked with the mouse or tapped.
 //!
 //! Deal, click cards to KEEP, then replace the others once or bank the score; roll dice, click to HOLD, reroll once
@@ -11,8 +10,9 @@
 //! the sum of their faces.
 //!
 //! THE ARTWORK. A table's cards are fetched (by the page, with the generated client of the backend's file source)
-//! when the table is first chosen - the tarot's 82 MB only when the TAROT table is - and then drawn into textures over
-//! the next frames; an action asked for before they are ready waits, with a progress bar, and starts by itself.
+//! when the table is first chosen - the tarot's large documents only when the TAROT table is - and then drawn into
+//! textures over the next frames; an action asked for before they are ready waits, with a progress bar, and starts by
+//! itself.
 
 use std::cell::{Cell, RefCell};
 use std::collections::VecDeque;

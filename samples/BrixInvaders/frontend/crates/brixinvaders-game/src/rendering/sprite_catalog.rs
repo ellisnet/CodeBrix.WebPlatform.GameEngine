@@ -1,5 +1,5 @@
 //! Which picture every game object is drawn with: the role, colour, power-up and boss-part
-//! tables of the design turned into IMAGE KEYS over [`crate::assets::keys`]. An image key is an
+//! tables turned into IMAGE KEYS over [`crate::assets::keys`]. An image key is an
 //! atlas frame (`"<atlas key>#<frame>"`) or a loose picture's asset key (planets, backgrounds,
 //! pack previews).
 
@@ -186,7 +186,7 @@ pub fn sector_background(sector: i32) -> SpaceBackground {
 /// The pack preview pictures shown on the Kenney card.
 pub const PACK_PREVIEWS: [&str; 3] = [keys::promo::REMASTERED_PREVIEW, keys::promo::EXTENSION_PREVIEW, keys::promo::PLANETS_PREVIEW];
 
-/// Kenney's bundle picture on the Kenney card (the desktop's `SpriteCatalog.PromoCard`).
+/// Kenney's bundle picture on the Kenney card.
 pub const PROMO_CARD: &str = keys::promo::BUNDLE;
 
 /// Every loose picture the game draws.

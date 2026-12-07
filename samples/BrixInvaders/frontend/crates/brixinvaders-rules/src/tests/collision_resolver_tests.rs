@@ -1,4 +1,4 @@
-//! The desktop `CollisionResolverTests`.
+//! Tests of [`crate::collision_resolver`]: box overlaps and the playfield's bounds.
 
 use crate::{collision_resolver, HitBox, PlayerShip};
 

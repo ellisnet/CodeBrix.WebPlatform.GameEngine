@@ -1,4 +1,4 @@
-//! The game itself (the desktop `GoddessTempleDiscovery.Rules.Engine`): [`GameEngine`] deals the
+//! The game itself: [`GameEngine`] deals the
 //! decks, runs seasons and turns, checks and applies every action, raises events for the
 //! presentation, keeps the Field Journal, and scores.
 //!

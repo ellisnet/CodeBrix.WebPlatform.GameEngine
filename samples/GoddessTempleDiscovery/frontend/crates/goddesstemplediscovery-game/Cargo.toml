@@ -1,5 +1,5 @@
-# goddesstemplediscovery-game: the GoddessTempleDiscovery game on the table, browser-free (host-tested). It mirrors
-# the desktop game's GoddessTempleDiscovery.Game library: the table session over the CardsAndDice crate's table model
+# goddesstemplediscovery-game: the GoddessTempleDiscovery game on the table, browser-free (host-tested): the table
+# session over the CardsAndDice crate's table model
 # (decks, areas, dice forced to the rules engine's values, every engine event a queued table step), the card face
 # composer (SVG text with every letter a vector path, from a glyph outline source the frontend gives it), the HUD
 # painted into the engine's draw lists, the player's controls and the narrator, the computer teams' pacing, the

@@ -35,8 +35,8 @@ thread_local! {
     static START_QUERY: std::cell::OnceCell<String> = const { std::cell::OnceCell::new() };
 }
 
-/// Keeps the page's query string as it was when the application started (call it first thing in main: the router
-/// rewrites the address to its route, which drops the query string).
+/// Keeps the page's query string as it was when the application started (call it first thing in main), so every
+/// later [`query_value`] reads the start-up address.
 pub fn keep_start_query() {
     START_QUERY.with(|q| {
         q.get_or_init(|| window().location().search().unwrap_or_default());

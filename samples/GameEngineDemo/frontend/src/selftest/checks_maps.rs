@@ -41,7 +41,7 @@ pub async fn run(report: &mut Report, demo: Demo, mut shown: Shown) {
             }
         }
     };
-    let loading = load_level(&demo, &host, 300.0);
+    let loading = load_level(&host, 300.0);
     let (loaded, _) = futures_join(loading, sampler).await;
     let fractions = seen.borrow().clone();
     report.check(

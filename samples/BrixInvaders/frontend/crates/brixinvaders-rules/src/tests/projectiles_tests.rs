@@ -1,4 +1,4 @@
-//! The desktop `ProjectilesTests`.
+//! Tests of [`crate::Projectiles`]: moving, culling and counting misses.
 
 use std::f64::consts::PI;
 
@@ -106,8 +106,6 @@ fn box_depends_on_the_kind() {
     assert_eq!(enemy.height(), Projectile::ENEMY_BOLT_HEIGHT);
     assert_eq!(missile.width(), Projectile::MISSILE_SIZE);
 }
-
-// Added.
 
 #[test]
 fn a_bolt_records_each_target_once() {

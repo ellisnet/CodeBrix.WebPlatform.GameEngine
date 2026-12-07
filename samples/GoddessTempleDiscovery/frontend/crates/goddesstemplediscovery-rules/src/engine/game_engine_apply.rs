@@ -1,4 +1,4 @@
-//! Applying an action (the desktop `GameEngine.Apply`).
+//! Applying an action.
 
 use super::{
     game_rules, ApplyResult, DiceChoice, GameAction, GameEngine, GameEvent, GamePhase,

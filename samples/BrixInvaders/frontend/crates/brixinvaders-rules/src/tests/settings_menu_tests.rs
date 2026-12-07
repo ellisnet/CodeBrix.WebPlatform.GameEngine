@@ -1,6 +1,4 @@
-//! The desktop `SettingsMenuTests` (the Game project's), for the browser game's rows. The desktop
-//! test of the music model and instrument library rows has no counterpart: those rows do not
-//! exist here.
+//! Tests of [`crate::SettingsMenu`]: its rows and how each one is adjusted.
 
 use crate::{
     Difficulty, GameSettings, GamepadProfile, HighScoreTable, ScreenStateMachine, SettingsChange, SettingsMenu,
@@ -109,8 +107,6 @@ fn every_row_has_a_label_and_a_value() {
         assert!(!menu.value_of(row, &settings).trim().is_empty(), "row {row}");
     }
 }
-
-// Added.
 
 #[test]
 fn the_rows_show_the_documented_texts() {

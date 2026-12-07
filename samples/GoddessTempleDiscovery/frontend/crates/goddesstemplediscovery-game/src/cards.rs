@@ -1,5 +1,5 @@
-//! The palette and the short labels the faces, the HUD and the inspector share (the desktop game's `CardPalette` and
-//! `CardText`). The text helpers the Field Journal needs as well (first sentence, short title, effect line,
+//! The palette and the short labels the faces, the HUD and the inspector share. The text helpers the Field Journal
+//! needs as well (first sentence, short title, effect line,
 //! dateline) live in the rules crate's `editions` module and are used from there.
 
 use goddesstemplediscovery_rules::cards::{depth_tiers, DiscoveryCard, Period, SpecialistRole, TabletKind};
@@ -197,7 +197,7 @@ pub fn slot_dig_number(engine: &GameEngine, slot: usize) -> i32 {
 }
 
 /// The year of a "found" line such as "1930/31, Jordan": the first word of seven characters or more that starts with
-/// a digit and holds a "/" (the desktop `CardViews.Year`).
+/// a digit and holds a "/".
 pub fn year_of(season_found: &str) -> String {
     for word in season_found.split(' ').filter(|w| !w.is_empty()) {
         if word.chars().count() >= 7 && word.starts_with(|c: char| c.is_ascii_digit()) && word.contains('/') {

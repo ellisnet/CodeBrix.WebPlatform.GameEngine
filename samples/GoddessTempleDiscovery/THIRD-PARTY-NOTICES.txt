@@ -58,10 +58,11 @@ Full license text:
 
 The face is embedded, unmodified, as a resource in the
 GoddessTempleDiscovery.Assets assembly, with the license text embedded beside
-it; both files are copied byte for byte from the desktop GoddessTempleDiscovery
-sample. It sets the cuneiform lines of the cards, as glyph outlines on the card
-faces (composed in the browser) and as an embedded subset in the Field
-Journal. It is part of this sample only, never of a package.
+it; both files are kept byte for byte. It is the application's own font: no
+CodeBrix font package carries it, and the sample supplies it itself. It sets
+the cuneiform lines of the cards, as glyph outlines on the card faces
+(composed in the browser) and as an embedded subset in the Field Journal. It
+is part of this sample only, never of a package.
 
 ------------------------------------------------------------------------
 CardsAndDice add-on content  (arrives with this repository's CardsAndDice

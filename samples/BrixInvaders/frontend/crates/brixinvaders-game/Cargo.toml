@@ -4,7 +4,7 @@
 # HUD, the star field, the particle bursts, the input actions with both gamepad profiles and the
 # on-screen touch controls, the sound table, the music moments over the engine's music director,
 # rumble, persistence as plain key / value text, the asset manifest, and the engine `Game` that
-# ties them together. It mirrors the desktop game's Game project, with its numbers and its tests.
+# ties them together.
 #
 # It builds and tests on the host (`cargo test`) and for wasm32-unknown-unknown. The browser
 # (canvas, renderer, real audio, gamepad polling, local storage, fetching the assets) is the

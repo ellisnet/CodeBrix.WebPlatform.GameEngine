@@ -1,15 +1,15 @@
-//! THE ELEMENTS TABLE'S CARDS (the desktop sample's `RegisterElementArt`): 24 faces - fire, water, earth and air, 1 to
-//! 6 each - COMPOSED at start-up with the CardsAndDice crate's `CardComposer`: the element's bundled symbol (fetched by
-//! its catalog key like any artwork), the value, the title, and a description wrapped in its box, every letter an
-//! OUTLINE of the game's own font (Roboto, compiled into the frontend) - no `<text>` element. Each element sets its
-//! description with another alignment (fire left, water centred, earth right, air centred), so that every alignment
-//! is on the table. The composed documents go into the artwork store with `CardsArtwork::add_svg`, under
-//! `custom/<element>-<n>` (the desktop's keys), and become textures like every other artwork.
+//! THE ELEMENTS TABLE'S CARDS: 24 faces - fire, water, earth and air, 1 to 6 each - COMPOSED at start-up with the
+//! CardsAndDice crate's `CardComposer`: the element's bundled symbol (fetched by its catalog key like any artwork), the
+//! value, the title, and a description wrapped in its box, every letter an OUTLINE of the game's own font (Roboto,
+//! compiled into the frontend) - no `<text>` element. Each element sets its description with another alignment (fire
+//! left, water centred, earth right, air centred), so that every alignment is on the table. The composed documents go
+//! into the artwork store with `CardsArtwork::add_svg`, under `custom/<element>-<n>`, and become textures like every
+//! other artwork.
 
 use codebrix_gameengine_cardsanddice::browser::{CardsArtwork, WebCardFont};
 use codebrix_gameengine_cardsanddice::compose::{CardComposer, CardFace, CardTextAlign};
 
-/// The four elements, with the accent colour the desktop gives each, the alignment of its description and the
+/// The four elements, with the accent colour of each, the alignment of its description and the
 /// description itself (long enough to wrap).
 pub const ELEMENTS: [(&str, &str, CardTextAlign, &str); 4] = [
     ("fire", "#f29b75", CardTextAlign::Left, "Fire warms the hand that holds it and burns the hand that grips it too tightly."),
@@ -18,7 +18,7 @@ pub const ELEMENTS: [(&str, &str, CardTextAlign, &str); 4] = [
     ("air", "#ddccf2", CardTextAlign::Center, "Air carries the seed, the song and the storm, and asks nothing of any of them."),
 ];
 
-/// The artwork key of one composed card (the desktop's).
+/// The artwork key of one composed card.
 pub fn key(element: &str, value: i64) -> String {
     format!("custom/{element}-{value}")
 }

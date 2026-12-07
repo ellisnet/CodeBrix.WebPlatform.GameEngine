@@ -19,9 +19,9 @@ namespace CardsAndDiceDemo.BuildFrontend;
 /// <summary>
 /// The build program of the CardsAndDiceDemo sample. It registers the crate bundle of the
 /// CodeBrix.WebPlatform.GameEngine.CardsAndDice package with <c>CardsAndDiceCrates.Register()</c> (which registers the
-/// GameEngine bundle - and with it the WebGpu, Graphics and Audio bundles - and the Animation bundle first), tells the platform's FrontendBuilder about the sample's one
-/// frontend application (served at the site root), and lets it check the machine, materialize it, build it into the
-/// backend project's frontend-built folder, or serve it with hot reload.
+/// GameEngine bundle - and with it the WebGpu, Graphics and Audio bundles - and the Animation bundle first), tells the
+/// platform's FrontendBuilder about the sample's one frontend application (served at the site root), and lets it check
+/// the machine, materialize it, build it into the backend project's frontend-built folder, or serve it with hot reload.
 /// </summary>
 public static class Program
 {
@@ -115,6 +115,7 @@ public static class Program
         FrontendDirectory = Path.Combine(root, "frontend"),
         BackendProjectPath = BackendProject(root),
         CrateMode = CrateMode.PlatformCratesOnly,
+        ServeFeatures = { "devtools" },
         Output = output,
     };
 

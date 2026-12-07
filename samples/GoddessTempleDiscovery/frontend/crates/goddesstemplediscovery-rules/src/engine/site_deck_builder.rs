@@ -1,4 +1,4 @@
-//! Builds the Site deck in three bands so the row starts shallow and deepens (DESIGN.md section 4).
+//! Builds the Site deck in three bands so the row starts shallow and deepens.
 
 use crate::cards::{depth_tiers, DiscoveryCard};
 use crate::random::{shuffle_with, RulesRandom, ShuffledDeck};
@@ -8,7 +8,7 @@ use crate::random::{shuffle_with, RulesRandom, ShuffledDeck};
 /// Decision: the cards are ordered by tier (equal tiers in a random order: one
 /// [`RulesRandom::order_key`] per card, drawn in catalog order), cut into three bands of a third
 /// each, and each band is shuffled on its own; in the bottom band the deep-sounding cards (tier 9)
-/// are moved to the end. With the design's spread of tiers the top band then holds tiers 1 to 4,
+/// are moved to the end. With the catalog's spread of tiers the top band then holds tiers 1 to 4,
 /// the middle 4 to 7 and the bottom 7 to 9; a lopsided catalog still deals shallowest first.
 pub(crate) fn build(cards: &[DiscoveryCard], random: &mut dyn RulesRandom) -> Vec<DiscoveryCard> {
     let mut keyed: Vec<(u64, &DiscoveryCard)> =

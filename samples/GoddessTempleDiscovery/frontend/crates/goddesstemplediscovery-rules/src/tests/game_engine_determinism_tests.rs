@@ -7,8 +7,7 @@ use crate::engine::{GameEngine, GameEvent, Temperament};
 use crate::journal::{JournalEntry, JournalEntryKind};
 use crate::random::SubtractiveRandom;
 
-/// The pinned outcomes of the golden-seed games, the desktop game's own values (its
-/// `GoldenValues`). Re-pin only when a rule change is intended, on both sides.
+/// The pinned outcomes of the golden-seed games. Re-pin only when a rule change is intended.
 mod golden {
     pub(super) const ACTIONS_2718: usize = 273;
     pub(super) const SCORES_2718: &str =

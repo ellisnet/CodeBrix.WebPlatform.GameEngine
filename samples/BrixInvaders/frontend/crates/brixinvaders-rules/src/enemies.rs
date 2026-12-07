@@ -290,8 +290,7 @@ impl Ufo {
 /// capped on screen), and divers (they leave the formation, fly a cubic Bezier swoop toward the
 /// player, then return to their moving slot).
 ///
-/// It draws from the game's one [`RandomSource`], which the caller passes in on every call (the
-/// desktop design hands the generator over once, when the behaviours are made).
+/// It draws from the game's one [`RandomSource`], which the caller passes in on every call.
 #[derive(Clone, Debug, PartialEq)]
 pub struct EnemyBehaviours {
     difficulty: DifficultySettings,

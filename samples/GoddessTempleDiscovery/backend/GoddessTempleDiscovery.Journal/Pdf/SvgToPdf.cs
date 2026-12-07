@@ -13,7 +13,7 @@ namespace GoddessTempleDiscovery.Journal.Pdf;
 /// <c>&lt;line&gt;</c> and <c>&lt;g transform&gt;</c> (translate, scale, rotate, matrix), with fill, stroke,
 /// stroke-width and opacity inherited down the groups. A gradient paints as its first stop's colour; clip paths and
 /// anything else are skipped. <see cref="ContentBounds"/> gives the part of a picture that is drawn, worked out from the
-/// same shapes (the desktop game takes it from a raster of the picture; this one has no raster).
+/// same shapes (no raster of the picture is made).
 /// </summary>
 public static class SvgToPdf
 {
@@ -43,9 +43,7 @@ public static class SvgToPdf
         var scale = Math.Min(box.Width / view.Width, box.Height / view.Height);
         var dx = box.X + ((box.Width - (view.Width * scale)) / 2) - (view.X * scale);
         var dy = box.Y + ((box.Height - (view.Height * scale)) / 2) - (view.Y * scale);
-        var gradients = picture.Root.Descendants()
-            .Where(e => e.Name.LocalName is "linearGradient" or "radialGradient" && e.Attribute("id") != null)
-            .ToDictionary(e => (string)e.Attribute("id"), FirstStop, StringComparer.Ordinal);
+        var gradients = Gradients(picture);
 
         var state = gfx.Save();
         try
@@ -67,7 +65,7 @@ public static class SvgToPdf
     /// The part of SVG text that is drawn, in its own units: the box around every shape <see cref="Draw(XGraphics, string, XRect, XRect?)"/>
     /// paints (with an alpha above 8 of 255, strokes widened by half their width, curves by their control points), cut
     /// to the view box; the whole view box when nothing is drawn there. Deco pieces sit in a square box, so the journal
-    /// crops to this, as the desktop game crops to the drawn pixels of a raster.
+    /// crops to this.
     /// </summary>
     /// <param name="svg">The SVG text.</param>
     /// <returns>The bounds.</returns>
@@ -75,10 +73,7 @@ public static class SvgToPdf
     {
         var picture = SvgPicture.Parse(svg);
         var view = new XRect(picture.MinX, picture.MinY, picture.Width, picture.Height);
-        var gradients = picture.Root.Descendants()
-            .Where(e => e.Name.LocalName is "linearGradient" or "radialGradient" && e.Attribute("id") != null)
-            .GroupBy(e => (string)e.Attribute("id"), StringComparer.Ordinal)
-            .ToDictionary(g => g.Key, g => FirstStop(g.First()), StringComparer.Ordinal);
+        var gradients = Gradients(picture);
         var root = Inherit(new Style("#000000", "none", 1, 1, 1, 1, "nonzero"), picture.Root);
         var box = new Box();
         ChildBounds(picture.Root, root, XMatrix.Identity, gradients, box);
@@ -521,6 +516,13 @@ public static class SvgToPdf
             _ => null,
         };
     }
+
+    //The gradient table Draw and ContentBounds share: the first gradient of an id paints, a later one of the same id is ignored
+    private static Dictionary<string, string> Gradients(SvgPicture picture) =>
+        picture.Root.Descendants()
+            .Where(e => e.Name.LocalName is "linearGradient" or "radialGradient" && e.Attribute("id") != null)
+            .GroupBy(e => (string)e.Attribute("id"), StringComparer.Ordinal)
+            .ToDictionary(g => g.Key, g => FirstStop(g.First()), StringComparer.Ordinal);
 
     private static string FirstStop(XElement gradient)
     {

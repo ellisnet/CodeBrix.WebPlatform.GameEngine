@@ -481,7 +481,7 @@ async fn first_part(d: &Drive, r: &mut Report) {
     let _ = d.click("btn-timeline").await;
     let timeline = d.text_of("pane-history").contains(&content::periods()[0].name);
     let _ = d.click("btn-back").await;
-    r.record("how to play, history: the desktop's items, the people and the timeline", verdict(how.contains("The premise") && how.contains("Controls") && people && timeline && d.pane() == Pane::Title, format!("people {people}, timeline {timeline}")));
+    r.record("how to play, history: the items, the people and the timeline", verdict(how.contains("The premise") && how.contains("Controls") && people && timeline && d.pane() == Pane::Title, format!("people {people}, timeline {timeline}")));
 
     // 9. The gallery: 24 a page, paging both ways (wrapping), a picture large.
     let _ = d.click("btn-gallery").await;
@@ -529,7 +529,7 @@ async fn first_part(d: &Drive, r: &mut Report) {
     let _ = d.click("btn-start").await;
     let _ = d.click("btn-begin").await;
     // The season's front page is a human team's page: it closes by itself on its 3 s countdown (once the pointer
-    // is off the page: a page under the pointer waits until it leaves, as on the desktop).
+    // is off the page: a page under the pointer waits until it leaves).
     action("move 4 4").await;
     let opened = wait_for(30.0, || d.ui.inspector.peek().as_ref().is_some_and(|i| i.view.kind == goddesstemplediscovery_game::views::CardKind::Season)).await;
     let bar = wait_for(2.0, || web::element("inspector-countdown-bar").is_some()).await;
@@ -611,7 +611,7 @@ async fn first_part(d: &Drive, r: &mut Report) {
     let _ = d.click("btn-settings-close").await;
     let stored: Vec<(String, Option<String>)> = [keys::SOUND_ENABLED_KEY, keys::REDUCED_MOTION_KEY, keys::ANIMATION_SPEED_KEY, keys::HUMAN_HEADLINES_SECONDS_KEY].iter().map(|k| (k.to_string(), LocalStorage::raw(k))).collect();
     r.record(
-        "settings: written to local storage under the DESIGN.md keys",
+        "settings: written to local storage under the GoddessTempleDiscovery.* keys",
         verdict(stored[0].1.as_deref() == Some("false") && stored[1].1.as_deref() == Some("true") && stored[2].1.as_deref() == Some("3") && stored[3].1.as_deref() == Some("3"), format!("{stored:?}")),
     );
     let w = warnings();

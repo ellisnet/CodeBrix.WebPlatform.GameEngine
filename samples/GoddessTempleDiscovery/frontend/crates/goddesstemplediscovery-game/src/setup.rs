@@ -1,4 +1,4 @@
-//! The setup pane's seats (the desktop game's `SeatViewModel` and the sharing of team cards in its main view model):
+//! The setup pane's seats and the sharing of team cards between them:
 //! two to four seats, each a person or a computer, each taking a team card or typing a name of its own with an emblem
 //! chosen from the team cards'. A team card - by its name or as the emblem of a team of its own name - belongs to one
 //! seat: the other seats' lists leave it out (their emblem choices veil it).
@@ -261,7 +261,7 @@ impl Setup {
         Difficulty::ALL.iter().copied().find(|d| d.name() == self.selected_difficulty).unwrap_or(Difficulty::Standard)
     }
 
-    /// The game's setup; `fresh_seed` is the seed when none is typed (the desktop takes a clock tick).
+    /// The game's setup; `fresh_seed` is the seed when none is typed.
     pub fn build(&self, fresh_seed: i32) -> GameSetup {
         let seed = self.seed_text.trim().parse::<i32>().ok().unwrap_or(fresh_seed);
         GameSetup { seats: self.seats.iter().map(Seat::to_setup).collect(), turns_per_season: self.turns(), difficulty: self.difficulty(), seed: Some(seed) }

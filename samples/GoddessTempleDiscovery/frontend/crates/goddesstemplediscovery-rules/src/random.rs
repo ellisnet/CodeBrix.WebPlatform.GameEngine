@@ -8,9 +8,9 @@
 //! engine the order and the faces it decided; the [`ShuffledDeck`] and [`DieRoll`] arguments say
 //! which deck and which die the engine is asking about.
 //!
-//! [`GameRandom`] is the default source: the desktop game's xorshift64* generator, seeded through
-//! SplitMix64. [`SubtractiveRandom`] is the generator behind the seeded `System.Random` of the
-//! desktop game's computer teams, for the jitter [`crate::brains::ComputerBrain`] adds.
+//! [`GameRandom`] is the default source: a xorshift64* generator, seeded through SplitMix64.
+//! [`SubtractiveRandom`] is the seeded subtractive generator of the computer teams, for the jitter
+//! [`crate::brains::ComputerBrain`] adds.
 
 use std::hash::{BuildHasher, Hasher};
 use std::sync::atomic::{AtomicU32, Ordering};
@@ -87,7 +87,7 @@ pub trait RulesRandom {
     /// The new order of a deck of `len` cards: a list holding each of `0..len` once, where entry
     /// `k` is the index (in the deck's present order) of the card that goes to position `k`.
     ///
-    /// The default is the Fisher-Yates shuffle the desktop game uses: for `i` from `len - 1` down
+    /// The default is a Fisher-Yates shuffle: for `i` from `len - 1` down
     /// to 1, swap position `i` with position `next_below(i + 1)`.
     fn shuffle_order(&mut self, len: usize, deck: ShuffledDeck) -> Vec<usize> {
         let _ = deck;
@@ -137,7 +137,7 @@ pub(crate) fn shuffle_with<T>(
 
 const ZERO_SEED_REPLACEMENT: u64 = 0x9E37_79B9_7F4A_7C15;
 
-/// The desktop game's generator: xorshift64*, its state seeded through SplitMix64 from a 32-bit
+/// The game's generator: xorshift64*, its state seeded through SplitMix64 from a 32-bit
 /// seed. Small, fast and the same on every machine.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GameRandom {
@@ -188,11 +188,11 @@ fn split_mix(mut x: u64) -> u64 {
 
 const MSEED: i32 = 161_803_398;
 
-/// The subtractive generator (Knuth's, as in Numerical Recipes) that the desktop game's seeded
-/// `System.Random(int)` uses. Its [`next_f64`](RulesRandom::next_f64) and
-/// [`next_below`](RulesRandom::next_below) follow that class's `NextDouble()` and `Next(int)`
-/// draw for draw, so a computer team handed `SubtractiveRandom::new(seed)` adds the same jitter as
-/// the desktop game's computer team handed `new Random(seed)`.
+/// The subtractive generator (Knuth's, as in Numerical Recipes), the algorithm of .NET's seeded
+/// `System.Random(int)`. Its [`next_f64`](RulesRandom::next_f64) and
+/// [`next_below`](RulesRandom::next_below) give that class's `NextDouble()` and `Next(int)`
+/// draw for draw, so a computer team handed `SubtractiveRandom::new(seed)` adds the same jitter
+/// for the same seed every time.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SubtractiveRandom {
     seeds: [i32; 56],

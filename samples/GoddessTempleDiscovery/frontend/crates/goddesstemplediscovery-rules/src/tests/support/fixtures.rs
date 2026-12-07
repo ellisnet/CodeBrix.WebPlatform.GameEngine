@@ -197,7 +197,7 @@ pub(crate) fn tablets_per_kind(per_kind: usize) -> Vec<TabletCard> {
         .collect()
 }
 
-/// One specialist of each role, in the desktop fixture's order.
+/// One specialist of each role.
 pub(crate) fn specialists() -> Vec<SpecialistCard> {
     vec![
         specialist(SpecialistRole::Architect, 4),
@@ -271,7 +271,7 @@ pub(crate) fn catalog_with(effects: &[SeasonEffect], favors: Vec<FavorCard>) -> 
     )
 }
 
-/// The design's twelve seasons and every Favor.
+/// The twelve seasons with the game's own Season effects, and every Favor.
 pub(crate) fn catalog() -> CatalogSnapshot {
     catalog_with(&DESIGN_EFFECTS, all_favors())
 }

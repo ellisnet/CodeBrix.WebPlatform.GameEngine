@@ -112,6 +112,7 @@ public static class Program
         FrontendDirectory = Path.Combine(root, "frontend"),
         BackendProjectPath = BackendProject(root),
         CrateMode = CrateMode.PlatformCratesOnly,
+        ServeFeatures = { "devtools" },
         Output = output,
     };
 

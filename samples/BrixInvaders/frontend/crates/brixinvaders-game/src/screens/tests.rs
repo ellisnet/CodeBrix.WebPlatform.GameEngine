@@ -1,4 +1,4 @@
-//! The desktop `ScreenDirectorTests` and `HighScoreEntryScreenTests`: every screen painted from a
+//! Tests of the screen director and the high-score entry screen: every screen painted from a
 //! real session, read back from the draw lists.
 
 use brixinvaders_rules::{

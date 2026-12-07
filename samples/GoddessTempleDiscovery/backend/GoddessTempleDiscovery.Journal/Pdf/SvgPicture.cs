@@ -6,7 +6,7 @@ using System.Xml.Linq;
 
 namespace GoddessTempleDiscovery.Journal.Pdf;
 
-/// <summary>A parsed picture: its root element and its view box (the desktop game's <c>SvgInliner.Parse</c>).</summary>
+/// <summary>A parsed picture: its root element and its view box.</summary>
 /// <param name="Root">The root &lt;svg&gt; element.</param>
 /// <param name="MinX">The view box's left.</param>
 /// <param name="MinY">The view box's top.</param>

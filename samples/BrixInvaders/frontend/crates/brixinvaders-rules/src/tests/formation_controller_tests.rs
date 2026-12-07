@@ -1,4 +1,5 @@
-//! The desktop `FormationControllerTests`.
+//! Tests of [`crate::FormationController`]: placing a formation, its roles and colours, its march
+//! and drops.
 
 use std::collections::HashSet;
 
@@ -215,8 +216,6 @@ fn home_x_and_home_y_follow_the_group_origin() {
     assert_eq!(formation.home_x(enemy), formation.groups()[0].origin_x() + (3 * 72));
     assert_eq!(formation.home_y(enemy), formation.groups()[0].origin_y() + (2 * 56));
 }
-
-// Added.
 
 #[test]
 fn a_split_wave_keeps_each_group_in_its_half() {

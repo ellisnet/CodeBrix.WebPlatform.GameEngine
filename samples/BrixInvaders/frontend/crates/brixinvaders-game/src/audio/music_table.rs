@@ -1,11 +1,10 @@
 //! WHICH TRACK PLAYS WHEN - the one table to change. The ten pre-rendered tracks are in the
 //! asset manifest ([`crate::assets::manifest::MUSIC`]); this maps the title, the five sector
-//! designs and the boss onto them. Sectors 6-10, 11-15, ... repeat designs 1-5 (as the desktop
-//! game's music does). Every track loops whole.
+//! designs and the boss onto them. Sectors 6-10, 11-15, ... repeat the music of designs 1-5.
+//! Every track loops whole.
 //!
-//! The first mapping follows the proposal written when the tracks were rendered (from the
-//! desktop design's moods and tempi, matched on the files' own data - mode, metre, tempo, form,
-//! loudness - not by listening). Change the names below to re-map; a test checks that every name
+//! The mapping pairs each design's mood and tempo with a track by the files' own data (mode,
+//! metre, tempo, form, loudness). Change the names below to re-map; a test checks that every name
 //! is a manifest track.
 
 use brixinvaders_rules::sector_rules;

@@ -1,7 +1,9 @@
-//! Test support: a small XML reader for the atlas documents (the engine's own XML reader is wired
-//! to its XML crate in the browser build; its test parser is private to the engine), the REAL
-//! copied atlas documents, and an image library in which every key the catalog knows is a
-//! texture of its own, so a test can read back which key each image command drew.
+//! Test support: a small XML reader for the atlas documents, handed to the engine's atlas reader
+//! through its parser seam (`TextureAtlas::from_bytes_with_parser`; the engine's own reader,
+//! `TextureAtlas::from_bytes`, reads them on the host too, and a test in `assets/loading.rs`
+//! checks that both give the same atlases), the REAL copied atlas documents, and an image
+//! library in which every key the catalog knows is a texture of its own, so a test can read back
+//! which key each image command drew.
 
 use std::collections::HashMap;
 

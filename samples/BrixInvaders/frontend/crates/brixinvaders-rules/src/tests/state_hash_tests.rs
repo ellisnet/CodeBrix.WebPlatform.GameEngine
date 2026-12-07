@@ -1,5 +1,4 @@
-//! The desktop `StateHashTests`. (Its `Compute_rejects_null` has no counterpart: a Rust
-//! reference cannot be null.)
+//! Tests of [`crate::state_hash`]: a stable hash that changes with the state.
 
 use super::support::{default_simulation, DT};
 use crate::{state_hash, GameInput};

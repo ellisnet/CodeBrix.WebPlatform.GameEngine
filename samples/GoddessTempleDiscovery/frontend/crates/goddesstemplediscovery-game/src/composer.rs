@@ -1,4 +1,4 @@
-//! The face of every card, composed as SVG text (the desktop game's `CardFaceComposer` and `CardFaceLibrary`): a
+//! The face of every card, composed as SVG text: a
 //! 250 x 400 card whose frame is the Deco frame piece with the kind's colour band, the title and every line of text
 //! set as VECTOR PATHS (Merriweather), a cuneiform line as vector paths (Noto Sans Cuneiform, which the backend
 //! serves), the card's art inlined in the window, and the number badges and Her star. Every face is self-contained: no
@@ -343,7 +343,7 @@ impl FaceJob {
     }
 }
 
-/// Every face a game can deal, in the desktop's order: the discoveries, the tablets, one face per specialist role, the
+/// Every face a game can deal, in this order: the discoveries, the tablets, one face per specialist role, the
 /// favors, the seasons.
 pub fn all_face_jobs() -> Vec<FaceJob> {
     let mut jobs: Vec<FaceJob> = (0..content::discoveries().len()).map(FaceJob::Discovery).collect();

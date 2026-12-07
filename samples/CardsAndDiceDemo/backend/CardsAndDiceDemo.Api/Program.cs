@@ -29,8 +29,8 @@ public partial class Program
         var builder = WebApplication.CreateBuilder(args);
         builder.Services.AddControllers();
         // The platform's backend library, first call. Whole-file answers of compressible types are compressed as they
-        // are sent: the SVG artwork (the tarot cards alone are about 82 MB as stored, under a third of that
-        // compressed) and the catalog. The Ogg sounds are compressed already, and ranges never are.
+        // are sent: the SVG artwork (the tarot's cards are its largest part; SVG compresses to under a third of its
+        // stored size) and the catalog. The Ogg sounds are compressed already, and ranges never are.
         builder.Services.AddPlatformBackend(options =>
         {
             options.ContentSecurityPolicy = ContentSecurityPolicy;

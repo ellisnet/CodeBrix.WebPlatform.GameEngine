@@ -10,8 +10,7 @@ about this sample only.
 
 PURPOSE AND SCOPE
 =================
-The Fortune Table: the CardsAndDice package shown whole, after the desktop
-CardsAndDiceDemo sample of the CodeBrix.Platform game engine. It proves the
+The Fortune Table: the CardsAndDice package shown whole. It proves the
 package's two halves together: the BACKEND half (the artwork served by one
 assembly-level line) and the FRONTEND half (the crate's table attached to the
 engine, its artwork drawn once into textures through the Animation package's
@@ -53,27 +52,24 @@ Where things are:
                                        repository's root solution does NOT
                                        include it)
 
-DIFFERENCES FROM THE DESKTOP SAMPLE
-  - The ELEMENTS table's cards are composed with the web crate's
-    CardComposer in the game's own font (Roboto, compiled into the frontend),
-    every letter an outline; the desktop add-on writes SVG text in the
-    rendering host's sans-serif font. Each element's description is longer
-    than the desktop's one line ("Gather the four elements"), so that it
-    wraps, and is set with its own alignment (fire left, water and air
-    centred, earth right), so that every alignment is on the table.
-  - The table is a fixed 1280 x 800 playfield, letterboxed; the desktop
-    sample widens its table with the window.
+DESIGN CHOICES
+  - The ELEMENTS table's cards are composed with the crate's CardComposer in
+    the game's own font (Roboto, compiled into the frontend), every letter an
+    outline. Each element's description is long enough to wrap, and is set
+    with its own alignment (fire left, water and air centred, earth right), so
+    that every alignment is on the table.
+  - The table is a fixed 1280 x 800 playfield, letterboxed; it does not widen
+    with the window.
   - Setting a table up again (RESET TABLE, a new table) seeds the table's own
     generator again from the round and the table, so that a table set up
-    twice rolls the same dice (the walkthrough's replay check). The desktop
-    sample keeps one generator for the whole session.
+    twice rolls the same dice (the walkthrough's replay check).
   - The first table is set up at the start action (the Continue click), so the
     first deck's fetching, reading and drawing are timed from that click.
   - Long press (touch) inspects, as a right click does.
   - The game drains the table's events every frame (on_frame and
     on_paused_frame): the crate's queue of steps holds after each dealt card
     until they are taken (its event hold), which keeps a reacting game
-    deterministic. The desktop add-on raises events as callbacks instead.
+    deterministic.
 
 
 HOW THE ARTWORK REACHES THE TABLE
@@ -91,8 +87,8 @@ HOW THE ARTWORK REACHES THE TABLE
    asks the page (game::Loads) for the documents the store lacks; the page
    fetches them four requests at a time (CardsArtwork::load with the generated
    client) and the store reads each with DrawingSvg once. Nothing is fetched
-   for a table that is never chosen: the tarot's 78 documents (about 82 MB as
-   stored) only when TAROT is.
+   for a table that is never chosen: the tarot's 78 documents, the largest
+   set, only when TAROT is.
 4. When every document is in, the game starts a preparation
    (CardsAndDice::prepare); the attached table draws it a few textures a frame
    (AttachOptions::draws_per_frame, 2) and the deferred action (SHUFFLE &

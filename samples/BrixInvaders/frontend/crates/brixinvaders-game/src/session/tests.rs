@@ -1,6 +1,6 @@
-//! The desktop `ScreenFlowTests` and `AutoPilotTests`: the engine-free game flow - the session
-//! driving the screen machine, the simulations, the settings and their storage, the music
-//! moments and the links - with a memory store instead of the browser's.
+//! Tests of the screen flow and the autopilot: the engine-free game flow - the session driving
+//! the screen machine, the simulations, the settings and their storage, the music moments and
+//! the links - with a memory store instead of the browser's.
 
 use brixinvaders_rules::settings::storage_keys;
 use brixinvaders_rules::{
@@ -434,7 +434,7 @@ fn the_last_device_is_stored_when_it_changes() {
     assert_eq!(driver.storage.get(storage_keys::LAST_INPUT_DEVICE).as_deref(), Some("Gamepad"));
 }
 
-// ---- the desktop AutoPilotTests ---------------------------------------------------------------
+// ---- the autopilot -----------------------------------------------------------------------------
 
 fn drive(driver: &mut Driver, pilot: &AutoPilot, seconds: f64) {
     for _ in 0..(seconds / STEP) as usize {

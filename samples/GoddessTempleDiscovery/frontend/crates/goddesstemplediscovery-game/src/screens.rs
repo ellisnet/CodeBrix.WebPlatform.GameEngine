@@ -1,4 +1,4 @@
-//! The texts of the panes (the desktop game's view models): How to Play, the people and the timeline, the Credits
+//! The texts of the panes: How to Play, the people and the timeline, the Credits
 //! with the Note on Cultural Heritage and History VERBATIM, the Field Journal's items, the Final Edition's rows, the
 //! title's dateline and epigraph, and the inspector's countdown line. Every string the desktop has is copied from it
 //! byte for byte (`screens_text.rs` is generated from the desktop sources); the few lines that must say something
@@ -24,8 +24,8 @@ const TABLET_POINTS: &str = if TabletCard::POINT_VALUE == 2 { "2" } else { "?" }
 /// "point" or "points" after it.
 const TABLET_PLURAL: &str = if TabletCard::POINT_VALUE == 1 { "point" } else { "points" };
 
-/// The art's licence line (the desktop `ArtCatalog.LicenseText`, verbatim).
-pub const ART_LICENSE_TEXT: &str = "The vector art of Goddess Temple Discovery (every picture under Art/) is original work made for this application and is licensed under the Apache License, Version 2.0, the license of the CodeBrix.Samples repository. Traced plates name their public-domain source in their header comment. You may use the art in your own projects under that license; keep the notice.";
+/// The art's licence line, shown in the Credits and under the gallery.
+pub const ART_LICENSE_TEXT: &str = "The vector art of Goddess Temple Discovery (every picture under Art/) is original work made for this application and is licensed under the Apache License, Version 2.0. Traced plates name their public-domain source in their header comment. You may use the art in your own projects under that license; keep the notice.";
 
 include!("screens_text.rs");
 
@@ -263,7 +263,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_heritage_note_is_the_desktop_text() {
+    fn the_heritage_note_is_whole_in_two_paragraphs() {
         assert_eq!(HERITAGE_TITLE, "Note on Cultural Heritage and History");
         assert!(HERITAGE_FIRST_PARAGRAPH.starts_with("In exploring the sacred history of ancient Mesopotamia"));
         assert!(HERITAGE_FIRST_PARAGRAPH.ends_with("their own cultural and historical birthright."));
@@ -273,7 +273,7 @@ mod tests {
     }
 
     #[test]
-    fn how_to_play_has_every_desktop_item() {
+    fn how_to_play_has_every_item_with_text_and_art() {
         let items = how_to_play_items();
         assert_eq!(items.len(), 13);
         assert_eq!(items[0].heading, "The premise");

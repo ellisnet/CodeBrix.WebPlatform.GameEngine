@@ -1,5 +1,4 @@
-//! The desktop game library's `EditionsTests` (all but the gallery one, which needs the art), and
-//! checks of the text helpers the editions rest on.
+//! Which edition a game prints, and checks of the text helpers the editions rest on.
 
 use super::support::fixtures;
 use crate::cards::SeasonEffect;
@@ -127,7 +126,7 @@ fn a_headline_on_the_card_itself_is_its_only_edition() {
 }
 
 #[test]
-fn the_text_helpers_read_as_the_desktop_ones() {
+fn the_text_helpers_give_the_first_sentence_short_title_and_dateline() {
     assert_eq!(editions::first_sentence("  One. Two."), "One.");
     assert_eq!(
         editions::first_sentence("Dr.Who went home! Then"),

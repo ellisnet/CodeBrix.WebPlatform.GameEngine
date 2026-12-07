@@ -245,7 +245,7 @@ fn every_modifier_adds_up_together() {
 }
 
 #[test]
-fn the_easy_difficulty_and_a_capped_worker_read_as_the_desktop_writes_them() {
+fn the_easy_difficulty_and_a_capped_worker_read_in_words() {
     let engine = ready_with(
         1,
         1,

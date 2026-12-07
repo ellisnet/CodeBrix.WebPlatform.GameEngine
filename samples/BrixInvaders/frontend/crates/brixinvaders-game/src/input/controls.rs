@@ -1,8 +1,8 @@
 //! The game's controls over the engine's [`InputActionMap`]: its action names, the two binding
-//! profiles (Classic and Shoulder), the numbers of its feel (design section 13), and the reads
-//! that turn one step of the map into the rules' [`GameInput`] and [`MenuInput`]. The map itself
-//! latches short taps, repeats held menu directions, reads the stick as a direction, remembers
-//! the last device and claims the keys.
+//! profiles (Classic and Shoulder), the numbers of its feel (dead zone, menu repeat timing, stick
+//! thresholds), and the reads that turn one step of the map into the rules' [`GameInput`] and
+//! [`MenuInput`]. The map itself latches short taps, repeats held menu directions, reads the
+//! stick as a direction, remembers the last device and claims the keys.
 //!
 //! Keys are PHYSICAL positions (A / D are the keys there on any layout). The on-screen touch
 //! controls ([`super::touch`]) are bound to the same actions by their button ids, in both

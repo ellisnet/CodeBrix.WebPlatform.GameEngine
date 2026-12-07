@@ -3,8 +3,8 @@
 //!
 //! IMAGE KEYS. Every picture the painters draw has ONE key with no frame name: an atlas frame is
 //! `"<atlas key>#<frame name>"` (the frame name without `.png`), a loose picture is its own asset
-//! key (as the desktop game). [`register_atlas`] also keeps each frame under its atlas key and
-//! frame name, for code that asks that way.
+//! key. [`register_atlas`] also keeps each frame under its atlas key and frame name, for code
+//! that asks that way.
 
 use codebrix_gameengine::audio::AudioManager;
 use codebrix_gameengine::draw::{DrawImageLibrary, ImageRegion};

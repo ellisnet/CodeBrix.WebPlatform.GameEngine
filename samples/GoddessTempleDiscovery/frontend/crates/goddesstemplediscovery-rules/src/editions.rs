@@ -1,5 +1,4 @@
-//! Which edition of a headline a game prints, and the few text helpers it rests on (the desktop
-//! game library's `Editions` and the matching parts of its `CardText`). They live here, beside the
+//! Which edition of a headline a game prints, and the few text helpers it rests on. They live here, beside the
 //! headline tables, because they are pure and because both the frontend (the inspector, the
 //! season banner, the journal pane) and the Field Journal record need the same answer.
 //!

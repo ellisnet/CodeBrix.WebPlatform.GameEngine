@@ -165,8 +165,7 @@ fn an_illegal_action_is_refused_and_changes_nothing() {
     let events = engine.state().events().len();
 
     let result = engine.apply(GameAction::dig(0, DiceChoice::DieA, 0, None));
-    // The desktop test also applies a null action; a Rust action cannot be missing, so an empty
-    // report stands in for it.
+    // A Rust action cannot be missing, so an empty report stands in for a missing action.
     let nothing = engine.apply(GameAction::Publish {
         card_ids: Vec::new(),
     });

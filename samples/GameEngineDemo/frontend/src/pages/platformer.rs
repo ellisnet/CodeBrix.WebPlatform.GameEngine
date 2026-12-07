@@ -8,7 +8,7 @@ use codebrix_gameengine::browser::{asset_fetch, load_assets, GameHost};
 use codebrix_gameengine::math::Size;
 use dioxus::prelude::*;
 
-use crate::demo::{use_demo, use_font, use_ticker, Demo};
+use crate::demo::{use_font, use_ticker};
 use crate::files;
 use crate::games::platformer::{self, files as map_files, Platformer};
 use crate::ui::{PageCanvas, PageHead, READOUT};
@@ -17,7 +17,7 @@ use crate::web;
 /// Loads the level through the engine's asset loader (the fetches are the generated client's; at most the loader's
 /// number at once), showing its progress in the game's loading screen, then imports the map. `slow_ms`: a pause
 /// before each file (so a person - or the self-test - sees the loading screen move).
-pub async fn load_level(demo: &Demo, host: &GameHost, slow_ms: f64) -> Result<LoadProgress, String> {
+pub async fn load_level(host: &GameHost, slow_ms: f64) -> Result<LoadProgress, String> {
     let loader = Rc::new(RefCell::new(AssetLoader::new()));
     for (key, kind) in [(map_files::TMX, AssetKind::TiledMap), (map_files::TSX, AssetKind::TiledMap), (map_files::PNG, AssetKind::Image), (files::names::ROBOTO_TTF, AssetKind::Font)] {
         loader.borrow_mut().enqueue(key, kind).map_err(|e| e.to_string())?;
@@ -42,7 +42,6 @@ pub async fn load_level(demo: &Demo, host: &GameHost, slow_ms: f64) -> Result<Lo
     }
     let take = |k: &str| loader.borrow_mut().take_bytes(k).ok_or_else(|| format!("{k} is missing"));
     let (tmx, tsx, png, font) = (take(map_files::TMX)?, take(map_files::TSX)?, take(map_files::PNG)?, take(files::names::ROBOTO_TTF)?);
-    let _ = demo;
     host.fonts().add_font("ui", font).map_err(|e| e.to_string())?;
     let texture = host.load_image("meadow-tiles", &png, None).map_err(|e| e.to_string())?;
     let size = codebrix_gameengine::browser::codebrix_webgpu::decode_image(&png).map(|i| Size::new(i.width as i32, i.height as i32)).map_err(|e| e.to_string())?;
@@ -53,15 +52,14 @@ pub async fn load_level(demo: &Demo, host: &GameHost, slow_ms: f64) -> Result<Lo
 /// The page.
 #[component]
 pub fn PlatformerPage() -> Element {
-    let demo = use_demo();
     let host = crate::demo::use_page_host(platformer::configuration, Platformer::default);
     let font = use_font(&host);
     {
-        let (demo, host) = (demo.clone(), host.clone());
+        let host = host.clone();
         use_future(move || {
-            let (demo, host) = (demo.clone(), host.clone());
+            let host = host.clone();
             async move {
-                if let Err(e) = load_level(&demo, &host, 250.0).await {
+                if let Err(e) = load_level(&host, 250.0).await {
                     host.with_game(|g: &mut Platformer, _| g.error = Some(e));
                 }
             }

@@ -1,4 +1,4 @@
-//! Shared helpers for the tests (the desktop test project's `TestSupport`).
+//! Shared helpers for the tests.
 
 use std::panic::{catch_unwind, AssertUnwindSafe};
 
@@ -31,7 +31,7 @@ pub fn simulation(difficulty: Difficulty, sector: i32, seed: i32) -> GameSimulat
     GameSimulation::new(GameSetup::new(difficulty, sector, seed, 0, 0))
 }
 
-/// The desktop tests' default simulation: Pilot, sector 1, seed 7.
+/// The tests' default simulation: Pilot, sector 1, seed 7.
 pub fn default_simulation() -> GameSimulation {
     simulation(Difficulty::Pilot, 1, 7)
 }

@@ -11,7 +11,7 @@ ancient Mesopotamia. Copy the whole folder, or any picture in it.
 ## License
 
 Every picture in this folder is original work, licensed under the Apache License,
-Version 2.0, the license of the CodeBrix.Samples repository. The full text is the
+Version 2.0, the license of this repository. The full text is the
 [LICENSE](../../../../../LICENSE) file at the repository root and
 <https://www.apache.org/licenses/LICENSE-2.0>. You may use, change and redistribute the
 pictures, commercially or not, as that license allows. Keep this page, or a copy of the

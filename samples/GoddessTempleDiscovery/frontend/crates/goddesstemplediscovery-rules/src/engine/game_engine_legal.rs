@@ -1,4 +1,4 @@
-//! What is legal now, and the previews (the desktop `GameEngine.Legal`).
+//! What is legal now, and the previews.
 
 use std::collections::HashSet;
 

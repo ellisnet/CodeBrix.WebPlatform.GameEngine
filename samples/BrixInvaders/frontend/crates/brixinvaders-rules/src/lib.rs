@@ -8,13 +8,10 @@
 //! tables ([`HighScoreTable`]) and the settings rows ([`SettingsMenu`], [`GameSettings`]) are here
 //! too, as data and functions.
 //!
-//! ## One design, two games
+//! ## The modules
 //!
-//! The crate mirrors the desktop game's pure rules project module by module: the same concepts
-//! and names (in Rust casing), the same numbers and the same behaviour, and every one of that
-//! project's tests is carried over here with the same cases and the same expected values. A team
-//! can therefore develop both versions together and share the design document, its data tables
-//! and its test cases. The modules:
+//! One module per concept of the game; every module's behaviour is pinned by the crate's tests
+//! (`src/tests`, one file per module or concept). The modules:
 //!
 //! - [`playfield`], [`hit_box`], [`random`], [`ids`], [`collision_resolver`]: the 1280 x 720
 //!   world, rectangles, the seeded generator, id numbering, overlap tests.
@@ -31,12 +28,12 @@
 //!
 //! ## Words
 //!
-//! The vocabulary is the desktop game's own, in Rust casing: the player FIRES bolts (the input
-//! is `fire`), the SHOOTER role fires aimed bolts, the column-fire rule fires a bolt from the
-//! lowest enemy of a column, the boss's side sections are TURRETS and its fan section is the
-//! CANNON, and the bolt power-ups are the SPREAD SHOT, RAPID FIRE and PIERCING LASER. Only Rust's
-//! keywords change a name: the desktop's `Box` is [`HitBox`], `For` is `layout_for` /
-//! `for_level`, and `Move` is `move_ship`.
+//! The game's vocabulary, in Rust casing: the player FIRES bolts (the input is `fire`), the
+//! SHOOTER role fires aimed bolts, the column-fire rule fires a bolt from the lowest enemy of a
+//! column, the boss's side sections are TURRETS and its fan section is the CANNON, and the bolt
+//! power-ups are the SPREAD SHOT, RAPID FIRE and PIERCING LASER. Where the plain word is a Rust
+//! keyword or clashes with a standard name, the name is longer: a box is a [`HitBox`], "for" is
+//! `layout_for` / `for_level`, and "move" is `move_ship`.
 //!
 //! ## Randomness and replays
 //!
@@ -45,19 +42,16 @@
 //! through SplitMix64) is the default. The same setup and the same inputs give the same game, step
 //! for step, on the same build target: that is what the golden-seed tests fence.
 //!
-//! The desktop game's exact random sequence does not have to be reproduced, and nothing should
-//! rely on it. As it happens, [`GameRandom`] is the same algorithm as the desktop's generator and
-//! the draws are made in the same order, so on a 64-bit Linux host the golden-seed runs reach the
-//! desktop's pinned scores and state hashes. A WebAssembly build uses Rust's own implementations
-//! of `sin`, `cos`, `atan2` and `pow`, which may differ from the host's in the last bit, so a run
-//! there is deterministic in itself but is not promised to match a host run.
+//! The golden-seed tests pin the scores and state hashes a 64-bit Linux host reaches; nothing
+//! outside those tests should rely on the exact random sequence. A WebAssembly build uses Rust's
+//! own implementations of `sin`, `cos`, `atan2` and `pow`, which may differ from the host's in the
+//! last bit, so a run there is deterministic in itself but is not promised to match a host run.
 //!
 //! ## Errors
 //!
 //! Arguments outside their documented range (a sector below 1, a wave outside 1..6, a ship shape
-//! outside 0..2, ...) are programming errors and panic, as the desktop rules throw; each such
-//! function says so under "Panics". Parsing stored text never panics: it skips or defaults what it
-//! cannot read.
+//! outside 0..2, ...) are programming errors and panic; each such function says so under
+//! "Panics". Parsing stored text never panics: it skips or defaults what it cannot read.
 
 #![warn(missing_docs)]
 #![forbid(unsafe_code)]

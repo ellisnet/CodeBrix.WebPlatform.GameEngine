@@ -1,4 +1,4 @@
-//! Every card and every text in the game, as data (the desktop `GoddessTempleDiscovery.Rules.Content.Catalog`).
+//! Every card and every text in the game, as data.
 //!
 //! The files beside this one each hold one deck or one table, converted once from the desktop
 //! game's catalog with every string copied byte for byte; this file holds the doorway. The content
@@ -120,7 +120,7 @@ pub fn tablets() -> &'static [TabletCard] {
     &data().tablets
 }
 
-/// The Expedition deck: the six roles, each repeated as the design says.
+/// The Expedition deck: the six roles, three copies of each.
 pub fn specialists() -> &'static [SpecialistCard] {
     &data().specialists
 }
@@ -224,8 +224,8 @@ pub fn headline_for(id: &str, title: &str) -> HeadlinePair {
     }
 }
 
-/// Capitals the way the desktop game makes them (.NET's invariant `ToUpper`: one character for one
-/// character, so a letter whose capital is two letters, such as "ß", is kept as it is).
+/// Capitals one character for one character (as .NET's invariant `ToUpper` makes them), so a
+/// letter whose capital is two letters, such as "ß", is kept as it is.
 pub(crate) fn upper_invariant(text: &str) -> String {
     text.chars()
         .map(|c| {

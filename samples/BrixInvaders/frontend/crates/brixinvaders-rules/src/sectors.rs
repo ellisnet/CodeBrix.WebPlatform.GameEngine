@@ -36,7 +36,7 @@ impl SectorFeatures {
         (Self::SPLIT_FORMATION, "SPLIT_FORMATION"),
     ];
 
-    /// The raw flag bits (the desktop design's flag values).
+    /// The raw flag bits.
     pub fn bits(self) -> u32 {
         self.0
     }
