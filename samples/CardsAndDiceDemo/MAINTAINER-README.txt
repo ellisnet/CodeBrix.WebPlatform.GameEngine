@@ -209,14 +209,11 @@ out: they copy crate archives beside a build program). The sample takes this
 repository's packages as PACKAGES, never as project references into src/:
 it uses them exactly as any application does. The versions are in
 CardsAndDiceDemo.BuildFrontend.csproj and CardsAndDiceDemo.Api.csproj
-(WebPlatformPackageVersion, CardsAndDicePackageVersion). FOR NOW they are
-UNPUBLISHED versions from a local folder of packages: restore with
-RestoreAdditionalProjectSources naming that folder, for example
-
-    dotnet build CardsAndDiceDemo.slnx -p:RestoreAdditionalProjectSources=<folder>
-
-(there is no nuget.config and no package folder in the repository). They move
-to the published versions before the sample is released. The frontend's
+(WebPlatformPackageVersion, CardsAndDicePackageVersion). They are published
+versions, from nuget.org only: there is no local package feed (no
+nuget.config, no folder of local .nupkg files and no
+RestoreAdditionalProjectSources). Set a version only once nuget.org serves it.
+The frontend's
 Cargo.toml names codebrix-gameengine and codebrix-gameengine-cardsanddice at
 the versions those packages carry.
 

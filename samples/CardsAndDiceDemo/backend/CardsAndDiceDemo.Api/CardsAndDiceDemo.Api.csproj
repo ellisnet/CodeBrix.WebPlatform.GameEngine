@@ -19,12 +19,11 @@
     <!--
       ONE version for every CodeBrix.WebPlatform package (the same as in the build program's project file), and the
       version of this repository's CardsAndDice package. The sample takes this repository's package as a PACKAGE, never
-      as a project reference into src/: it consumes it exactly as any application does. FOR NOW both are UNPUBLISHED
-      versions from a local folder of packages (see MAINTAINER-README.txt, THE PACKAGES); they move to published
-      versions before the sample is released.
+      as a project reference into src/: it consumes it exactly as any application does. Both are published versions,
+      from nuget.org (see MAINTAINER-README.txt, THE PACKAGES).
     -->
     <WebPlatformPackageVersion>1.0.340.542</WebPlatformPackageVersion>
-    <CardsAndDicePackageVersion>1.0.333.628</CardsAndDicePackageVersion>
+    <CardsAndDicePackageVersion>1.0.340.1432</CardsAndDicePackageVersion>
   </PropertyGroup>
 
   <ItemGroup>

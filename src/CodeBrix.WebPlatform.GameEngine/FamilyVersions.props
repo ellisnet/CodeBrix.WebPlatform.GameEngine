@@ -18,7 +18,8 @@
     must pin the SAME Core, and it must be the Core named here (each pins Core exactly, so NuGet
     refuses anything else). LibraryChecker's platform group checks it.
 
-    A release that is not yet on nuget.org is restored from a local folder of its packages passed
+    The versions named here are published, from nuget.org. A release that is not yet on nuget.org
+    is restored from a local folder of its packages passed
     to the restore (RestoreAdditionalProjectSources=<folder>, as a -p: switch or an environment
     variable). There is no nuget.config and no feed folder in the repository.
   -->

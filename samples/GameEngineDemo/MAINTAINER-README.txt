@@ -138,9 +138,7 @@ BUILDING AND RUNNING THE SAMPLE
 What must be installed (the build program checks and tells you; it installs
 nothing): the .NET 10 SDK; Rust with the WebAssembly target.
 
-From samples/GameEngineDemo (FOR NOW add
--p:RestoreAdditionalProjectSources=<the folder of the unpublished packages> to
-each dotnet command; see THE PACKAGES):
+From samples/GameEngineDemo:
 
     dotnet run --project build/GameEngineDemo.BuildFrontend -- check
     dotnet run --project build/GameEngineDemo.BuildFrontend -- generate
@@ -244,9 +242,10 @@ assets project reference the platform's Backend and Core at the same platform
 version. The versions are WebPlatformPackageVersion (in
 GameEngineDemo.BuildFrontend.csproj, GameEngineDemo.Api.csproj and
 GameEngineDemo.Assets.csproj) and GameEnginePackageVersion (in
-GameEngineDemo.BuildFrontend.csproj). FOR NOW they are UNPUBLISHED versions
-from a local folder of packages (restore with RestoreAdditionalProjectSources
-naming it); they move to the published versions before the sample is released.
+GameEngineDemo.BuildFrontend.csproj). They are published versions, from
+nuget.org only: there is no local package feed (no nuget.config, no folder of
+local .nupkg files and no RestoreAdditionalProjectSources). Set a version only
+once nuget.org serves it.
 
 
 GIT

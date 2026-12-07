@@ -193,7 +193,8 @@ BUILDING
     dotnet build   CodeBrix.WebPlatform.GameEngine.slnx
     dotnet build   --configuration Release CodeBrix.WebPlatform.GameEngine.slnx
 
-A family release that is not on nuget.org is restored from a local folder of
+Every family package the repository pins is published, from nuget.org. A
+family release that is not yet on nuget.org is restored from a local folder of
 its packages, named on the command line (never in the repository):
 
     dotnet build CodeBrix.WebPlatform.GameEngine.slnx -p:RestoreAdditionalProjectSources=<folder>
@@ -382,9 +383,10 @@ a project reference into src/), at the versions in its project files:
                           canvas and a PDF Field Journal from the backend;
                           http://localhost:5260/
 From a sample's folder: `dotnet run --project build/<name>.BuildFrontend --
-run` (check, generate, build, run, serve; --debug for a faster debug build),
-with -p:RestoreAdditionalProjectSources=<folder> while the packages they pin
-are not on nuget.org. After taking a new package at an UNCHANGED crate
+run` (check, generate, build, run, serve; --debug for a faster debug build);
+the packages they pin are published, from nuget.org (a sample that takes a
+package not yet on nuget.org restores with
+-p:RestoreAdditionalProjectSources=<folder>). After taking a new package at an UNCHANGED crate
 version, delete the frontend's cached build of that crate
 (frontend/target/**/build/codebrix-gameengine*) before building again.
 

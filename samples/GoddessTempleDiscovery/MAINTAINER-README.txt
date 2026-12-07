@@ -229,8 +229,7 @@ BUILDING AND RUNNING THE SAMPLE
 What must be installed (the build program checks and tells you; it installs
 nothing): the .NET 10 SDK; Rust with the WebAssembly target.
 
-From samples/GoddessTempleDiscovery (with the restore switch of THE PACKAGES
-while the packages are unpublished):
+From samples/GoddessTempleDiscovery:
 
     dotnet run --project build/GoddessTempleDiscovery.BuildFrontend -- check
     dotnet run --project build/GoddessTempleDiscovery.BuildFrontend -- generate
@@ -274,12 +273,10 @@ frontend's Cargo.toml names the crates those packages carry
 (codebrix-gameengine, codebrix-gameengine-cardsanddice, dioxus, web-sys,
 js-sys, wasm-bindgen, wasm-bindgen-futures) at the versions in their archives.
 
-The platform and the CardsAndDice versions are UNPUBLISHED for now: restore
-with
-
-    -p:RestoreAdditionalProjectSources=<the folder of the local packages>
-
-They move to the published versions before the sample is released.
+The platform and the CardsAndDice versions are published versions, from
+nuget.org only: there is no local package feed (no nuget.config, no folder of
+local .nupkg files and no RestoreAdditionalProjectSources). Set a version only
+once nuget.org serves it.
 
 
 THE FRONTEND

@@ -13,8 +13,7 @@
   <PropertyGroup>
     <!--
       ONE version for every CodeBrix.WebPlatform package, the same value as in the backend's and the build program's
-      project files. FOR NOW an UNPUBLISHED version from a local folder of packages (see MAINTAINER-README.txt, THE
-      PACKAGES); it moves to the published version before the sample is released.
+      project files. It is a published version, from nuget.org (see MAINTAINER-README.txt, THE PACKAGES).
     -->
     <WebPlatformPackageVersion>1.0.340.542</WebPlatformPackageVersion>
   </PropertyGroup>

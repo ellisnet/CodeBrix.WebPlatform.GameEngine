@@ -15,12 +15,11 @@
       ONE version for every CodeBrix.WebPlatform package (the same as in the backend's and the assets project's files),
       and the version of this repository's engine package. The sample takes this repository's package as a PACKAGE,
       never as a project reference into src/: it consumes it exactly as any application does. The engine package pins
-      the WebGpu, Graphics and Audio packages exactly, so they need no version here. FOR NOW both are UNPUBLISHED
-      versions from a local folder of packages (see MAINTAINER-README.txt, THE PACKAGES); they move to published
-      versions before the sample is released.
+      the WebGpu, Graphics and Audio packages exactly, so they need no version here. Both are published versions, from
+      nuget.org (see MAINTAINER-README.txt, THE PACKAGES).
     -->
     <WebPlatformPackageVersion>1.0.340.542</WebPlatformPackageVersion>
-    <GameEnginePackageVersion>1.0.333.628</GameEnginePackageVersion>
+    <GameEnginePackageVersion>1.0.340.1432</GameEnginePackageVersion>
   </PropertyGroup>
 
   <ItemGroup>

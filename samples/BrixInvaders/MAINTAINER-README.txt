@@ -252,9 +252,6 @@ standard body for a file the source does not serve; the list.
     dotnet build BrixInvaders.slnx
     dotnet test --solution BrixInvaders.slnx
 
-(both with the restore switch of THE PACKAGES while the versions are
-unpublished).
-
 The game crate's own test the_asset_folder_holds_nothing_the_manifest_does_not_name
 (manifest.rs) walks backend/BrixInvaders.Assets; it must look only below
 Kenney/ and Music/ there, because that folder is also the .NET project's (its
@@ -469,14 +466,10 @@ version. The sample takes this repository's GameEngine package as a PACKAGE,
 never as a project reference into src/: it uses it exactly as any
 application does. The versions are in BrixInvaders.BuildFrontend.csproj
 (WebPlatformPackageVersion, GameEnginePackageVersion), BrixInvaders.Api.csproj
-and BrixInvaders.Assets.csproj (WebPlatformPackageVersion). FOR NOW they are
-UNPUBLISHED versions from a local folder of packages: restore with
-RestoreAdditionalProjectSources naming that folder, for example
-
-    dotnet build BrixInvaders.slnx -p:RestoreAdditionalProjectSources=<folder>
-
-(there is no nuget.config and no package folder in the repository). They move
-to the published versions before the sample is released.
+and BrixInvaders.Assets.csproj (WebPlatformPackageVersion). They are
+published versions, from nuget.org only: there is no local package feed (no
+nuget.config, no folder of local .nupkg files and no
+RestoreAdditionalProjectSources). Set a version only once nuget.org serves it.
 
 
 GIT

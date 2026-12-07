@@ -18,9 +18,8 @@
   <PropertyGroup>
     <!--
       ONE version for every CodeBrix.WebPlatform package, the same as in the build program's project file
-      (build/GameEngineDemo.BuildFrontend) and the assets project's. FOR NOW an UNPUBLISHED version from a local folder
-      of packages (see MAINTAINER-README.txt, THE PACKAGES); it moves to the published version before the sample is
-      released.
+      (build/GameEngineDemo.BuildFrontend) and the assets project's. It is a published version, from nuget.org (see
+      MAINTAINER-README.txt, THE PACKAGES).
     -->
     <WebPlatformPackageVersion>1.0.340.542</WebPlatformPackageVersion>
   </PropertyGroup>
